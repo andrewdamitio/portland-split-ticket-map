@@ -210,7 +210,7 @@
     </div>
   </details>
   </div>
-  <h1 id="mapTitle">Did State House Democrats run ahead of Harris in 2024?</h1>
+  <h1 id="mapTitle">Where did 2024 voters split their tickets between President and State House?</h1>
   <div class="tag" id="mapSubtitle">November 2024 &middot; all 36 counties, by precinct &middot; the House Democrat&rsquo;s two-party share minus Harris&rsquo;s.</div>
 </div>
 
@@ -232,7 +232,7 @@
 
 <div class="rank" id="rankPanel">
   <div class="head" id="rankHead">
-    <h2>House districts: Dem vs. Harris</h2><span class="chev">&#9660;</span>
+    <h2>House districts: ticket splitting</h2><span class="chev">&#9660;</span>
   </div>
   <div class="body">
     <p class="sub">Each district's vote-weighted two-party House Dem share minus the presidential (Harris) share. Hover a row to highlight it; click to zoom to it.</p>
@@ -662,7 +662,7 @@ function renderRanking(view){
   const pctKey = isSenate? 'sen2p' : 'house2p';
   const hl = hl24(isSenate? dBySd : dByHd);
   document.querySelector('#rankTable thead tr').innerHTML = `<th class="l">${isSenate?'SD':'HD'}</th><th class="l">Democrat</th><th>${ch}</th><th>Harris</th><th>&Delta;</th>`;
-  document.querySelector('#rankPanel .head h2').textContent = `${ch} districts: Dem vs. Harris`;
+  document.querySelector('#rankPanel .head h2').textContent = `${ch} districts: ticket splitting`;
   document.querySelector('#rankPanel .sub').textContent = `The State ${ch} Democrat's two-party share minus Harris's, over the whole district, in points; positive = the ${ch} race was more Democratic than the presidential race. ${notListed('in 2024')} ${HOVER}`;
   const tbody=document.querySelector('#rankTable tbody');
   tbody.innerHTML='';
@@ -787,7 +787,7 @@ function legend24(view){
   if(view==='split'||view==='senateSplit') return {title:`2024 State ${ch} vs. President`, ramp:RAMP_M, lab:LAB('13 pts more Rep','0','3 pts more Dem'),
     rows:LROW(LBLUE,`Blue &mdash; ${ch} race <b>more Democratic</b> than President (the Democrat ran ahead of Harris)`)+LROW(LRED,`Red &mdash; ${ch} race <b>more Republican</b> than President (the Democrat ran behind Harris)`)+
       LROW(LGRAY,'Gray &mdash; no Democrat-vs-Republican race, or too few votes to compare')+tail,
-    h1:`Did State ${ch} Democrats run ahead of Harris in 2024?`, sub:`${cov} &middot; the ${ch} Democrat&rsquo;s two-party share minus Harris&rsquo;s.`};
+    h1:`Where did 2024 voters split their tickets between President and State ${ch}?`, sub:`${cov} &middot; the ${ch} Democrat&rsquo;s two-party share minus Harris&rsquo;s.`};
   if(view==='partisan'||view==='senate') return {title:`2024 State ${ch} margin`, ramp:RAMP_M, lab:LAB('Rep +40','0','Dem +40'),
     rows:LROW(LBLUE,'Blue &mdash; <b>Democrat</b> ahead')+LROW(LRED,'Red &mdash; <b>Republican</b> ahead')+LROW(LGRAY,'Gray &mdash; no Democrat-vs-Republican race')+tail,
     h1:`How did Oregon vote for State ${ch} in 2024?`, sub:`${cov} &middot; two-party margin, Democrat minus Republican.`};
