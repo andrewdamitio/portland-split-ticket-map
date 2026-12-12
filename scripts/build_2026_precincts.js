@@ -16,7 +16,7 @@
 //         the LEG2026 line (only to know which Senate seats are up in 2026). Run this before scripts/build_2026.js,
 //         which uses the checked files for the districts they cover entirely.
 // Output: data/precincts_2026.csv   one row per map precinct in the covered counties: 2026 State House and State
-//                                    Senate two-party margins, the 2024 margins they are compared with, and swing
+//                                    Senate two-party margins, and for the House the 2024 margin and the swing
 //         (Governor and US Senate contests are checked, and their ballots give the ballots_cast column, but are not
 //         otherwise used)
 //         the PREC2026 line in index.html
@@ -36,9 +36,8 @@
 //   * Party by ballot line: the Democrat is the candidate nominated by the Democratic Party, the Republican the one
 //     nominated by the Republican Party. A race is Democrat-vs-Republican only if different candidates hold the lines.
 //   * Margin = (D - R) / (D + R), in points. Swing = 2026 margin - 2024 margin; positive = toward Democrats.
-//   * House: each precinct is compared with its own 2024 House race. Senate: the 2026 seats were not on the 2024
-//     ballot, so each precinct is compared with its 2024 House race (as the district view compares each seat with its
-//     two House districts).
+//   * House: each precinct is compared with its own 2024 House race. Senate: no swing (the 2026 seats were not on
+//     the 2024 ballot; Oregon senators serve staggered four-year terms).
 //   * A swing is computed only when both races have at least MIN_TWO_PARTY two-party votes in the precinct.
 //   * Split precincts: the map shows the part in the district the map puts the precinct in, and notes the other part.
 //     A precinct reported in parts shows its largest part.
@@ -185,21 +184,20 @@ for (const [k, P] of [...map].sort((a, b) => a[0].localeCompare(b[0], 'en', { nu
   const p = byPrecinct.get(k);
   if (!p) continue; // a precinct with no votes in 2024 and no 2026 results
   const h24 = P.house_margin ?? null, h24n = (P.house_dem ?? 0) + (P.house_rep ?? 0);
-  const rec = { h: race(p.h, h24, h24n), s: race(p.s, h24, h24n) };
+  const rec = { h: race(p.h, h24, h24n), s: race(p.s, null, 0) };
   if (rec.s) rec.sd = p.s.district;
   if (h24 === null && rec.h && rec.h.m !== undefined) rec.h.n24 = P.note ? "In 2024: " + P.note : 'No Democrat-vs-Republican House race here in 2024';
-  if (h24 === null && rec.s && rec.s.m !== undefined) rec.s.n24 = 'No Democrat-vs-Republican House race here in 2024 to compare with';
   for (const o of Object.keys(rec)) if (rec[o] === null) delete rec[o];
   PREC[k] = rec;
-  const row = o => o ? [o._dn || '', o._rn || '', num(o.dv), num(o.rv), num(o.m), num(o.m24), num(o.sw),
-    [o.note || o.few || o.n24, o.split && `split precinct: the ${o.split.map(([d, b, part]) => `${b ?? '?'} ballots ${part ? `in precinct part ${part}${d ? ` (district ${d})` : ''}` : `in district ${d}`}`).join(' and ')} are left out`].filter(Boolean).join('; ')] :['', '', '', '', '', '', '', ''];
-  out.push([P.county, P.precinct, P.hd || '', rec.sd || '', (x => x.length ? Math.max(...x) : '')([p.g, p.us].map(c => c && c.ballots_cast).filter(x => x != null)), ...row(rec.h), ...row(rec.s)]);
+  const row = (o, sw = true) => o ? [o._dn || '', o._rn || '', num(o.dv), num(o.rv), num(o.m), ...(sw ? [num(o.m24), num(o.sw)] : []),
+    [o.note || o.few || o.n24, o.split && `split precinct: the ${o.split.map(([d, b, part]) => `${b ?? '?'} ballots ${part ? `in precinct part ${part}${d ? ` (district ${d})` : ''}` : `in district ${d}`}`).join(' and ')} are left out`].filter(Boolean).join('; ')] : Array(sw ? 8 : 6).fill('');
+  out.push([P.county, P.precinct, P.hd || '', rec.sd || '', (x => x.length ? Math.max(...x) : '')([p.g, p.us].map(c => c && c.ballots_cast).filter(x => x != null)), ...row(rec.h), ...row(rec.s, false)]);
 }
 
 // ---- write
 csv.write(path.join(ROOT, 'data/precincts_2026.csv'), ['county', 'precinct', 'hd', 'sd_2026', 'ballots_cast',
-  ...['house', 'senate'].flatMap(x => [`${x}_dem`, `${x}_rep`, `${x}_dem_votes`, `${x}_rep_votes`, `${x}_dem_margin_2026`,
-    { house: 'house_dem_margin_2024', senate: 'compared_with_house_dem_margin_2024' }[x], `${x}_swing_toward_dem`, `${x}_note`])], out);
+  'house_dem', 'house_rep', 'house_dem_votes', 'house_rep_votes', 'house_dem_margin_2026', 'house_dem_margin_2024', 'house_swing_toward_dem', 'house_note',
+  'senate_dem', 'senate_rep', 'senate_dem_votes', 'senate_rep_votes', 'senate_dem_margin_2026', 'senate_note'], out);
 const PREC2026 = { counties, p: PREC };
 const line = `const PREC2026 = ${JSON.stringify(PREC2026, (k, v) => k.startsWith('_') ? undefined : v)};`;
 const i = lineOf('PREC2026');
@@ -212,4 +210,4 @@ if (splits.length) console.log(`${splits.length} split contests:\n  ` + splits.j
 if (redrawn.length) console.log(`${redrawn.length} precinct(s) redrawn since 2024 (2026 results in another House district than the 2024 shape), not drawn:\n  ` + redrawn.join('\n  '));
 if (unmapped.size) console.log(`${unmapped.size} precinct(s) in the 2026 results but not on the 2024 map (new precincts; in district totals, not drawn):\n  ` + [...unmapped.values()].join('\n  '));
 if (warn.length) console.log(`${warn.length} contest(s) without a full set of over/under/ballots counts`);
-console.log(`${out.length} precincts: House margin in ${cnt('h', 'm')} (swing ${cnt('h', 'sw')}), Senate margin in ${cnt('s', 'm')} (swing ${cnt('s', 'sw')})`);
+console.log(`${out.length} precincts: House margin in ${cnt('h', 'm')} (swing ${cnt('h', 'sw')}), Senate margin in ${cnt('s', 'm')}`);

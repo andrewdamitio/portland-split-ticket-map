@@ -14,7 +14,7 @@
 //         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here; also tells which
 //         counties each House district spans).
 // Output: data/legislative_2026_preliminary.csv     one row per 2026 candidate
-//         data/legislative_swing_2024_2026.csv      one row per 2026 district: result, 2024 comparison, swing
+//         data/legislative_swing_2024_2026.csv      one row per House district: result, 2024 comparison, swing
 //         the LEG2026 line in index.html             what the two 2026 map views show
 //
 // Rules:
@@ -23,9 +23,8 @@
 //     their own party first consistently). A race is Democrat-vs-Republican only if different candidates hold the
 //     two lines. 2024 candidates are classified by the party in data/config/candidates.csv.
 //   * Two-party margin = (D - R) / (D + R). Swing = 2026 margin - 2024 margin, in points; positive = toward Democrats.
-//   * House: each district is compared with its own 2024 race. Senate: the seats up in 2026 were not on the 2024
-//     ballot, so each is compared with the 2024 House results of the two House districts it contains
-//     (SD n = HD 2n-1 + HD 2n), and only when both of those 2024 House races were Democrat-vs-Republican.
+//   * House: each district is compared with its own 2024 race. Senate: no swing. Oregon senators serve staggered
+//     four-year terms, so the seats up in 2026 were not on the 2024 ballot and there is no 2024 race to compare with.
 const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
@@ -142,17 +141,13 @@ for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.loca
     const a = y24['House ' + race.district];
     if (a && a.d && a.r) { m24 = margin(a.d, a.r); basis = `2024 HD ${race.district} race (${a.dName} vs ${a.rName})`; }
     else rec.n24 = `HD ${race.district} had no Democrat-vs-Republican race in 2024`;
-  } else {
-    const h1 = 2 * race.district - 1, h2 = 2 * race.district, a = y24['House ' + h1], b = y24['House ' + h2];
-    if (a && a.d && a.r && b && b.d && b.r) { m24 = margin(a.d + b.d, a.r + b.r); basis = `2024 House races in HD ${h1} and HD ${h2} combined`; }
-    else rec.n24 = `SD ${race.district} was not on the 2024 ballot, and its House districts (HD ${h1}, HD ${h2}) did not both have Democrat-vs-Republican races in 2024`;
   }
   if (m24 !== null) { rec.m24 = r1(m24); rec.basis = basis; }
   if (rec.m !== undefined && m24 !== null) rec.swing = r1(rec.m - m24);
   if (note) rec.note = note;
   if (flag.length && !note) rec.flag = flag.join('; ');
   (race.chamber === 'House' ? house : senate)[race.district] = rec;
-  swingRows.push([race.chamber, race.district, rec.dem || '', rec.rep || '', rec.dv ?? '', rec.rv ?? '',
+  if (race.chamber === 'House') swingRows.push([race.chamber, race.district, rec.dem || '', rec.rep || '', rec.dv ?? '', rec.rv ?? '',
     total - (rec.dv || 0) - (rec.rv || 0), rec.d2p ?? '', rec.m ?? '', rec.basis || '', rec.m24 ?? '', rec.swing ?? '', [note, rec.n24, rec.flag].filter(Boolean).join('; '), srcOf(race)]);
 }
 
@@ -225,4 +220,4 @@ fs.writeFileSync(HTML, lines.join('\n'));
 const cnt = o => Object.values(o).filter(x => x.swing !== undefined).length;
 console.log(`2026 results as of ${asof}: ${Object.keys(house).length} House, ${Object.keys(senate).length} Senate districts`);
 if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${certCounties.join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
-console.log(`swing computed for ${cnt(house)} House and ${cnt(senate)} Senate districts`);
+console.log(`swing computed for ${cnt(house)} House districts (none for the Senate: its 2026 seats were not on the 2024 ballot)`);

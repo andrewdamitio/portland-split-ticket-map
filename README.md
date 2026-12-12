@@ -15,13 +15,13 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/president_2024.csv`, `data/state_house_2024.csv`, `data/state_senate_2024.csv` | The same rows split by race (same columns), for when you only need one. |
 | `data/split_ticket_data.csv` | The per-precinct figures the map shows: two-party shares and differences, drop-off, notes, and third-party votes for President, House and Senate. Third-party votes are given as a total (`*_other`) and by party, e.g. `pres_lib`, `house_pgp`, `sen_nav`, `*_writein`. |
 | `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for the 58 districts entirely in the seventeen counties with 2026 precinct results (below), preliminary for the rest; the `source` column says which. |
-| `data/legislative_swing_2024_2026.csv` | One row per 2026 district (same mix of certified and preliminary, with a `source` column): two-party margins in 2026 and 2024, the swing, and what each was compared with. |
+| `data/legislative_swing_2024_2026.csv` | One row per House district (same mix of certified and preliminary, with a `source` column): two-party margins in 2026 and 2024, the swing, and what each was compared with. There is no Senate swing (see below). |
 | `data/full_vote_counts_2026.csv` | Certified 2026 precinct results for **Benton, Lane, Marion and Yamhill** counties: Governor, US Senate, US House, State Senate and State House. Same layout as the 2024 file, plus two columns (below). |
 | `data/full_vote_counts_2026_metro.csv` | The same for **Clackamas, Multnomah and Washington** counties, same layout. |
 | `data/full_vote_counts_2026_coast.csv` | The same for **Clatsop, Columbia and Tillamook** counties, same layout (precincts are named, as on the map). |
 | `data/full_vote_counts_2026_southwest.csv` | The same for **Coos, Curry, Jackson and Josephine** counties, same layout. |
 | `data/full_vote_counts_2026_central.csv` | The same for **Deschutes, Hood River and Linn** counties, same layout. |
-| `data/precincts_2026.csv` | One row per map precinct in those seventeen counties: 2026 State House and State Senate two-party margins, the 2024 margins they are compared with, and the swing. |
+| `data/precincts_2026.csv` | One row per map precinct in those seventeen counties: 2026 State House and State Senate two-party margins, and for the House the 2024 margin and the swing. |
 | `data/sources/` | The official county results files the numbers come from, plus the Secretary of State's certified totals. |
 | `data/extracted/` | Each county's results as read from its report, before joining (`_log.txt` lists every check and correction). |
 
@@ -126,8 +126,9 @@ districts are marked with a check mark in the side table and "Certified" in thei
   Independent, Working Families and Democratic parties). A race counts only if different candidates hold the two lines.
 - **Swing** = 2026 two-party margin minus 2024 two-party margin, in points; positive means toward Democrats.
 - **House:** each district is compared with its own 2024 race (38 of 60 districts had Democrat-vs-Republican races both years).
-- **Senate:** the 15 seats up in 2026 were not on the 2024 ballot, so each is compared with the combined 2024 House
-  results of its two House districts (SD n = HD 2n−1 + HD 2n), when both had Democrat-vs-Republican races (7 of 15).
+- **Senate:** no swing. Oregon senators serve staggered four-year terms, so none of the 15 seats up in 2026 was on
+  the 2024 ballot, and there is no 2024 race to compare them with. The 2024–26 swing tab shows the House only; the
+  2026 legislature tab still shows Senate results and margins.
 - Senate seat outlines are drawn from the two House district shapes, with their shared border removed.
 
 ### Precinct detail: seventeen counties
@@ -135,15 +136,15 @@ districts are marked with a check mark in the side table and "Certified" in thei
 The five `data/full_vote_counts_2026*.csv` files have certified precinct results for seventeen counties so far (984
 map precincts). On the two 2026 tabs,
 their precincts are shaded one by one over the district fills, with each precinct's State House or State Senate
-candidates, margin and swing in its popup (the Governor and US Senate races in the files are not used). `scripts/build_2026_precincts.js` builds them into
+candidates, margin and (House only) swing in its popup (the Governor and US Senate races in the files are not used). `scripts/build_2026_precincts.js` builds them into
 `data/precincts_2026.csv` and the `PREC2026` line in `index.html`.
 
 - **Checks** (the build stops if any fails): candidates + write-ins = total votes in every contest (for `<10` cells,
   the total must be reachable with 0–9 each; a `suppressed` cell can be anything up to the total); total +
   overvotes + undervotes = ballots cast, where all four are reported; every map precinct in those counties has
   results, and each is in the House and Senate district the map puts it in. All 4,547 contests pass.
-- **Precinct swing** compares each precinct with its own 2024 House race; for the Senate (not on the 2024 ballot)
-  also with the precinct's 2024 House race. It needs at least 50 two-party votes in both years, as on the 2024 views.
+- **Precinct swing** (House only) compares each precinct with its own 2024 House race. It needs at least 50
+  two-party votes in both years, as on the 2024 views.
 - **Split precincts:** five Lane precincts (741, 743, 1560, 1784, 1894) vote in two House districts. As in 2024, the
   part in the precinct's main district is mapped and the other part (20–143 ballots) is left out and noted.
 - **Jackson 27** also lists a 0-ballot HD 2 contest next to its HD 56 contest; only HD 56 is shown.
