@@ -819,12 +819,12 @@ function renderMarginPanel(view){
     });
   } else if (view === 'senUndervote') {
     data = window.UNDERVOTE_SD;
-    heading = 'Ballot drop-off by Senate district';
+    heading = '2024 Turnout Drop Off by Senate district';
     sub = 'Percentage of presidential two-party voters who did not cast a two-party Senate vote, aggregated by Senate district. Hover a row to highlight it; click to zoom to it.';
     caveat = 'SD 12* had an unusually strong minor-party Senate candidate (Independent/Working Families).<br>'+
              'This metric only counts D+R votes, so those votes look like "drop-off."<br>'+
              'Most of it isn\'t skipped ballots &mdash; it\'s votes for that candidate.';
-    thead.innerHTML = '<th class="l">SD</th><th class="l">Senate Dem</th><th>Drop-off</th>';
+    thead.innerHTML = '<th class="l">SD</th><th class="l">Senate Dem</th><th>Drop Off</th>';
     data.forEach(r => {
       const tr = document.createElement('tr'); tr.dataset.id = r.sd;
       const sdLabel = r.sd === '12' ? `${r.sd}*` : r.sd;
@@ -869,9 +869,9 @@ function renderMarginPanel(view){
     });
   } else if (view === 'undervote') {
     data = window.UNDERVOTE_HD;
-    heading = 'Ballot drop-off by House district';
+    heading = '2024 Turnout Drop Off by House district';
     sub = 'Percentage of presidential two-party voters who did not cast a two-party House vote, aggregated by House district. Hover a row to highlight it; click to zoom to it.';
-    thead.innerHTML = '<th class="l">HD</th><th class="l">House Dem</th><th>Drop-off</th>';
+    thead.innerHTML = '<th class="l">HD</th><th class="l">House Dem</th><th>Drop Off</th>';
     data.forEach(r => {
       const tr = document.createElement('tr'); tr.dataset.id = r.hd;
       tr.innerHTML = `<td class="l"><span class="hd">${r.hd}</span><br><span class="co">${r.counties}</span></td>`+
@@ -950,25 +950,25 @@ const LEGEND={
     sub:'Ten Democrat-vs-Republican State Senate districts (SD 1, 2, 5, 9, 12, 18, 22, 25, 27, 28). Gray: a Senate race without both a Democrat and a Republican. Unshaded: seat not on the 2024 ballot.'
   },
   undervote:{
-    title:'Presidential → House ballot drop-off',
+    title:'2024 Turnout Drop Off: State House',
     ramp:'linear-gradient(90deg,#f5f5f5,#fdcc8a,#d95f0e)',
     lab:'<span>0%</span><span>4%</span><span>8%+</span>',
     rows:`<div class="row"><span class="sw" style="background:#f5f5f5;border:1px solid #ccc"></span>Light &mdash; little or no ballot drop-off</div>`+
          `<div class="row"><span class="sw" style="background:#d95f0e"></span>Orange &mdash; many voters skipped the House race</div>`+
          `<div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican House race, or too few votes to compare</div>`+
          `<div class="row"><span class="lineSw"></span>Bold line &mdash; State House district boundary</div>`,
-    h1:'How many presidential voters skipped the State House race?',
+    h1:'2024 Turnout Drop Off: State House',
     sub:'Percentage of presidential two-party voters (Harris + Trump) who did not cast a two-party State House vote (Dem + Rep) in the same precinct. Higher values suggest voters left the House race blank or voted third-party at higher rates.'
   },
   senUndervote:{
-    title:'Presidential \u2192 Senate ballot drop-off',
+    title:'2024 Turnout Drop Off: State Senate',
     ramp:'linear-gradient(90deg,#f5f5f5,#fdcc8a,#d95f0e)',
     lab:'<span>0%</span><span>4%</span><span>8%+</span>',
     rows:`<div class="row"><span class="sw" style="background:#f5f5f5;border:1px solid #ccc"></span>Light &mdash; little or no ballot drop-off</div>`+
          `<div class="row"><span class="sw" style="background:#d95f0e"></span>Orange &mdash; many voters skipped the Senate race</div>`+
          `<div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; Senate race without both a Democrat and a Republican</div>`+`<div class="row"><span class="sw" style="background:#fff;border:1px solid #ccc"></span>Unshaded &mdash; Senate seat not on the 2024 ballot</div>`+
          `<div class="row"><span class="lineSw"></span>Bold line &mdash; State Senate district boundary</div>`,
-    h1:'How many presidential voters skipped the State Senate race?',
+    h1:'2024 Turnout Drop Off: State Senate',
     sub:'Percentage of presidential two-party voters (Harris + Trump) who did not cast a two-party State Senate vote (Dem + Rep) in the same precinct. Higher values suggest voters left the Senate race blank or voted third-party at higher rates.'
   }
 };
