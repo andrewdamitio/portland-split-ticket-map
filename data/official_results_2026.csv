@@ -1,0 +1,926 @@
+office,district,county,candidate,party,elected,votes
+US Senate,,Baker,David Brock Smith,R,,5793
+US Senate,,Baker,Jeff Merkley,D,yes,2219
+US Senate,,Baker,Gary Lyndon Dye,L,,121
+US Senate,,Baker,Chris Henry,P,,121
+US Senate,,Baker,Write-in,,,5
+US Senate,,Benton,David Brock Smith,R,,12557
+US Senate,,Benton,Jeff Merkley,D,yes,30788
+US Senate,,Benton,Gary Lyndon Dye,L,,414
+US Senate,,Benton,Chris Henry,P,,1193
+US Senate,,Benton,Write-in,,,25
+US Senate,,Clackamas,David Brock Smith,R,,90863
+US Senate,,Clackamas,Jeff Merkley,D,yes,119188
+US Senate,,Clackamas,Gary Lyndon Dye,L,,2233
+US Senate,,Clackamas,Chris Henry,P,,3938
+US Senate,,Clackamas,Write-in,,,102
+US Senate,,Clatsop,David Brock Smith,R,,8111
+US Senate,,Clatsop,Jeff Merkley,D,yes,11527
+US Senate,,Clatsop,Gary Lyndon Dye,L,,236
+US Senate,,Clatsop,Chris Henry,P,,454
+US Senate,,Clatsop,Write-in,,,10
+US Senate,,Columbia,David Brock Smith,R,,13950
+US Senate,,Columbia,Jeff Merkley,D,yes,11828
+US Senate,,Columbia,Gary Lyndon Dye,L,,439
+US Senate,,Columbia,Chris Henry,P,,609
+US Senate,,Columbia,Write-in,,,29
+US Senate,,Coos,David Brock Smith,R,,16830
+US Senate,,Coos,Jeff Merkley,D,yes,11858
+US Senate,,Coos,Gary Lyndon Dye,L,,385
+US Senate,,Coos,Chris Henry,P,,594
+US Senate,,Coos,Write-in,,,33
+US Senate,,Crook,David Brock Smith,R,,10315
+US Senate,,Crook,Jeff Merkley,D,yes,3545
+US Senate,,Crook,Gary Lyndon Dye,L,,163
+US Senate,,Crook,Chris Henry,P,,177
+US Senate,,Crook,Write-in,,,7
+US Senate,,Curry,David Brock Smith,R,,6505
+US Senate,,Curry,Jeff Merkley,D,yes,5052
+US Senate,,Curry,Gary Lyndon Dye,L,,163
+US Senate,,Curry,Chris Henry,P,,199
+US Senate,,Curry,Write-in,,,22
+US Senate,,Deschutes,David Brock Smith,R,,46291
+US Senate,,Deschutes,Jeff Merkley,D,yes,64513
+US Senate,,Deschutes,Gary Lyndon Dye,L,,1164
+US Senate,,Deschutes,Chris Henry,P,,1914
+US Senate,,Deschutes,Write-in,,,38
+US Senate,,Douglas,David Brock Smith,R,,35424
+US Senate,,Douglas,Jeff Merkley,D,yes,16679
+US Senate,,Douglas,Gary Lyndon Dye,L,,628
+US Senate,,Douglas,Chris Henry,P,,1059
+US Senate,,Douglas,Write-in,,,67
+US Senate,,Gilliam,David Brock Smith,R,,656
+US Senate,,Gilliam,Jeff Merkley,D,yes,304
+US Senate,,Gilliam,Gary Lyndon Dye,L,,14
+US Senate,,Gilliam,Chris Henry,P,,15
+US Senate,,Gilliam,Write-in,,,0
+US Senate,,Grant,David Brock Smith,R,,2820
+US Senate,,Grant,Jeff Merkley,D,yes,792
+US Senate,,Grant,Gary Lyndon Dye,L,,51
+US Senate,,Grant,Chris Henry,P,,50
+US Senate,,Grant,Write-in,,,8
+US Senate,,Harney,David Brock Smith,R,,2764
+US Senate,,Harney,Jeff Merkley,D,yes,811
+US Senate,,Harney,Gary Lyndon Dye,L,,54
+US Senate,,Harney,Chris Henry,P,,52
+US Senate,,Harney,Write-in,,,5
+US Senate,,Hood River,David Brock Smith,R,,3170
+US Senate,,Hood River,Jeff Merkley,D,yes,8046
+US Senate,,Hood River,Gary Lyndon Dye,L,,118
+US Senate,,Hood River,Chris Henry,P,,262
+US Senate,,Hood River,Write-in,,,10
+US Senate,,Jackson,David Brock Smith,R,,49960
+US Senate,,Jackson,Jeff Merkley,D,yes,50195
+US Senate,,Jackson,Gary Lyndon Dye,L,,1061
+US Senate,,Jackson,Chris Henry,P,,1934
+US Senate,,Jackson,Write-in,,,107
+US Senate,,Jefferson,David Brock Smith,R,,6198
+US Senate,,Jefferson,Jeff Merkley,D,yes,3784
+US Senate,,Jefferson,Gary Lyndon Dye,L,,144
+US Senate,,Jefferson,Chris Henry,P,,173
+US Senate,,Jefferson,Write-in,,,10
+US Senate,,Josephine,David Brock Smith,R,,24638
+US Senate,,Josephine,Jeff Merkley,D,yes,14959
+US Senate,,Josephine,Gary Lyndon Dye,L,,488
+US Senate,,Josephine,Chris Henry,P,,665
+US Senate,,Josephine,Write-in,,,66
+US Senate,,Klamath,David Brock Smith,R,,19674
+US Senate,,Klamath,Jeff Merkley,D,yes,8772
+US Senate,,Klamath,Gary Lyndon Dye,L,,347
+US Senate,,Klamath,Chris Henry,P,,451
+US Senate,,Klamath,Write-in,,,39
+US Senate,,Lake,David Brock Smith,R,,2857
+US Senate,,Lake,Jeff Merkley,D,yes,646
+US Senate,,Lake,Gary Lyndon Dye,L,,34
+US Senate,,Lake,Chris Henry,P,,44
+US Senate,,Lake,Write-in,,,8
+US Senate,,Lane,David Brock Smith,R,,65351
+US Senate,,Lane,Jeff Merkley,D,yes,115585
+US Senate,,Lane,Gary Lyndon Dye,L,,1908
+US Senate,,Lane,Chris Henry,P,,4732
+US Senate,,Lane,Write-in,,,121
+US Senate,,Lincoln,David Brock Smith,R,,9393
+US Senate,,Lincoln,Jeff Merkley,D,yes,15813
+US Senate,,Lincoln,Gary Lyndon Dye,L,,291
+US Senate,,Lincoln,Chris Henry,P,,627
+US Senate,,Lincoln,Write-in,,,9
+US Senate,,Linn,David Brock Smith,R,,36368
+US Senate,,Linn,Jeff Merkley,D,yes,23752
+US Senate,,Linn,Gary Lyndon Dye,L,,858
+US Senate,,Linn,Chris Henry,P,,1414
+US Senate,,Linn,Write-in,,,46
+US Senate,,Malheur,David Brock Smith,R,,6088
+US Senate,,Malheur,Jeff Merkley,D,yes,2646
+US Senate,,Malheur,Gary Lyndon Dye,L,,135
+US Senate,,Malheur,Chris Henry,P,,166
+US Senate,,Malheur,Write-in,,,6
+US Senate,,Marion,David Brock Smith,R,,63657
+US Senate,,Marion,Jeff Merkley,D,yes,71745
+US Senate,,Marion,Gary Lyndon Dye,L,,1705
+US Senate,,Marion,Chris Henry,P,,3047
+US Senate,,Marion,Write-in,,,84
+US Senate,,Morrow,David Brock Smith,R,,2741
+US Senate,,Morrow,Jeff Merkley,D,yes,1157
+US Senate,,Morrow,Gary Lyndon Dye,L,,52
+US Senate,,Morrow,Chris Henry,P,,75
+US Senate,,Morrow,Write-in,,,5
+US Senate,,Multnomah,David Brock Smith,R,,55086
+US Senate,,Multnomah,Jeff Merkley,D,yes,305397
+US Senate,,Multnomah,Gary Lyndon Dye,L,,2487
+US Senate,,Multnomah,Chris Henry,P,,11065
+US Senate,,Multnomah,Write-in,,,200
+US Senate,,Polk,David Brock Smith,R,,20553
+US Senate,,Polk,Jeff Merkley,D,yes,20240
+US Senate,,Polk,Gary Lyndon Dye,L,,525
+US Senate,,Polk,Chris Henry,P,,916
+US Senate,,Polk,Write-in,,,33
+US Senate,,Sherman,David Brock Smith,R,,768
+US Senate,,Sherman,Jeff Merkley,D,yes,230
+US Senate,,Sherman,Gary Lyndon Dye,L,,12
+US Senate,,Sherman,Chris Henry,P,,15
+US Senate,,Sherman,Write-in,,,1
+US Senate,,Tillamook,David Brock Smith,R,,6880
+US Senate,,Tillamook,Jeff Merkley,D,yes,7272
+US Senate,,Tillamook,Gary Lyndon Dye,L,,142
+US Senate,,Tillamook,Chris Henry,P,,318
+US Senate,,Tillamook,Write-in,,,6
+US Senate,,Umatilla,David Brock Smith,R,,16627
+US Senate,,Umatilla,Jeff Merkley,D,yes,8523
+US Senate,,Umatilla,Gary Lyndon Dye,L,,362
+US Senate,,Umatilla,Chris Henry,P,,450
+US Senate,,Umatilla,Write-in,,,11
+US Senate,,Union,David Brock Smith,R,,8422
+US Senate,,Union,Jeff Merkley,D,yes,3673
+US Senate,,Union,Gary Lyndon Dye,L,,137
+US Senate,,Union,Chris Henry,P,,238
+US Senate,,Union,Write-in,,,8
+US Senate,,Wallowa,David Brock Smith,R,,3015
+US Senate,,Wallowa,Jeff Merkley,D,yes,1455
+US Senate,,Wallowa,Gary Lyndon Dye,L,,45
+US Senate,,Wallowa,Chris Henry,P,,61
+US Senate,,Wallowa,Write-in,,,4
+US Senate,,Wasco,David Brock Smith,R,,5561
+US Senate,,Wasco,Jeff Merkley,D,yes,5681
+US Senate,,Wasco,Gary Lyndon Dye,L,,182
+US Senate,,Wasco,Chris Henry,P,,266
+US Senate,,Wasco,Write-in,,,7
+US Senate,,Washington,David Brock Smith,R,,77566
+US Senate,,Washington,Jeff Merkley,D,yes,178884
+US Senate,,Washington,Gary Lyndon Dye,L,,2685
+US Senate,,Washington,Chris Henry,P,,6595
+US Senate,,Washington,Write-in,,,193
+US Senate,,Wheeler,David Brock Smith,R,,543
+US Senate,,Wheeler,Jeff Merkley,D,yes,201
+US Senate,,Wheeler,Gary Lyndon Dye,L,,8
+US Senate,,Wheeler,Chris Henry,P,,28
+US Senate,,Wheeler,Write-in,,,0
+US Senate,,Yamhill,David Brock Smith,R,,24723
+US Senate,,Yamhill,Jeff Merkley,D,yes,24194
+US Senate,,Yamhill,Gary Lyndon Dye,L,,560
+US Senate,,Yamhill,Chris Henry,P,,1029
+US Senate,,Yamhill,Write-in,,,41
+US House,1,Clatsop,Barbara J Kahl,R,,8225
+US House,1,Clatsop,Suzanne Bonamici,D,yes,11981
+US House,1,Clatsop,Write-in,,,12
+US House,1,Columbia,Barbara J Kahl,R,,14372
+US House,1,Columbia,Suzanne Bonamici,D,yes,12284
+US House,1,Columbia,Write-in,,,41
+US House,1,Multnomah,Barbara J Kahl,R,,8411
+US House,1,Multnomah,Suzanne Bonamici,D,yes,77237
+US House,1,Multnomah,Write-in,,,135
+US House,1,Tillamook,Barbara J Kahl,R,,7047
+US House,1,Tillamook,Suzanne Bonamici,D,yes,7486
+US House,1,Tillamook,Write-in,,,20
+US House,1,Washington,Barbara J Kahl,R,,55446
+US House,1,Washington,Suzanne Bonamici,D,yes,125007
+US House,1,Washington,Write-in,,,321
+US House,2,Baker,Chris Beck,D,,2167
+US House,2,Baker,Cliff Bentz,R,yes,5992
+US House,2,Baker,Write-in,,,13
+US House,2,Clackamas,Chris Beck,D,,0
+US House,2,Clackamas,Cliff Bentz,R,yes,0
+US House,2,Clackamas,Write-in,,,0
+US House,2,Crook,Chris Beck,D,,3552
+US House,2,Crook,Cliff Bentz,R,yes,10569
+US House,2,Crook,Write-in,,,15
+US House,2,Deschutes,Chris Beck,D,,5709
+US House,2,Deschutes,Cliff Bentz,R,yes,8587
+US House,2,Deschutes,Write-in,,,9
+US House,2,Douglas,Chris Beck,D,,2962
+US House,2,Douglas,Cliff Bentz,R,yes,7641
+US House,2,Douglas,Write-in,,,22
+US House,2,Gilliam,Chris Beck,D,,281
+US House,2,Gilliam,Cliff Bentz,R,yes,698
+US House,2,Gilliam,Write-in,,,1
+US House,2,Grant,Chris Beck,D,,731
+US House,2,Grant,Cliff Bentz,R,yes,2965
+US House,2,Grant,Write-in,,,14
+US House,2,Harney,Chris Beck,D,,769
+US House,2,Harney,Cliff Bentz,R,yes,2895
+US House,2,Harney,Write-in,,,14
+US House,2,Jackson,Chris Beck,D,,51340
+US House,2,Jackson,Cliff Bentz,R,yes,51400
+US House,2,Jackson,Write-in,,,92
+US House,2,Jefferson,Chris Beck,D,,3712
+US House,2,Jefferson,Cliff Bentz,R,yes,6374
+US House,2,Jefferson,Write-in,,,12
+US House,2,Josephine,Chris Beck,D,,15136
+US House,2,Josephine,Cliff Bentz,R,yes,25360
+US House,2,Josephine,Write-in,,,42
+US House,2,Klamath,Chris Beck,D,,8639
+US House,2,Klamath,Cliff Bentz,R,yes,20407
+US House,2,Klamath,Write-in,,,34
+US House,2,Lake,Chris Beck,D,,604
+US House,2,Lake,Cliff Bentz,R,yes,2961
+US House,2,Lake,Write-in,,,7
+US House,2,Malheur,Chris Beck,D,,2675
+US House,2,Malheur,Cliff Bentz,R,yes,6328
+US House,2,Malheur,Write-in,,,14
+US House,2,Marion,Chris Beck,D,,0
+US House,2,Marion,Cliff Bentz,R,yes,0
+US House,2,Marion,Write-in,,,0
+US House,2,Morrow,Chris Beck,D,,1126
+US House,2,Morrow,Cliff Bentz,R,yes,2832
+US House,2,Morrow,Write-in,,,6
+US House,2,Sherman,Chris Beck,D,,218
+US House,2,Sherman,Cliff Bentz,R,yes,808
+US House,2,Sherman,Write-in,,,3
+US House,2,Umatilla,Chris Beck,D,,8738
+US House,2,Umatilla,Cliff Bentz,R,yes,17084
+US House,2,Umatilla,Write-in,,,40
+US House,2,Union,Chris Beck,D,,3810
+US House,2,Union,Cliff Bentz,R,yes,8508
+US House,2,Union,Write-in,,,18
+US House,2,Wallowa,Chris Beck,D,,1507
+US House,2,Wallowa,Cliff Bentz,R,yes,3030
+US House,2,Wallowa,Write-in,,,6
+US House,2,Wasco,Chris Beck,D,,5774
+US House,2,Wasco,Cliff Bentz,R,yes,5755
+US House,2,Wasco,Write-in,,,23
+US House,2,Wheeler,Chris Beck,D,,199
+US House,2,Wheeler,Cliff Bentz,R,yes,578
+US House,2,Wheeler,Write-in,,,1
+US House,3,Clackamas,Maxine E Dexter,D,yes,19212
+US House,3,Clackamas,Loran Ayles,R,,22060
+US House,3,Clackamas,Write-in,,,40
+US House,3,Hood River,Maxine E Dexter,D,yes,8167
+US House,3,Hood River,Loran Ayles,R,,3192
+US House,3,Hood River,Write-in,,,41
+US House,3,Multnomah,Maxine E Dexter,D,yes,211724
+US House,3,Multnomah,Loran Ayles,R,,43703
+US House,3,Multnomah,Write-in,,,560
+US House,4,Benton,Monique DeSpain,R,,13593
+US House,4,Benton,Val Hoyle,D,yes,29382
+US House,4,Benton,Justin Filip,PG,,1824
+US House,4,Benton,Write-in,,,34
+US House,4,Coos,Monique DeSpain,R,,17400
+US House,4,Coos,Val Hoyle,D,yes,11387
+US House,4,Coos,Justin Filip,PG,,895
+US House,4,Coos,Write-in,,,37
+US House,4,Curry,Monique DeSpain,R,,6499
+US House,4,Curry,Val Hoyle,D,yes,4991
+US House,4,Curry,Justin Filip,PG,,302
+US House,4,Curry,Write-in,,,15
+US House,4,Douglas,Monique DeSpain,R,,28852
+US House,4,Douglas,Val Hoyle,D,yes,12822
+US House,4,Douglas,Justin Filip,PG,,1296
+US House,4,Douglas,Write-in,,,64
+US House,4,Lane,Monique DeSpain,R,,70648
+US House,4,Lane,Val Hoyle,D,yes,110242
+US House,4,Lane,Justin Filip,PG,,6891
+US House,4,Lane,Write-in,,,170
+US House,4,Lincoln,Monique DeSpain,R,,9784
+US House,4,Lincoln,Val Hoyle,D,yes,15272
+US House,4,Lincoln,Justin Filip,PG,,860
+US House,4,Lincoln,Write-in,,,19
+US House,4,Linn,Monique DeSpain,R,,293
+US House,4,Linn,Val Hoyle,D,yes,393
+US House,4,Linn,Justin Filip,PG,,18
+US House,4,Linn,Write-in,,,0
+US House,5,Clackamas,Janelle S Bynum,D,yes,85573
+US House,5,Clackamas,Andrea Townsend,PG,,3344
+US House,5,Clackamas,Patti Adair,R,,63124
+US House,5,Clackamas,Write-in,,,102
+US House,5,Deschutes,Janelle S Bynum,D,yes,57408
+US House,5,Deschutes,Andrea Townsend,PG,,1743
+US House,5,Deschutes,Patti Adair,R,,40249
+US House,5,Deschutes,Write-in,,,63
+US House,5,Jefferson,Janelle S Bynum,D,yes,4
+US House,5,Jefferson,Andrea Townsend,PG,,1
+US House,5,Jefferson,Patti Adair,R,,6
+US House,5,Jefferson,Write-in,,,0
+US House,5,Linn,Janelle S Bynum,D,yes,22966
+US House,5,Linn,Andrea Townsend,PG,,1564
+US House,5,Linn,Patti Adair,R,,36726
+US House,5,Linn,Write-in,,,61
+US House,5,Marion,Janelle S Bynum,D,yes,9445
+US House,5,Marion,Andrea Townsend,PG,,616
+US House,5,Marion,Patti Adair,R,,15941
+US House,5,Marion,Write-in,,,39
+US House,5,Multnomah,Janelle S Bynum,D,yes,21657
+US House,5,Multnomah,Andrea Townsend,PG,,906
+US House,5,Multnomah,Patti Adair,R,,3907
+US House,5,Multnomah,Write-in,,,18
+US House,6,Clackamas,Andrea Salinas,D,yes,12459
+US House,6,Clackamas,David Russ,R,,7327
+US House,6,Clackamas,Write-in,,,15
+US House,6,Marion,Andrea Salinas,D,yes,63999
+US House,6,Marion,David Russ,R,,48857
+US House,6,Marion,Write-in,,,138
+US House,6,Polk,Andrea Salinas,D,yes,20932
+US House,6,Polk,David Russ,R,,20958
+US House,6,Polk,Write-in,,,58
+US House,6,Washington,Andrea Salinas,D,yes,58040
+US House,6,Washington,David Russ,R,,25567
+US House,6,Washington,Write-in,,,95
+US House,6,Yamhill,Andrea Salinas,D,yes,24946
+US House,6,Yamhill,David Russ,R,,25175
+US House,6,Yamhill,Write-in,,,55
+Governor,,Baker,Brett Smith,PG,,234
+Governor,,Baker,Tina Kotek,D,yes,1762
+Governor,,Baker,Christine Drazan,R,,6303
+Governor,,Baker,Write-in,,,5
+Governor,,Benton,Brett Smith,PG,,1305
+Governor,,Benton,Tina Kotek,D,yes,28739
+Governor,,Benton,Christine Drazan,R,,14845
+Governor,,Benton,Write-in,,,65
+Governor,,Clackamas,Brett Smith,PG,,5630
+Governor,,Clackamas,Tina Kotek,D,yes,106906
+Governor,,Clackamas,Christine Drazan,R,,105511
+Governor,,Clackamas,Write-in,,,226
+Governor,,Clatsop,Brett Smith,PG,,748
+Governor,,Clatsop,Tina Kotek,D,yes,10319
+Governor,,Clatsop,Christine Drazan,R,,9299
+Governor,,Clatsop,Write-in,,,37
+Governor,,Columbia,Brett Smith,PG,,1149
+Governor,,Columbia,Tina Kotek,D,yes,10238
+Governor,,Columbia,Christine Drazan,R,,15668
+Governor,,Columbia,Write-in,,,60
+Governor,,Coos,Brett Smith,PG,,1055
+Governor,,Coos,Tina Kotek,D,yes,10891
+Governor,,Coos,Christine Drazan,R,,18505
+Governor,,Coos,Write-in,,,27
+Governor,,Crook,Brett Smith,PG,,343
+Governor,,Crook,Tina Kotek,D,yes,2911
+Governor,,Crook,Christine Drazan,R,,11043
+Governor,,Crook,Write-in,,,12
+Governor,,Curry,Brett Smith,PG,,381
+Governor,,Curry,Tina Kotek,D,yes,4667
+Governor,,Curry,Christine Drazan,R,,6910
+Governor,,Curry,Write-in,,,13
+Governor,,Deschutes,Brett Smith,PG,,2673
+Governor,,Deschutes,Tina Kotek,D,yes,58786
+Governor,,Deschutes,Christine Drazan,R,,52829
+Governor,,Deschutes,Write-in,,,104
+Governor,,Douglas,Brett Smith,PG,,1806
+Governor,,Douglas,Tina Kotek,D,yes,14175
+Governor,,Douglas,Christine Drazan,R,,38212
+Governor,,Douglas,Write-in,,,70
+Governor,,Gilliam,Brett Smith,PG,,30
+Governor,,Gilliam,Tina Kotek,D,yes,235
+Governor,,Gilliam,Christine Drazan,R,,731
+Governor,,Gilliam,Write-in,,,2
+Governor,,Grant,Brett Smith,PG,,97
+Governor,,Grant,Tina Kotek,D,yes,584
+Governor,,Grant,Christine Drazan,R,,3065
+Governor,,Grant,Write-in,,,7
+Governor,,Harney,Brett Smith,PG,,102
+Governor,,Harney,Tina Kotek,D,yes,608
+Governor,,Harney,Christine Drazan,R,,3052
+Governor,,Harney,Write-in,,,7
+Governor,,Hood River,Brett Smith,PG,,371
+Governor,,Hood River,Tina Kotek,D,yes,7341
+Governor,,Hood River,Christine Drazan,R,,3872
+Governor,,Hood River,Write-in,,,13
+Governor,,Jackson,Brett Smith,PG,,2914
+Governor,,Jackson,Tina Kotek,D,yes,45939
+Governor,,Jackson,Christine Drazan,R,,54540
+Governor,,Jackson,Write-in,,,101
+Governor,,Jefferson,Brett Smith,PG,,285
+Governor,,Jefferson,Tina Kotek,D,yes,3285
+Governor,,Jefferson,Christine Drazan,R,,6814
+Governor,,Jefferson,Write-in,,,10
+Governor,,Josephine,Brett Smith,PG,,1159
+Governor,,Josephine,Tina Kotek,D,yes,13247
+Governor,,Josephine,Christine Drazan,R,,26779
+Governor,,Josephine,Write-in,,,61
+Governor,,Klamath,Brett Smith,PG,,851
+Governor,,Klamath,Tina Kotek,D,yes,7306
+Governor,,Klamath,Christine Drazan,R,,21291
+Governor,,Klamath,Write-in,,,24
+Governor,,Lake,Brett Smith,PG,,78
+Governor,,Lake,Tina Kotek,D,yes,506
+Governor,,Lake,Christine Drazan,R,,3038
+Governor,,Lake,Write-in,,,5
+Governor,,Lane,Brett Smith,PG,,6092
+Governor,,Lane,Tina Kotek,D,yes,107180
+Governor,,Lane,Christine Drazan,R,,74679
+Governor,,Lane,Write-in,,,213
+Governor,,Lincoln,Brett Smith,PG,,913
+Governor,,Lincoln,Tina Kotek,D,yes,14621
+Governor,,Lincoln,Christine Drazan,R,,10662
+Governor,,Lincoln,Write-in,,,29
+Governor,,Linn,Brett Smith,PG,,2249
+Governor,,Linn,Tina Kotek,D,yes,20920
+Governor,,Linn,Christine Drazan,R,,39797
+Governor,,Linn,Write-in,,,61
+Governor,,Malheur,Brett Smith,PG,,265
+Governor,,Malheur,Tina Kotek,D,yes,2348
+Governor,,Malheur,Christine Drazan,R,,6520
+Governor,,Malheur,Write-in,,,11
+Governor,,Marion,Brett Smith,PG,,4042
+Governor,,Marion,Tina Kotek,D,yes,66959
+Governor,,Marion,Christine Drazan,R,,72030
+Governor,,Marion,Write-in,,,172
+Governor,,Morrow,Brett Smith,PG,,135
+Governor,,Morrow,Tina Kotek,D,yes,951
+Governor,,Morrow,Christine Drazan,R,,2983
+Governor,,Morrow,Write-in,,,1
+Governor,,Multnomah,Brett Smith,PG,,10624
+Governor,,Multnomah,Tina Kotek,D,yes,291872
+Governor,,Multnomah,Christine Drazan,R,,71244
+Governor,,Multnomah,Write-in,,,456
+Governor,,Polk,Brett Smith,PG,,1354
+Governor,,Polk,Tina Kotek,D,yes,18332
+Governor,,Polk,Christine Drazan,R,,23111
+Governor,,Polk,Write-in,,,65
+Governor,,Sherman,Brett Smith,PG,,33
+Governor,,Sherman,Tina Kotek,D,yes,175
+Governor,,Sherman,Christine Drazan,R,,830
+Governor,,Sherman,Write-in,,,3
+Governor,,Tillamook,Brett Smith,PG,,481
+Governor,,Tillamook,Tina Kotek,D,yes,6608
+Governor,,Tillamook,Christine Drazan,R,,7638
+Governor,,Tillamook,Write-in,,,24
+Governor,,Umatilla,Brett Smith,PG,,804
+Governor,,Umatilla,Tina Kotek,D,yes,7305
+Governor,,Umatilla,Christine Drazan,R,,18158
+Governor,,Umatilla,Write-in,,,16
+Governor,,Union,Brett Smith,PG,,414
+Governor,,Union,Tina Kotek,D,yes,3105
+Governor,,Union,Christine Drazan,R,,9047
+Governor,,Union,Write-in,,,12
+Governor,,Wallowa,Brett Smith,PG,,114
+Governor,,Wallowa,Tina Kotek,D,yes,1256
+Governor,,Wallowa,Christine Drazan,R,,3232
+Governor,,Wallowa,Write-in,,,4
+Governor,,Wasco,Brett Smith,PG,,475
+Governor,,Wasco,Tina Kotek,D,yes,5028
+Governor,,Wasco,Christine Drazan,R,,6213
+Governor,,Wasco,Write-in,,,11
+Governor,,Washington,Brett Smith,PG,,7609
+Governor,,Washington,Tina Kotek,D,yes,165859
+Governor,,Washington,Christine Drazan,R,,92922
+Governor,,Washington,Write-in,,,407
+Governor,,Wheeler,Brett Smith,PG,,31
+Governor,,Wheeler,Tina Kotek,D,yes,159
+Governor,,Wheeler,Christine Drazan,R,,596
+Governor,,Wheeler,Write-in,,,0
+Governor,,Yamhill,Brett Smith,PG,,1462
+Governor,,Yamhill,Tina Kotek,D,yes,21674
+Governor,,Yamhill,Christine Drazan,R,,27625
+Governor,,Yamhill,Write-in,,,68
+State Senate,3,Jackson,Denise D Krause,D,yes,35307
+State Senate,3,Jackson,Clay Bearnson,I,,2578
+State Senate,3,Jackson,Brad Hicks,R,,27390
+State Senate,3,Jackson,Write-in,,,42
+State Senate,4,Lane,Floyd Prozanski,D,yes,40606
+State Senate,4,Lane,Write-in,,,1308
+State Senate,6,Lane,Sierrah Williams,D,,16296
+State Senate,6,Lane,Jack Tibbetts,R,yes,20055
+State Senate,6,Lane,Caleb Ticer,L,,698
+State Senate,6,Lane,Write-in,,,29
+State Senate,6,Linn,Sierrah Williams,D,,9179
+State Senate,6,Linn,Jack Tibbetts,R,yes,21703
+State Senate,6,Linn,Caleb Ticer,L,,710
+State Senate,6,Linn,Write-in,,,28
+State Senate,6,Marion,Sierrah Williams,D,,729
+State Senate,6,Marion,Jack Tibbetts,R,yes,1431
+State Senate,6,Marion,Caleb Ticer,L,,39
+State Senate,6,Marion,Write-in,,,0
+State Senate,7,Lane,James I Manning Jr,D,yes,46601
+State Senate,7,Lane,Jack (Jake) D Huff,R,,21972
+State Senate,7,Lane,Write-in,,,248
+State Senate,8,Benton,Sara Gelser Blouin,D,yes,26607
+State Senate,8,Benton,Valerie Draper Woldeit,R,,8527
+State Senate,8,Benton,Write-in,,,86
+State Senate,8,Linn,Sara Gelser Blouin,D,yes,13739
+State Senate,8,Linn,Valerie Draper Woldeit,R,,12979
+State Senate,8,Linn,Write-in,,,51
+State Senate,8,Marion,Sara Gelser Blouin,D,yes,909
+State Senate,8,Marion,Valerie Draper Woldeit,R,,1615
+State Senate,8,Marion,Write-in,,,2
+State Senate,10,Marion,Deb Patterson,D,yes,24131
+State Senate,10,Marion,Angela Plowhead,R,,15843
+State Senate,10,Marion,Write-in,,,48
+State Senate,10,Polk,Deb Patterson,D,yes,13090
+State Senate,10,Polk,Angela Plowhead,R,,10008
+State Senate,10,Polk,Write-in,,,24
+State Senate,11,Marion,Virginia Stapleton,D,yes,26796
+State Senate,11,Marion,Tracy M Cramer,R,,20654
+State Senate,11,Marion,Write-in,,,92
+State Senate,13,Clackamas,Tim E Nelson,L,,237
+State Senate,13,Clackamas,Courtney Neron Misslin,D,yes,7771
+State Senate,13,Clackamas,Glenn Lancaster,R,,5547
+State Senate,13,Clackamas,Write-in,,,9
+State Senate,13,Washington,Tim E Nelson,L,,960
+State Senate,13,Washington,Courtney Neron Misslin,D,yes,34117
+State Senate,13,Washington,Glenn Lancaster,R,,17408
+State Senate,13,Washington,Write-in,,,37
+State Senate,13,Yamhill,Tim E Nelson,L,,17
+State Senate,13,Yamhill,Courtney Neron Misslin,D,yes,313
+State Senate,13,Yamhill,Glenn Lancaster,R,,410
+State Senate,13,Yamhill,Write-in,,,3
+State Senate,15,Washington,Myrna A Munoz,D,yes,36402
+State Senate,15,Washington,Harold Hutchison,R,,17466
+State Senate,15,Washington,Write-in,,,178
+State Senate,16,Clatsop,Courtney Bangs,R,yes,8990
+State Senate,16,Clatsop,Rachel Armitage,D,,10374
+State Senate,16,Clatsop,Melisa Finkle,I,,787
+State Senate,16,Clatsop,Write-in,,,9
+State Senate,16,Columbia,Courtney Bangs,R,yes,14295
+State Senate,16,Columbia,Rachel Armitage,D,,10878
+State Senate,16,Columbia,Melisa Finkle,I,,1337
+State Senate,16,Columbia,Write-in,,,32
+State Senate,16,Multnomah,Courtney Bangs,R,yes,528
+State Senate,16,Multnomah,Rachel Armitage,D,,991
+State Senate,16,Multnomah,Melisa Finkle,I,,83
+State Senate,16,Multnomah,Write-in,,,1
+State Senate,16,Tillamook,Courtney Bangs,R,yes,7254
+State Senate,16,Tillamook,Rachel Armitage,D,,6791
+State Senate,16,Tillamook,Melisa Finkle,I,,508
+State Senate,16,Tillamook,Write-in,,,9
+State Senate,16,Washington,Courtney Bangs,R,yes,6047
+State Senate,16,Washington,Rachel Armitage,D,,4152
+State Senate,16,Washington,Melisa Finkle,I,,418
+State Senate,16,Washington,Write-in,,,7
+State Senate,16,Yamhill,Courtney Bangs,R,yes,10
+State Senate,16,Yamhill,Rachel Armitage,D,,0
+State Senate,16,Yamhill,Melisa Finkle,I,,0
+State Senate,16,Yamhill,Write-in,,,0
+State Senate,17,Multnomah,John A N Chee,R,,3138
+State Senate,17,Multnomah,Lisa Reynolds,D,yes,27857
+State Senate,17,Multnomah,Write-in,,,48
+State Senate,17,Washington,John A N Chee,R,,7889
+State Senate,17,Washington,Lisa Reynolds,D,yes,22900
+State Senate,17,Washington,Write-in,,,43
+State Senate,19,Clackamas,Rob Wagner,D,yes,29248
+State Senate,19,Clackamas,Mary Dirksen,R,,15208
+State Senate,19,Clackamas,Write-in,,,32
+State Senate,19,Multnomah,Rob Wagner,D,yes,14190
+State Senate,19,Multnomah,Mary Dirksen,R,,2924
+State Senate,19,Multnomah,Write-in,,,24
+State Senate,19,Washington,Rob Wagner,D,yes,7547
+State Senate,19,Washington,Mary Dirksen,R,,4469
+State Senate,19,Washington,Write-in,,,8
+State Senate,20,Clackamas,Michele Stroh,R,,26046
+State Senate,20,Clackamas,Mark Meek,D,yes,37708
+State Senate,20,Clackamas,Write-in,,,47
+State Senate,24,Clackamas,Kayse Jama,D,yes,3810
+State Senate,24,Clackamas,Write-in,,,465
+State Senate,24,Multnomah,Kayse Jama,D,yes,27488
+State Senate,24,Multnomah,Write-in,,,1544
+State Senate,26,Clackamas,Nicole Bassett,D,,18497
+State Senate,26,Clackamas,Jeff Helfrich,R,yes,27223
+State Senate,26,Clackamas,Write-in,,,19
+State Senate,26,Hood River,Nicole Bassett,D,,7832
+State Senate,26,Hood River,Jeff Helfrich,R,yes,3732
+State Senate,26,Hood River,Write-in,,,11
+State Senate,26,Multnomah,Nicole Bassett,D,,2632
+State Senate,26,Multnomah,Jeff Helfrich,R,yes,3106
+State Senate,26,Multnomah,Write-in,,,1
+State Senate,26,Wasco,Nicole Bassett,D,,4582
+State Senate,26,Wasco,Jeff Helfrich,R,yes,4034
+State Senate,26,Wasco,Write-in,,,6
+State House,1,Coos,Court Boice,R,yes,8079
+State House,1,Coos,Bret Cecil,D,,4326
+State House,1,Coos,Write-in,,,21
+State House,1,Curry,Court Boice,R,yes,6750
+State House,1,Curry,Bret Cecil,D,,4990
+State House,1,Curry,Write-in,,,23
+State House,1,Douglas,Court Boice,R,yes,7993
+State House,1,Douglas,Bret Cecil,D,,3112
+State House,1,Douglas,Write-in,,,46
+State House,2,Douglas,Virgle J Osborne,R,yes,23771
+State House,2,Douglas,Write-in,,,1399
+State House,2,Jackson,Virgle J Osborne,R,yes,0
+State House,2,Jackson,Write-in,,,0
+State House,3,Josephine,Dwayne Yunker,R,yes,18555
+State House,3,Josephine,Susan Fischer-Maki,D,,12503
+State House,3,Josephine,Write-in,,,54
+State House,4,Douglas,Alek Skarlatos,R,yes,3487
+State House,4,Douglas,Write-in,,,308
+State House,4,Jackson,Alek Skarlatos,R,yes,14387
+State House,4,Jackson,Write-in,,,583
+State House,4,Josephine,Alek Skarlatos,R,yes,6295
+State House,4,Josephine,Write-in,,,270
+State House,5,Jackson,Alexander Krigsvold,R,,11562
+State House,5,Jackson,Pam Marsh,D,yes,25086
+State House,5,Jackson,Write-in,,,33
+State House,6,Jackson,Kim Wallan,R,yes,15264
+State House,6,Jackson,John P Holm,D,,12268
+State House,6,Jackson,Write-in,,,81
+State House,7,Lane,Adam Wilson,R,,12730
+State House,7,Lane,Kori Rodley,D,yes,17098
+State House,7,Lane,Write-in,,,172
+State House,8,Lane,Bill Vivian,R,,4402
+State House,8,Lane,Lisa Fragala,D,yes,25679
+State House,8,Lane,Write-in,,,64
+State House,9,Coos,John Ezra Scheirman,D,,7185
+State House,9,Coos,Claire Lynn,R,yes,10041
+State House,9,Coos,Write-in,,,24
+State House,9,Douglas,John Ezra Scheirman,D,,1029
+State House,9,Douglas,Claire Lynn,R,yes,1763
+State House,9,Douglas,Write-in,,,6
+State House,9,Lane,John Ezra Scheirman,D,,6463
+State House,9,Lane,Claire Lynn,R,yes,7106
+State House,9,Lane,Write-in,,,19
+State House,10,Benton,David Gomberg,D,yes,5745
+State House,10,Benton,Write-in,,,334
+State House,10,Lane,David Gomberg,D,yes,1425
+State House,10,Lane,Write-in,,,53
+State House,10,Lincoln,David Gomberg,D,yes,19362
+State House,10,Lincoln,Write-in,,,564
+State House,11,Linn,Ivan Maluski,D,,10043
+State House,11,Linn,Ken Jackola,R,yes,21512
+State House,11,Linn,Write-in,,,51
+State House,11,Marion,Ivan Maluski,D,,770
+State House,11,Marion,Ken Jackola,R,yes,1410
+State House,11,Marion,Write-in,,,8
+State House,12,Lane,Amber Smith,D,,15453
+State House,12,Lane,Darin Harbick,R,yes,20748
+State House,12,Lane,Write-in,,,408
+State House,12,Linn,Amber Smith,D,,9
+State House,12,Linn,Darin Harbick,R,yes,30
+State House,12,Linn,Write-in,,,0
+State House,13,Lane,Nancy Nathanson,D,yes,26366
+State House,13,Lane,Jonathan T Abrahamsen,R,,10956
+State House,13,Lane,Write-in,,,63
+State House,14,Lane,Kevin T Burton,R,,11140
+State House,14,Lane,Julie Fahey,D,yes,20278
+State House,14,Lane,Write-in,,,47
+State House,15,Benton,Shelly Boshart Davis,R,yes,2617
+State House,15,Benton,Joanna Robinson,D,,2857
+State House,15,Benton,Write-in,,,4
+State House,15,Linn,Shelly Boshart Davis,R,yes,13956
+State House,15,Linn,Joanna Robinson,D,,13194
+State House,15,Linn,Write-in,,,28
+State House,15,Marion,Shelly Boshart Davis,R,yes,1663
+State House,15,Marion,Joanna Robinson,D,,874
+State House,15,Marion,Write-in,,,0
+State House,16,Benton,Sarah Finger McDonald,D,yes,22560
+State House,16,Benton,Write-in,,,601
+State House,17,Linn,David Nelson,D,,769
+State House,17,Linn,Dan Farrington,R,yes,2300
+State House,17,Linn,Write-in,,,3
+State House,17,Marion,David Nelson,D,,11364
+State House,17,Marion,Dan Farrington,R,yes,18405
+State House,17,Marion,Write-in,,,36
+State House,18,Clackamas,Amanda Staehely,R,yes,10924
+State House,18,Clackamas,Roy Kaufmann,I,,4573
+State House,18,Clackamas,Patrick Marnell,L,,276
+State House,18,Clackamas,Write-in,,,7
+State House,18,Marion,Amanda Staehely,R,yes,11390
+State House,18,Marion,Roy Kaufmann,I,,7607
+State House,18,Marion,Patrick Marnell,L,,259
+State House,18,Marion,Write-in,,,14
+State House,19,Marion,Anna Munson,R,,11672
+State House,19,Marion,Tom Andersen,D,yes,17850
+State House,19,Marion,Write-in,,,27
+State House,20,Marion,Paul Evans,D,yes,5879
+State House,20,Marion,Andrew Fudge,R,,4043
+State House,20,Marion,Taylor A Rickey,L,,231
+State House,20,Marion,Write-in,,,18
+State House,20,Polk,Paul Evans,D,yes,12216
+State House,20,Polk,Andrew Fudge,R,,9950
+State House,20,Polk,Taylor A Rickey,L,,644
+State House,20,Polk,Write-in,,,51
+State House,21,Marion,Michael Welsh,D,yes,14643
+State House,21,Marion,Kevin L Mannix,R,,12020
+State House,21,Marion,Write-in,,,39
+State House,22,Marion,Lesly M Munoz,D,yes,12686
+State House,22,Marion,Noemi Legaspi,R,,7826
+State House,22,Marion,Write-in,,,37
+State House,23,Polk,Anna M Scharf,R,yes,11264
+State House,23,Polk,Kriss Wright,D,,6145
+State House,23,Polk,Write-in,,,20
+State House,23,Yamhill,Anna M Scharf,R,yes,10478
+State House,23,Yamhill,Kriss Wright,D,,8429
+State House,23,Yamhill,Write-in,,,17
+State House,24,Polk,Lucetta A Elmer,R,yes,1107
+State House,24,Polk,Write-in,,,45
+State House,24,Yamhill,Lucetta A Elmer,R,yes,18112
+State House,24,Yamhill,Write-in,,,1590
+State House,25,Washington,Ben Bowman,D,yes,22820
+State House,25,Washington,Bob Niemeyer,R,,9484
+State House,25,Washington,Write-in,,,50
+State House,26,Clackamas,Stephanie Carkin,R,,5703
+State House,26,Clackamas,Steph Terrio,PG,,355
+State House,26,Clackamas,Sue R Rieke Smith,D,yes,7413
+State House,26,Clackamas,Write-in,,,11
+State House,26,Washington,Stephanie Carkin,R,,7941
+State House,26,Washington,Steph Terrio,PG,,688
+State House,26,Washington,Sue R Rieke Smith,D,yes,11438
+State House,26,Washington,Write-in,,,15
+State House,26,Yamhill,Stephanie Carkin,R,,415
+State House,26,Yamhill,Steph Terrio,PG,,15
+State House,26,Yamhill,Sue R Rieke Smith,D,yes,301
+State House,26,Yamhill,Write-in,,,1
+State House,27,Washington,Tammy Carpenter,D,yes,23451
+State House,27,Washington,G Mark Norman,R,,8672
+State House,27,Washington,Write-in,,,63
+State House,28,Multnomah,Dacia Grayber,D,yes,24351
+State House,28,Multnomah,Randall Fryer,R,,3802
+State House,28,Multnomah,Write-in,,,19
+State House,28,Washington,Dacia Grayber,D,yes,7221
+State House,28,Washington,Randall Fryer,R,,2007
+State House,28,Washington,Write-in,,,9
+State House,29,Washington,Brian Schimmel,I,,10920
+State House,29,Washington,Susan McLain,D,yes,16187
+State House,29,Washington,Write-in,,,67
+State House,30,Washington,Nathan Sosa,D,yes,19420
+State House,30,Washington,Charles A Ross,R,,7200
+State House,30,Washington,Write-in,,,46
+State House,31,Columbia,Darcey Edwards,R,yes,14174
+State House,31,Columbia,Tom L Forest,D,,10784
+State House,31,Columbia,Write-in,,,39
+State House,31,Multnomah,Darcey Edwards,R,yes,559
+State House,31,Multnomah,Tom L Forest,D,,1022
+State House,31,Multnomah,Write-in,,,0
+State House,31,Washington,Darcey Edwards,R,yes,6248
+State House,31,Washington,Tom L Forest,D,,4314
+State House,31,Washington,Write-in,,,17
+State House,31,Yamhill,Darcey Edwards,R,yes,10
+State House,31,Yamhill,Tom L Forest,D,,0
+State House,31,Yamhill,Write-in,,,0
+State House,32,Clatsop,Max Sherman,R,,8806
+State House,32,Clatsop,Cyrus Javadi,D,yes,11192
+State House,32,Clatsop,Write-in,,,29
+State House,32,Columbia,Max Sherman,R,,746
+State House,32,Columbia,Cyrus Javadi,D,yes,482
+State House,32,Columbia,Write-in,,,4
+State House,32,Tillamook,Max Sherman,R,,7480
+State House,32,Tillamook,Cyrus Javadi,D,yes,7080
+State House,32,Tillamook,Write-in,,,34
+State House,33,Multnomah,Shannon Jones Isadore,D,yes,26597
+State House,33,Multnomah,Ciatta R Thompson,R,,3520
+State House,33,Multnomah,Write-in,,,44
+State House,33,Washington,Shannon Jones Isadore,D,yes,1676
+State House,33,Washington,Ciatta R Thompson,R,,493
+State House,33,Washington,Write-in,,,5
+State House,34,Multnomah,Mari Watanabe,D,yes,539
+State House,34,Multnomah,Shaunie Cousins,R,,126
+State House,34,Multnomah,Write-in,,,0
+State House,34,Washington,Mari Watanabe,D,yes,20860
+State House,34,Washington,Shaunie Cousins,R,,7659
+State House,34,Washington,Write-in,,,39
+State House,35,Washington,Farrah Chaichi,D,yes,17114
+State House,35,Washington,Dan Martin,R,,6008
+State House,35,Washington,Write-in,,,55
+State House,36,Washington,Hai Pham,D,yes,23498
+State House,36,Washington,Michael Orth,R,,11900
+State House,36,Washington,Write-in,,,37
+State House,37,Clackamas,Chad Parker,R,,8915
+State House,37,Clackamas,Jules Walters,D,yes,14539
+State House,37,Clackamas,Write-in,,,17
+State House,37,Washington,Chad Parker,R,,4432
+State House,37,Washington,Jules Walters,D,yes,7534
+State House,37,Washington,Write-in,,,3
+State House,38,Clackamas,Daniel Loc Nguyen,D,yes,15011
+State House,38,Clackamas,Write-in,,,283
+State House,38,Multnomah,Daniel Loc Nguyen,D,yes,12573
+State House,38,Multnomah,Write-in,,,234
+State House,39,Clackamas,April Dobson,D,yes,18427
+State House,39,Clackamas,Write-in,,,683
+State House,40,Clackamas,Michael W Sugar,D,yes,19514
+State House,40,Clackamas,Adam Baker,R,,13443
+State House,40,Clackamas,Pat Hubbell,I,,1008
+State House,40,Clackamas,Write-in,,,19
+State House,41,Clackamas,Mark Gamba,D,yes,15403
+State House,41,Clackamas,Elvis Clark,R,,5223
+State House,41,Clackamas,Write-in,,,24
+State House,41,Multnomah,Mark Gamba,D,yes,16836
+State House,41,Multnomah,Elvis Clark,R,,1878
+State House,41,Multnomah,Write-in,,,16
+State House,42,Multnomah,Morey Straus,L,,2446
+State House,42,Multnomah,Rob Nosse,D,yes,37149
+State House,42,Multnomah,Write-in,,,142
+State House,43,Multnomah,Tawna Sanchez,D,yes,36437
+State House,43,Multnomah,Tim LeMaster,R,,2446
+State House,43,Multnomah,Write-in,,,55
+State House,44,Multnomah,Travis Nelson,D,yes,29576
+State House,44,Multnomah,Margo Logan,R,,2921
+State House,44,Multnomah,Write-in,,,70
+State House,45,Multnomah,Jason Boyce,R,,3845
+State House,45,Multnomah,Thuy Tran,D,yes,31452
+State House,45,Multnomah,Write-in,,,48
+State House,46,Multnomah,Willy Chotzen,D,yes,26710
+State House,46,Multnomah,Leo Morley,R,,3956
+State House,46,Multnomah,Write-in,,,43
+State House,47,Multnomah,Andrea Valderrama,D,yes,16163
+State House,47,Multnomah,Write-in,,,736
+State House,48,Clackamas,Lamar Wise,D,yes,3502
+State House,48,Clackamas,Andrew Morrison,R,,4931
+State House,48,Clackamas,Write-in,,,8
+State House,48,Multnomah,Lamar Wise,D,yes,10589
+State House,48,Multnomah,Andrew Morrison,R,,5029
+State House,48,Multnomah,Write-in,,,44
+State House,49,Multnomah,Ann Walker,R,,8430
+State House,49,Multnomah,Zach Hudson,D,yes,13536
+State House,49,Multnomah,Write-in,,,43
+State House,50,Multnomah,Brian Gray,R,,9247
+State House,50,Multnomah,Ricki Ruiz,D,yes,14857
+State House,50,Multnomah,Write-in,,,36
+State House,51,Clackamas,Matt Bunch,R,yes,22499
+State House,51,Clackamas,Darla Mead,D,,15092
+State House,51,Clackamas,Write-in,,,27
+State House,52,Clackamas,Hank Sanders,D,yes,3329
+State House,52,Clackamas,Scott C Hege,R,,4626
+State House,52,Clackamas,Write-in,,,6
+State House,52,Hood River,Hank Sanders,D,yes,7763
+State House,52,Hood River,Scott C Hege,R,,3762
+State House,52,Hood River,Write-in,,,15
+State House,52,Multnomah,Hank Sanders,D,yes,2688
+State House,52,Multnomah,Scott C Hege,R,,3013
+State House,52,Multnomah,Write-in,,,10
+State House,52,Wasco,Hank Sanders,D,yes,4506
+State House,52,Wasco,Scott C Hege,R,,4151
+State House,52,Wasco,Write-in,,,14
+State House,53,Deschutes,Michael Summers,R,,17138
+State House,53,Deschutes,Emerson Levy,D,yes,23550
+State House,53,Deschutes,Write-in,,,15
+State House,54,Deschutes,Jason Kropf,D,yes,27128
+State House,54,Deschutes,Write-in,,,1110
+State House,55,Deschutes,Colby M Simmons,D,,7625
+State House,55,Deschutes,E Werner Reschke,R,yes,11126
+State House,55,Deschutes,Write-in,,,24
+State House,55,Klamath,Colby M Simmons,D,,3731
+State House,55,Klamath,E Werner Reschke,R,yes,12334
+State House,55,Klamath,Write-in,,,47
+State House,56,Jackson,Emily G McIntire,R,yes,12339
+State House,56,Jackson,Write-in,,,383
+State House,56,Klamath,Emily G McIntire,R,yes,8558
+State House,56,Klamath,Write-in,,,359
+State House,57,Clackamas,Greg Smith,R,yes,0
+State House,57,Clackamas,Josiah Dean,PG,,0
+State House,57,Clackamas,Write-in,,,0
+State House,57,Gilliam,Greg Smith,R,yes,689
+State House,57,Gilliam,Josiah Dean,PG,,230
+State House,57,Gilliam,Write-in,,,9
+State House,57,Jefferson,Greg Smith,R,yes,435
+State House,57,Jefferson,Josiah Dean,PG,,405
+State House,57,Jefferson,Write-in,,,6
+State House,57,Marion,Greg Smith,R,yes,0
+State House,57,Marion,Josiah Dean,PG,,0
+State House,57,Marion,Write-in,,,0
+State House,57,Morrow,Greg Smith,R,yes,2736
+State House,57,Morrow,Josiah Dean,PG,,1059
+State House,57,Morrow,Write-in,,,43
+State House,57,Sherman,Greg Smith,R,yes,744
+State House,57,Sherman,Josiah Dean,PG,,199
+State House,57,Sherman,Write-in,,,21
+State House,57,Umatilla,Greg Smith,R,yes,8028
+State House,57,Umatilla,Josiah Dean,PG,,3193
+State House,57,Umatilla,Write-in,,,63
+State House,57,Wasco,Greg Smith,R,yes,1948
+State House,57,Wasco,Josiah Dean,PG,,866
+State House,57,Wasco,Write-in,,,11
+State House,57,Wheeler,Greg Smith,R,yes,577
+State House,57,Wheeler,Josiah Dean,PG,,161
+State House,57,Wheeler,Write-in,,,5
+State House,58,Umatilla,Brian Campbell,D,,4168
+State House,58,Umatilla,Bobby Levy,R,yes,9916
+State House,58,Umatilla,Write-in,,,17
+State House,58,Union,Brian Campbell,D,,3439
+State House,58,Union,Bobby Levy,R,yes,8839
+State House,58,Union,Write-in,,,10
+State House,58,Wallowa,Brian Campbell,D,,1328
+State House,58,Wallowa,Bobby Levy,R,yes,3204
+State House,58,Wallowa,Write-in,,,3
+State House,59,Crook,Vikki Breese-Iverson,R,yes,11022
+State House,59,Crook,Lawrence Jones,D,,3054
+State House,59,Crook,Write-in,,,24
+State House,59,Deschutes,Vikki Breese-Iverson,R,yes,9269
+State House,59,Deschutes,Lawrence Jones,D,,5225
+State House,59,Deschutes,Write-in,,,14
+State House,59,Jefferson,Vikki Breese-Iverson,R,yes,6328
+State House,59,Jefferson,Lawrence Jones,D,,2945
+State House,59,Jefferson,Write-in,,,7
+State House,60,Baker,Beth Spell,D,,1827
+State House,60,Baker,Mark Owens,R,yes,6295
+State House,60,Baker,Write-in,,,15
+State House,60,Deschutes,Beth Spell,D,,3
+State House,60,Deschutes,Mark Owens,R,yes,25
+State House,60,Deschutes,Write-in,,,0
+State House,60,Grant,Beth Spell,D,,654
+State House,60,Grant,Mark Owens,R,yes,3024
+State House,60,Grant,Write-in,,,12
+State House,60,Harney,Beth Spell,D,,620
+State House,60,Harney,Mark Owens,R,yes,3008
+State House,60,Harney,Write-in,,,23
+State House,60,Lake,Beth Spell,D,,529
+State House,60,Lake,Mark Owens,R,yes,3019
+State House,60,Lake,Write-in,,,5
+State House,60,Malheur,Beth Spell,D,,2416
+State House,60,Malheur,Mark Owens,R,yes,6563
+State House,60,Malheur,Write-in,,,11

@@ -7,7 +7,8 @@
 //         download (district totals only, unofficial, as of the timestamp in the file).
 //         data/full_vote_counts_2026*.csv (four-county, metro, coast, southwest, central, Klamath, Polk and Jefferson files) — certified 2026 precinct results for
 //         some counties (checked by scripts/build_2026_precincts.js; run that first). A district that lies entirely
-//         in those counties gets its totals from them instead of from the preliminary download; votes a county
+//         in those counties gets its totals from them instead of from the preliminary download (unless the official
+//         results below have it); votes a county
 //         withheld ("<10" with no imputed value, or "suppressed") are left out and their number recorded (the
 //         contest total minus the reported counts). Every other district keeps the preliminary totals (it cannot
 //         be part-replaced: the download has no county breakdown).
@@ -15,6 +16,11 @@
 //         status: "certified" or "unofficial YYYY-MM-DD") for counties whose precinct results are not in yet; certified ones count
 //         toward a district's coverage and totals like the precinct files (unofficial ones never make a district certified),
 //         and are shaded county-wide on the House tabs (see build_2026_precincts.js). Checked here: candidates + write-ins = total, total + over + under = ballots.
+//         data/official_results_2026.csv — the Secretary of State's certified abstract of votes, by county (see
+//         scripts/extract_official_results_2026.js). Every district in it takes its totals from it: the official
+//         figures, which include the votes counties withheld or did not publish. The county results above still make
+//         the map's precinct and county shading, and are compared with these totals in the log. The candidates must
+//         match the download's; their ballot lines come from the download (the abstract gives one party letter).
 //         data/config/withheld_precincts_2026.csv — precincts a county did not publish (privacy); a certified district
 //         that contains one says so in its source note (their votes are not in its totals).
 //         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here; also tells which
@@ -33,6 +39,7 @@
 //     four-year terms, so the seats up in 2026 were not on the 2024 ballot and there is no 2024 race to compare with.
 const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
+const official = require('./lib/official_results_2026');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'data/sources/oregon-sos-2026-general-legislative-preliminary.csv');
@@ -145,8 +152,27 @@ if (P26.length) {
       (withheld[key] ? ` (${withheld[key].votes} votes withheld by the county in ${withheld[key].where.join(', ')}, not included)` : ''));
   }
 }
-const SRC_PRELIM = `Secretary of State preliminary, ${asof}`, SRC_CERT = 'certified county precinct results';
-const srcOf = race => !race.cert ? SRC_PRELIM : (race.countyTotals ? `${SRC_CERT} (${race.countyTotals.join(', ')}: county-wide total)` : SRC_CERT) +
+// ---- official district totals: the Secretary of State's certified abstract replaces both of the above
+const OFFICIAL = path.join(ROOT, 'data/official_results_2026.csv'), offDiff = [];
+let offCount = 0;
+if (fs.existsSync(OFFICIAL)) for (const c of official.load(OFFICIAL)) {
+  if (c.office !== 'State House' && c.office !== 'State Senate') continue;
+  const key = (c.office === 'State House' ? 'HD ' : 'SD ') + c.district, race = races[key];
+  if (!race) throw new Error(`${key} is in the official results but not in the Secretary of State download`);
+  const names = race.cands.map(x => x.name), idx = race.cands.map(x => c.cands.findIndex(a => official.match(a.name, [x.name])));
+  if (idx.includes(-1) || new Set(idx).size !== c.cands.length || c.cands.length !== names.length)
+    throw new Error(`${key}: candidates differ between the download and the official results:\n  ${names.join('; ')}\n  ${c.cands.map(a => a.name).join('; ')}`);
+  const cands = race.cands.map((x, i) => ({ ...x, votes: c.totals[idx[i]] })), writein = c.totals[c.cands.length];
+  // what the county results (or, where there are none, the preliminary download) had
+  const was = race.cands.map((x, i) => x.votes !== cands[i].votes ? `${lastName(x.name)} ${x.votes.toLocaleString()} -> ${cands[i].votes.toLocaleString()}` : null).filter(Boolean);
+  if (race.writein !== writein) was.push(`write-ins ${race.writein.toLocaleString()} -> ${writein.toLocaleString()}`);
+  if (was.length) offDiff.push(`${key} (${race.cert ? 'county results' : 'preliminary'}): ${was.join(', ')}`);
+  races[key] = { chamber: race.chamber, district: race.district, cands, writein, cert: true, official: true };
+  offCount++;
+}
+
+const SRC_PRELIM = `Secretary of State preliminary, ${asof}`, SRC_CERT = 'certified county precinct results', SRC_OFFICIAL = 'Secretary of State certified abstract of votes';
+const srcOf = race => race.official ? SRC_OFFICIAL : !race.cert ? SRC_PRELIM : (race.countyTotals ? `${SRC_CERT} (${race.countyTotals.join(', ')}: county-wide total)` : SRC_CERT) +
   (race.withheld ? ` (${race.withheld} votes withheld by the county not included)` : '') +
   (race.withheldPrecincts ? ` (precincts ${race.withheldPrecincts.join(', ')} not published by the county, not included)` : '') +
   (race.writeinNotReported ? ` (${race.writeinNotReported.join(', ')} write-ins not reported, not included)` : '');
@@ -265,5 +291,7 @@ const cnt = o => Object.values(o).filter(x => x.swing !== undefined).length;
 console.log(`2026 results as of ${asof}: ${Object.keys(house).length} House, ${Object.keys(senate).length} Senate districts`);
 if (totalCounties.length) console.log(`county-wide certified totals (shaded county-wide on the House tabs): ${totalCounties.join(', ')}`);
 if (unofficialCounties.length) console.log(`county-wide unofficial totals (shaded and labelled unofficial; not counted toward certification): ${unofficialCounties.join(', ')}`);
-if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${[...certCounties, ...totalCounties].sort().join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
+if (offCount) console.log(`${offCount} districts take their totals from the Secretary of State's certified abstract (data/official_results_2026.csv)` +
+  (offDiff.length ? `; where the abstract differs from what they had before it:\n  ${offDiff.join('\n  ')}` : ''));
+if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${[...certCounties, ...totalCounties].sort().join(', ')} ; their county results summed (preliminary -> county results):\n  ` + replaced.join('\n  '));
 console.log(`swing computed for ${cnt(house)} House districts (none for the Senate: its 2026 seats were not on the 2024 ballot)`);

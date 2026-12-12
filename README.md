@@ -14,7 +14,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2024.csv` | **The full results.** One row per precinct × contest × item (31,471 rows, 1,313 precincts). |
 | `data/president_2024.csv`, `data/state_house_2024.csv`, `data/state_senate_2024.csv` | The same rows split by race (same columns), for when you only need one. |
 | `data/split_ticket_data.csv` | The per-precinct figures the map shows: two-party shares and differences, drop-off, notes, and third-party votes for President, House and Senate. Third-party votes are given as a total (`*_other`) and by party, e.g. `pres_lib`, `house_pgp`, `sen_nav`, `*_writein`. |
-| `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for all 75 districts: summed from the counties' certified results (twenty-six with precinct results, ten with county-wide totals; below). The file keeps its old name; the `source` column notes county-wide totals and anything a county left out. |
+| `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for all 75 districts: the Secretary of State's certified totals, from its abstract of votes (`data/official_results_2026.csv`, below). The file keeps its old name. |
 | `data/legislative_swing_2024_2026.csv` | One row per House district (certified, with a `source` column): two-party margins in 2026 and 2024, the swing, and what each was compared with. There is no Senate swing (see below). |
 | `data/full_vote_counts_2026.csv` | Certified 2026 precinct results for **Benton, Lane, Marion and Yamhill** counties: Governor, US Senate, US House, State Senate and State House. Same layout as the 2024 file, plus two columns (below). |
 | `data/full_vote_counts_2026_metro.csv` | The same for **Clackamas, Multnomah and Washington** counties, same layout. |
@@ -24,6 +24,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2026_klamath.csv` | The same for **Klamath** County, same layout: Governor, US Senate, US House and State House (no Klamath Senate seat was up in 2026). Transcribed by hand from the county's report (below). |
 | `data/full_vote_counts_2026_polk.csv` | The same for **Polk** County, same layout. Transcribed by hand from the county's scanned report (below). |
 | `data/full_vote_counts_2026_jefferson.csv` | The same for **Jefferson** County, same layout: Governor, US Senate, US House and State House (no Jefferson Senate seat was up). Transcribed by hand from the county's scanned report (below). |
+| `data/official_results_2026.csv` | The Oregon Secretary of State's certified 2026 abstract of votes, by county: one row per contest × county × candidate, plus a `Write-in` row (the abstract's "Misc."), for US Senate, Governor, US House, State Senate and State House. `party` is the abstract's letter, `elected` marks the winner. Read from `data/sources/oregon-sos-2026-general-official-results.pdf` by `npm run extract2026` (`scripts/extract_official_results_2026.js`), which stops unless every printed TOTALS row equals the sum of its counties. The 2026 district totals come from it. |
 | `data/county_totals_2026.csv` | **County-wide** State House totals for the ten counties without precinct results, same layout with the precinct blank plus a `status` column (`certified`, or `unofficial` and the report's date; all are certified now): HD 10 Lincoln, HD 57 Gilliam, Morrow and Wheeler, HD 58 Wallowa, HD 59 Crook, HD 60 Baker, Grant, Lake and Malheur. They come from the counties' own reports, or (Gilliam, Grant, Morrow, Wallowa, and Lincoln's write-ins) from the Secretary of State's certified abstract, which gives candidate and write-in votes only. Certified ones count toward a district's certified totals; an unofficial one would never make a district certified. On the House tabs every precinct of the county in that district is shaded with the county-wide figure, and its popup says it is a county-wide total. |
 | `data/full_vote_counts_2026_wasco.csv` | The same for **Wasco** County, same layout: Governor, US Senate, US House, SD 26, HD 52 and HD 57. Taken from the text of the county's certified Statement of Votes Cast (below). |
 | `data/full_vote_counts_2026_sherman.csv` | The same for **Sherman** County, same layout: Governor, US Senate, US House and HD 57 (no Sherman Senate seat was up). Transcribed by hand from the county's scanned report (below). |
@@ -90,10 +91,10 @@ certified totals (`npm run check`):
   - HD 25 Bowman: Washington County, which covers the whole district, prints 24,096; the Secretary of State prints 24,798.
 
 The 2026 data is checked the same way against the Secretary of State's certified abstract of votes
-(`data/sources/oregon-sos-2026-general-official-results.pdf`; `npm run check2026`, `scripts/check_official_totals_2026.js`),
-which gives every contest's votes by county. The check reads the abstract, confirms its TOTALS rows add up, then
+(`data/sources/oregon-sos-2026-general-official-results.pdf`, read into `data/official_results_2026.csv`; `npm run check2026`, `scripts/check_official_totals_2026.js`),
+which gives every contest's votes by county. The extraction confirms the abstract's TOTALS rows add up; the check then
 compares every county figure we hold (US Senate, Governor, US House, State Senate, State House; candidates and
-write-ins) and every certified district total:
+write-ins) and every district total:
 
 - **743 county figures match exactly**, including every county typed in by hand.
 - **25 are consistent with counts the county withheld** (Clackamas's suppressed cells, Lane's unresolved "<10" cells).
@@ -103,8 +104,10 @@ write-ins) and every certified district total:
     more than in the county's precinct report, whose printed totals our data matches (US Senate: 187,696 votes; the abstract's add up to 187,697).
   - Marion (1–2 votes either way, in nine contests): our data matches the county's own Canvass Results Report of Dec 11
     (US Senate: Smith 63,658, Merkley 71,746, Henry 3,048; the abstract prints 63,657, 71,745, 3,047).
-- **207 certified district figures match the abstract exactly**; the other 14 (HD 12, 18, 19, 22, 38, 39, 59; SD 6, 10,
-  11, 19, 24) differ by exactly the county differences above. The map keeps the counties' own figures.
+- **All 221 district figures** (candidates and write-ins) equal the abstract's, since the build takes them from it. The
+  check also lists how the county figures, summed, fall short of or exceed them: in HD 12, 18, 19, 22, 38, 39, 59 and
+  SD 6, 10, 11, 19, 24, by exactly the county differences above. That is what the precinct shading leaves out or
+  counts differently.
 
 ## What the map shows (definitions)
 
@@ -128,6 +131,12 @@ write-ins) and every certified district total:
 
 The 2026 **Legislature** and **House swing since 2024** tabs use:
 
+- **District totals: the Oregon Secretary of State's certified abstract of votes**
+  (`data/sources/oregon-sos-2026-general-official-results.pdf`, read into `data/official_results_2026.csv`). Every
+  district's candidate and write-in votes are its official totals, which include the few votes counties withheld or did
+  not publish. The candidates must be the same as in the download below; their ballot lines come from it (the
+  abstract gives one party letter). Where the county results summed differ (HD 12, 18, 19, 22, 38, 39, 59; SD 6, 10,
+  11, 19, 24, by 1–66 votes), the build log lists the change.
 - **Certified county precinct results** for Benton, Lane, Marion and Yamhill (`data/full_vote_counts_2026.csv`),
   Clackamas, Multnomah and Washington (`data/full_vote_counts_2026_metro.csv`), Clatsop, Columbia and Tillamook
   (`data/full_vote_counts_2026_coast.csv`), Coos, Curry, Jackson and Josephine
@@ -137,15 +146,13 @@ The 2026 **Legislature** and **House swing since 2024** tabs use:
   (`data/full_vote_counts_2026_wasco.csv`), Sherman (`data/full_vote_counts_2026_sherman.csv`), Umatilla
   (`data/full_vote_counts_2026_umatilla.csv`), Union (`data/full_vote_counts_2026_union.csv`), Douglas
   (`data/full_vote_counts_2026_douglas.csv`) and Harney (`data/full_vote_counts_2026_harney.csv`), plus the
-  county-wide State House totals of the other ten counties (`data/county_totals_2026.csv`). The precinct counties are shaded precinct by precinct, and
-  every district takes its totals from these results, summed
-  by contest (so the small part of a split precinct, and precincts not on the 2024 map, count in their own district):
-  all 75 districts (HD 1–60; SD 3, 4, 6, 7, 8, 10, 11, 13, 15, 16, 17, 19, 20, 24, 26). A district is "entirely
-  inside" if every 2024 House contest in it was in these counties; the build also requires the same candidates and
-  ballot lines in both sources. In four of them Clackamas withheld the counts of a few tiny precincts; those votes
-  (contest total minus reported counts) are left out and the number is given in the `source` column and the popup:
-  HD 38, 66 votes (Clackamas 134, 320 and part 116 of 115/116); HD 39, 50 (Clackamas 100); SD 19, 3 (part 116);
-  SD 24, 9 (Clackamas 104).
+  county-wide State House totals of the other ten counties (`data/county_totals_2026.csv`). These shade the map: the precinct counties precinct by precinct, the
+  other ten with their county-wide figure. The build also sums them by district and contest (so the small part of a
+  split precinct, and precincts not on the 2024 map, count in their own district); all 75 districts (HD 1–60; SD 3, 4,
+  6, 7, 8, 10, 11, 13, 15, 16, 17, 19, 20, 24, 26) lie entirely inside these counties, and the sums are compared with
+  the official totals. Clackamas withheld the counts of a few tiny precincts, so the county sums leave out HD 38, 66
+  votes (Clackamas 134, 320 and part 116 of 115/116); HD 39, 50 (Clackamas 100); SD 19, 3 (part 116); SD 24, 9
+  (Clackamas 104). The official totals include them.
 - **The Oregon Secretary of State's unofficial results download** (`data/sources/oregon-sos-2026-general-legislative-preliminary.csv`,
   as of Nov 7, 2026, 4:34 AM), which gave the totals of districts not yet covered by county results (it has district
   totals only, so a district partly covered could not be part-replaced). Every district is now covered, so it is used
@@ -249,8 +256,8 @@ date (`PREC2026.ct.<county>.uo`), and its popup and the legend say it is unoffic
   precinct the US Senate and US House ballots match, as do the Governor and State House ones (East Madras, Camp Sherman,
   Agency Plains and Central count one or two ballots fewer on the state contests, as printed). The report gives no county totals to
   check against. The county did not publish **Suttle Lake** and **Lyle Gap** (ORS 254.400, voter privacy; 15 and 19
-  ballots in 2024), so they are not drawn and their votes are not in HD 59's certified totals; they are listed in
-  `data/config/withheld_precincts_2026.csv`, which the builds read, and HD 59's source column names them. HD 57's ballot
+  ballots in 2024), so they are not drawn (their votes are in HD 59's official totals); they are listed in
+  `data/config/withheld_precincts_2026.csv`. HD 57's ballot
   lines (Greg Smith, Republican; Josiah Dean, Pacific Green) come from the Secretary of State file, the others from the
   same candidates in the other counties' files.
 - **Wasco** (`data/sources/wasco-2026-general.pdf`, the county's certified "Statement of Votes Cast, Official Certified
@@ -337,10 +344,11 @@ border follows precinct lines, so the ten precincts split between the two distri
 - Lane County's "<10" cells make its third-party and write-in totals minimums ("at least …").
 - 2026 precinct results cover only Benton, Clackamas, Clatsop, Columbia, Coos, Curry, Deschutes, Douglas, Harney, Hood River, Jackson,
   Jefferson, Josephine, Klamath, Lane, Linn, Marion, Multnomah, Polk, Sherman, Tillamook, Umatilla, Union, Wasco, Washington
-  and Yamhill counties; the other ten have one county-wide House total each, shown on all their precincts. HD 38, 39 and
-  SD 19, 24 leave out 3–66 votes Clackamas withheld; HD 59 leaves out Jefferson County's two unpublished precincts
-  (Suttle Lake, Lyle Gap). Lane and Marion figures follow the counties' own reports, which differ from the Secretary
-  of State's abstract by one or two votes in a few contests (see the check above).
+  and Yamhill counties; the other ten have one county-wide House total each, shown on all their precincts. The precinct
+  shading leaves out the 3–66 votes per district Clackamas withheld (HD 38, 39; SD 19, 24) and Jefferson County's two
+  unpublished precincts (Suttle Lake, Lyle Gap), and follows Lane's and Marion's own reports, which differ from the
+  Secretary of State's abstract by one or two votes in a few contests (see the check above). District totals are the
+  abstract's and include all of these.
 
 ## Corrections to the previous version of the data
 
