@@ -42,7 +42,8 @@
   .ch-btn:first-child{border-radius:6px 0 0 6px;} .ch-btn:last-child{border-radius:0 6px 6px 0;border-left:none;}
   .ch-btn.active{background:var(--accent);color:#fff;}
   .tip .cand td:first-child small{color:#9aa3ad;}
-  .tip .prelim{font-size:8.5px;}
+  .cert{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;background:#cfe8da;color:#1d5136;border-radius:3px;padding:0 4px;margin-left:3px;vertical-align:1px;}
+  .tip .prelim,.tip .cert{font-size:8.5px;}
   .rank .caveat.prelim-note{color:#6b4b00;background:#fff6dc;border-color:#f0d58a;}
   .about{max-width:560px;width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;border:none;border-radius:12px;
     padding:20px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;line-height:1.5;}
@@ -177,10 +178,10 @@
       <a href="data/state_house_2024.csv" download><b>State House</b> <small>(CSV, 0.5&nbsp;MB)</small></a>
       <a href="data/state_senate_2024.csv" download><b>State Senate</b> <small>(CSV, 0.3&nbsp;MB)</small></a>
       <a href="data/full_vote_counts_2024.csv" download><b>All three races</b> <small>(CSV, 1.8&nbsp;MB)</small></a>
-      <a href="data/full_vote_counts_2026.csv" download><b>2026, Benton, Lane, Marion, Yamhill</b> <small>(CSV, 0.5&nbsp;MB)</small><br><small>Precinct results: Governor, US Senate, US House, State Senate, State House</small></a>
-      <a href="data/full_vote_counts_2026_metro.csv" download><b>2026, Clackamas, Multnomah, Washington</b> <small>(CSV, 0.9&nbsp;MB)</small><br><small>Precinct results: the same five races</small></a>
+      <a href="data/full_vote_counts_2026.csv" download><b>2026, Benton, Lane, Marion, Yamhill</b> <small>(CSV, 0.5&nbsp;MB)</small><br><small>Certified results: Governor, US Senate, US House, State Senate, State House</small></a>
+      <a href="data/full_vote_counts_2026_metro.csv" download><b>2026, Clackamas, Multnomah, Washington</b> <small>(CSV, 0.9&nbsp;MB)</small><br><small>Certified results: the same five races</small></a>
       <div class="dl-h">2026 legislature <span class="prelim">Preliminary</span></div>
-      <div class="dl-note">District files: county precinct results for the districts entirely in the seven counties above; unofficial Secretary of State totals for the rest (a <i>source</i> column says which)</div>
+      <div class="dl-note">District files: certified results for the districts entirely in the seven counties above; unofficial Secretary of State totals for the rest (a <i>source</i> column says which)</div>
       <a href="data/legislative_2026_preliminary.csv" download><b>2026 results, by district</b> <small>(CSV, 12&nbsp;KB)</small><br><small>Every House and Senate candidate, nominating parties, votes</small></a>
       <a href="data/legislative_swing_2024_2026.csv" download><b>2024&ndash;26 swing, by district</b> <small>(CSV, 12&nbsp;KB)</small><br><small>One row per district: 2026 and 2024 two-party margins and the swing</small></a>
       <a href="data/precincts_2026.csv" download><b>2026 by precinct, seven counties</b> <small>(CSV, 90&nbsp;KB)</small><br><small>One row per precinct: State House and State Senate margins, 2024 comparison, swing</small></a>
@@ -266,7 +267,7 @@
   </ul>
   <h3>The 2026 tabs <span class="prelim">Preliminary</span></h3>
   <ul>
-    <li>Precinct results from Benton, Clackamas, Lane, Marion, Multnomah, Washington and Yamhill counties are used for their precincts and for the districts that lie entirely inside them. Every other district uses unofficial totals from the Oregon Secretary of State, published before counting finished; those numbers will change. In four of them (HD 38, 39; SD 19, 24) Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district), which are left out.</li>
+    <li>Certified precinct results from Benton, Clackamas, Lane, Marion, Multnomah, Washington and Yamhill counties are used for their precincts and for the districts that lie entirely inside them (marked <span class="cert">&#10003;</span> in the district table). Every other district uses unofficial totals from the Oregon Secretary of State, published before counting finished; those numbers will change. In four of them (HD 38, 39; SD 19, 24) Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district), which are left out.</li>
     <li>Those seven counties are shaded <b>precinct by precinct</b>; the rest of the state is shaded by district total. Hover a precinct for its State House or State Senate numbers. A precinct's swing compares it with its own 2024 House race, and needs at least 50 two-party votes in both years.</li>
     <li><b>Swing</b> is the change in the two-party margin from 2024 to 2026; positive means toward Democrats. House districts are compared with their own 2024 race. Senate seats up in 2026 were not on the 2024 ballot, so each is compared with the 2024 House results in its two House districts.</li>
     <li>&ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo; mean the candidates holding those parties&rsquo; nominations, since several 2026 candidates were cross-nominated.</li>
@@ -1080,8 +1081,8 @@ const col26=rec=>currentView==='leg26'?colorPartisan(val26(rec)):colorSwing(val2
 const pts=(m,d,r)=>m>0?`${d} +${m.toFixed(1)}`:m<0?`${r} +${(-m).toFixed(1)}`:'Tied';
 function tip26(ch,id){
   const rec=LEG2026[ch][id], lab=ch==='house'?'HD':'SD';
-  let s=`<div class="h">${lab} ${id} &mdash; 2026 ${rec.cert?'':'<span class="prelim">Preliminary</span>'}</div>`;
-  if(rec.withheld) s+=`<div class="na" style="margin-bottom:3px">${rec.withheld} votes the county withheld in very small precincts are not included</div>`;
+  let s=`<div class="h">${lab} ${id} &mdash; 2026 ${rec.cert?'<span class="cert">Certified</span>':'<span class="prelim">Preliminary</span>'}</div>`;
+  if(rec.cert) s+=`<div class="na" style="margin-bottom:3px">Certified county results (the district lies entirely in ${P26COUNTIES} counties)${rec.withheld?`; ${rec.withheld} votes the county withheld in very small precincts are not included`:''}</div>`;
   if(ch==='senate') s+=`<div class="na" style="margin-bottom:3px">Covers HD ${rec.hds[0]} and HD ${rec.hds[1]}</div>`;
   const total=rec.cands.reduce((a,c)=>a+c.v,0)+rec.wi;
   s+='<table class="cand">';
@@ -1129,7 +1130,7 @@ function p26style(f){
 const n26=(v,sup)=>v==null?(sup?'withheld':'under 10'):v.toLocaleString();
 function tipP26(f){
   const p=f.properties, rec=p26rec(f), sen=chamber26==='senate', r=rec[sen?'s':'h'], lab=sen?'SD':'HD', id=sen?rec.sd:p.hd;
-  let s=`<div class="h">Precinct ${p.precinct} &mdash; ${lab} ${id} <small style="color:#9aa3ad">${p.county} County</small> &mdash; 2026</div>`;
+  let s=`<div class="h">Precinct ${p.precinct} &mdash; ${lab} ${id} <small style="color:#9aa3ad">${p.county} County</small> &mdash; 2026 <span class="cert">Certified</span></div>`;
   const total=r.c.reduce((a,c)=>a+(c[2]||0),0)+(r.wi||0), pc=v=>v!=null&&total?(100*v/total).toFixed(1)+'%':'';
   s+='<table class="cand">';
   for(const [n,pt,v] of [...r.c].sort((a,b)=>(b[2]??0)-(a[2]??0))) s+=`<tr><td>${n} <small>${pt||'no party'}</small></td><td class="v">${n26(v,r.sup)}</td><td class="v">${pc(v)}</td></tr>`;
@@ -1187,7 +1188,7 @@ function highlight26(id,on){
 function legend26(){
   const sen=chamber26==='senate', unsh=sen?`<div class="row"><span class="sw" style="background:#fff;border:1px solid #ccc"></span>Unshaded &mdash; Senate seat not on the 2026 ballot</div>`:'';
   const line=`<div class="row"><span class="lineSw"></span>Bold line &mdash; State ${sen?'Senate':'House'} district boundary</div>`+
-    `<div class="row"><span class="sw" style="background:repeating-linear-gradient(90deg,#a3b6dc 0 4px,#e3a3a3 4px 8px)"></span>${P26COUNTIES} counties: shaded <b>by precinct</b>; elsewhere by district total</div>`;
+    `<div class="row"><span class="sw" style="background:repeating-linear-gradient(90deg,#a3b6dc 0 4px,#e3a3a3 4px 8px)"></span>${P26COUNTIES} counties: shaded <b>by precinct</b> (certified county results); elsewhere by district total</div>`;
   if(currentView==='leg26') return {
     title:`2026 ${sen?'Senate':'House'} margin (preliminary)`,
     ramp:'linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8)', lab:'<span>Rep +40</span><span>0</span><span>Dem +40</span>',
@@ -1195,7 +1196,7 @@ function legend26(){
          `<div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; <b>Republican</b> leads the district</div>`+
          `<div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race (or no votes in the precinct)</div>`+unsh+line,
     h1:`Who is leading each Oregon ${sen?'Senate':'House'} district in 2026? <span class="prelim">Preliminary</span>`,
-    sub:`Two-party margin (Democrat vs. Republican). Precinct by precinct in ${P26COUNTIES} counties; elsewhere by district, from unofficial totals as of ${ASOF26} &mdash; except districts entirely within those counties, which use the county results.`};
+    sub:`Two-party margin (Democrat vs. Republican). Precinct by precinct in ${P26COUNTIES} counties (certified); elsewhere by district, from unofficial totals as of ${ASOF26} &mdash; except districts entirely within those counties, which use the certified results.`};
   return {
     title:`2024&ndash;26 ${sen?'Senate':'House'} swing (preliminary)`,
     ramp:'linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8)', lab:'<span>15 pts to Rep</span><span>0</span><span>15 pts to Dem</span>',
@@ -1203,7 +1204,7 @@ function legend26(){
          `<div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; moved <b>toward Republicans</b> since 2024</div>`+
          `<div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race in 2024 or 2026 to compare (precincts: or fewer than 50 two-party votes)</div>`+unsh+line,
     h1:`How did Oregon ${sen?'Senate':'House'} districts swing from 2024 to 2026? <span class="prelim">Preliminary</span>`,
-    sub:`Change in the two-party margin, 2026 minus 2024 &mdash; ${sen?'each 2026 Senate seat compared with the 2024 House results in its two House districts (these seats were not up in 2024); precincts with their own 2024 House race':'each district, and each precinct, compared with its own 2024 House race'}. Precinct by precinct in ${P26COUNTIES} counties; other districts from unofficial totals as of ${ASOF26}.`};
+    sub:`Change in the two-party margin, 2026 minus 2024 &mdash; ${sen?'each 2026 Senate seat compared with the 2024 House results in its two House districts (these seats were not up in 2024); precincts with their own 2024 House race':'each district, and each precinct, compared with its own 2024 House race'}. Precinct by precinct in ${P26COUNTIES} counties (certified); other districts from unofficial totals as of ${ASOF26}.`};
 }
 function panel26(){
   const sen=chamber26==='senate', lab=sen?'SD':'HD', data=LEG2026[sen?'senate':'house'], swing=currentView==='swing26';
@@ -1215,7 +1216,7 @@ function panel26(){
   const tb=document.querySelector('#marginTable tbody'); tb.innerHTML='';
   for(const id of ids){
     const r=data[id], v=swing?r.swing:r.m, tr=document.createElement('tr'); tr.dataset.id=id;
-    tr.innerHTML=`<td class="l"><span class="hd">${id}</span></td><td class="l nm">${r.dem||'&mdash;'} / ${r.rep||'&mdash;'}</td>`+
+    tr.innerHTML=`<td class="l"><span class="hd">${id}</span>${r.cert?' <span class="cert" title="Certified county results">&#10003;</span>':''}</td><td class="l nm">${r.dem||'&mdash;'} / ${r.rep||'&mdash;'}</td>`+
       `<td>${v===undefined?'<span class="nm">n/a</span>':`<span class="dv ${v>0?'blue':v<0?'red':''}">${v>0?'+':''}${v.toFixed(1)}</span>`}</td>`;
     tr.addEventListener('mouseenter',()=>{ highlight26(id,true); tr.classList.add('hl'); });
     tr.addEventListener('mouseleave',()=>{ highlight26(id,false); tr.classList.remove('hl'); });
@@ -1223,7 +1224,7 @@ function panel26(){
   }
   const c=document.getElementById('marginCaveat'); c.classList.add('prelim-note'); c.style.display='';
   const certIds=ids.filter(id=>data[id].cert);
-  c.innerHTML=(certIds.length?`${lab} ${certIds.sort((a,b)=>a-b).join(', ')}, which lie entirely in ${P26COUNTIES} counties, use those counties&rsquo; precinct results. `:'')+
+  c.innerHTML=(certIds.length?`<b>Certified</b> (<span class="cert">&#10003;</span>): ${lab} ${certIds.sort((a,b)=>a-b).join(', ')}, which lie entirely in ${P26COUNTIES} counties, use those counties&rsquo; certified precinct results. `:'')+
     `<b>Preliminary:</b> every other district uses unofficial Oregon Secretary of State totals as of ${ASOF26}, which will change. `+
     `&ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo; mean the candidates holding those parties&rsquo; nominations. `+
     `${P26COUNTIES} counties are shaded precinct by precinct; hover a precinct for its numbers.`;

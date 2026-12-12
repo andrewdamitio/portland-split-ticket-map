@@ -111,8 +111,8 @@ The **2026 legislature** and **2024–26 swing** tabs use two sources:
   (the download has district totals only, so they cannot be part-replaced). These figures are preliminary.
 
 `npm run build2026` runs `scripts/build_2026_precincts.js` (checks the precinct file and builds the precinct figures)
-and then `scripts/build_2026.js` (district totals, swing, and the Senate seat outlines). In the map, districts that
-still use the preliminary totals are marked "Preliminary" in their popups.
+and then `scripts/build_2026.js` (district totals, swing, and the Senate seat outlines). In the map, certified
+districts are marked with a check mark in the side table and "Certified" in their popups.
 
 - **Party by ballot line:** the Democrat is the candidate holding the Democratic nomination, the Republican the one
   holding the Republican nomination (several 2026 candidates were cross-nominated, e.g. Roy Kaufmann in HD 18 by the
