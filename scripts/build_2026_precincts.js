@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Certified 2026 precinct results for the counties whose precinct results are in data/full_vote_counts_2026*.csv
 // (Benton, Lane, Marion and Yamhill in full_vote_counts_2026.csv; Clackamas, Multnomah and Washington in
-// full_vote_counts_2026_metro.csv), checked and turned into what the 2026 map views show by precinct.
+// full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
-// Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv — one row per candidate / write-in /
+// Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv, data/full_vote_counts_2026_coast.csv — one row per candidate / write-in /
 //         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
 //         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
 //         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
@@ -43,7 +43,7 @@ const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
@@ -190,7 +190,7 @@ for (const [k, P] of [...map].sort((a, b) => a[0].localeCompare(b[0], 'en', { nu
   PREC[k] = rec;
   const row = o => o ? [o._dn || '', o._rn || '', num(o.dv), num(o.rv), num(o.m), num(o.m24), num(o.sw),
     [o.note || o.few || o.n24, o.split && `split precinct: the ${o.split.map(([d, b, part]) => `${b ?? '?'} ballots ${part ? `in precinct part ${part}${d ? ` (district ${d})` : ''}` : `in district ${d}`}`).join(' and ')} are left out`].filter(Boolean).join('; ')] :['', '', '', '', '', '', '', ''];
-  out.push([P.county, P.precinct, P.hd || '', rec.sd || '', Math.max(p.g ? p.g.ballots_cast : 0, p.us ? p.us.ballots_cast : 0), ...row(rec.h), ...row(rec.s)]);
+  out.push([P.county, P.precinct, P.hd || '', rec.sd || '', (x => x.length ? Math.max(...x) : '')([p.g, p.us].map(c => c && c.ballots_cast).filter(x => x != null)), ...row(rec.h), ...row(rec.s)]);
 }
 
 // ---- write
