@@ -206,8 +206,7 @@
 <div class="viewtoggle" id="viewToggle">
   <button class="vt-btn active" data-view="split">2024 Legislature vs. President</button>
   <button class="vt-btn" data-view="president">2024 President results</button>
-  <button class="vt-btn" data-view="undervote">House drop-off</button>
-  <button class="vt-btn" data-view="senUndervote">Senate drop-off</button>
+  <button class="vt-btn" data-view="dropoff">2024 Turnout Drop Off</button>
   <button class="vt-btn" data-view="leg24">2024 Legislature</button>
   <button class="vt-btn vt-2026" data-view="leg26">2026 Legislature</button>
   <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing</button>
@@ -261,7 +260,7 @@
     <li><b>Green / purple</b> views: a legislative Democrat's share of the two-party vote minus Harris's share in the same precinct.
       Green means the Democrat ran ahead of Harris, purple behind.</li>
     <li><b>Margin</b> views: who won each precinct and by how much (blue Democratic, red Republican).</li>
-    <li><b>Drop-off</b> views: the share of Harris + Trump voters who didn't cast a Democrat or Republican vote in the legislative race.</li>
+    <li><b>Turnout drop-off</b> view: the share of Harris + Trump voters who didn't cast a Democrat or Republican vote in the legislative race.</li>
     <li>Hover over (or tap) a precinct for its numbers. Click a row in a ranking panel to zoom to that district.</li>
   </ul>
   <h3>The rules</h3>
@@ -1057,13 +1056,14 @@ for(const sel of ['#rankTable tbody','#marginTable tbody']){
 }
 // the URL remembers the view (e.g. ...index.html#leg24/senate), so a link can open a specific map
 // (old links still work: #partisan and #senate open the 2024 Legislature tab, #senateSplit the Senate side of the
-// 2024 Legislature vs. President tab)
-const hasChamber=v=>v==='split'||v==='leg24'||v==='leg26';
+// 2024 Legislature vs. President tab, #undervote and #senUndervote the 2024 Turnout Drop Off tab)
+const hasChamber=v=>v==='split'||v==='leg24'||v==='dropoff'||v==='leg26';
 const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'split'; };
 const hashKey=v=>v==='split'&&chamber26!=='senate'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');  // the default view has no hash
 function openFromHash(){ let [v,ch]=location.hash.slice(1).split('/'); if(!v){ v='split'; ch='house'; }
   if(v==='partisan'||v==='senate'){ ch=v==='senate'?'senate':'house'; v='leg24'; }
   if(v==='senateSplit'){ ch='senate'; v='split'; }
+  if(v==='undervote'||v==='senUndervote'){ ch=v==='senUndervote'?'senate':'house'; v='dropoff'; }
   const b=document.querySelector(`.vt-btn[data-view="${v}"]`); if(!b) return;
   if(hasChamber(v)){ chamber26=ch==='senate'?'senate':'house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch===chamber26)); }
   b.click(); }
@@ -1083,7 +1083,7 @@ document.querySelectorAll('.vt-btn').forEach(btn=>{
 // scripts/build_2026.js from the Secretary of State's unofficial results download)
 // ======================================================================================================
 const is2026=v=>v==='leg26'||v==='swing26';
-let chamber26='house';  // chamber shown by the chamber-toggle tabs: 2024 Legislature vs. President, 2024 and 2026 Legislature (the swing view is House only)
+let chamber26='house';  // chamber shown by the chamber-toggle tabs: 2024 Legislature vs. President, 2024 Turnout Drop Off, 2024 and 2026 Legislature (the swing view is House only)
 const ASOF26=(()=>{ const m=LEG2026.asof.match(/^(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):\d+\s*(AM|PM)/); if(!m) return LEG2026.asof;
   return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[1]-1]+' '+m[2]+', '+m[3]+', '+(+m[4])+':'+m[5]+' '+m[6]; })();
 function colorSwing(s){
@@ -1252,10 +1252,11 @@ const _applyView=applyView;
 applyView=function(view){
   if(view==='leg24') view=chamber26==='senate'?'senate':'partisan';  // 2024 Legislature: the State House or State Senate margin view
   else if(view==='split'&&chamber26==='senate') view='senateSplit';  // 2024 Legislature vs. President, Senate side
+  else if(view==='dropoff') view=chamber26==='senate'?'senUndervote':'undervote';  // 2024 Turnout Drop Off: House or Senate
   _applyView(is2026(view)?'partisan':view);  // run the shared setup (House outlines etc.), then adjust
   document.getElementById('marginCaveat').classList.remove('prelim-note');
   if(view==='swing26'&&chamber26!=='house'){ chamber26='house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch==='house')); }  // no Senate swing
-  document.getElementById('chamberToggle').hidden=!['leg26','partisan','senate','split','senateSplit'].includes(view);
+  document.getElementById('chamberToggle').hidden=!['leg26','partisan','senate','split','senateSplit','undervote','senUndervote'].includes(view);
   if(!is2026(view)){
     currentView=view;
     for(const l of [house26Layer,house26Lines,p26Layer,senate26Layer,sd26Labels]) if(map.hasLayer(l)) map.removeLayer(l);
