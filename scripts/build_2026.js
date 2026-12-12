@@ -11,7 +11,7 @@
 //         withheld ("<10" with no imputed value, or "suppressed") are left out and their number recorded (the
 //         contest total minus the reported counts). Every other district keeps the preliminary totals (it cannot
 //         be part-replaced: the download has no county breakdown).
-//         data/county_totals_2026.csv — certified county-wide totals (same layout, precinct blank) for counties whose
+//         data/county_totals_2026.csv — certified county-wide totals (candidate rows required; write-in, total and ballot rows checked when given) (same layout, precinct blank) for counties whose
 //         precinct results are not in yet; they count toward a district's coverage and totals like the precinct files,
 //         but are not shaded by precinct. Checked here: candidates + write-ins = total, total + over + under = ballots.
 //         data/config/withheld_precincts_2026.csv — precincts a county did not publish (privacy); a certified district
@@ -85,10 +85,15 @@ if (P26.length) {
   for (const c of totalCounties) if (certCounties.includes(c)) throw new Error(`${c} is in both the precinct files and county_totals_2026.csv`);
   const byContest = {};
   for (const r of ctRows) (byContest[[r.county, r.office, r.district].join(' ')] ||= []).push(r);
+  // a county total may give only the candidates' votes (Lincoln HD 10): each check runs on the counts that are given,
+  // and a contest with no write-in count is recorded so the district's write-ins are labelled as leaving it out
+  const noWritein = {};  // 'HD 10' -> ['Lincoln']
   for (const [at, rs] of Object.entries(byContest)) {
-    const n = t => rs.filter(r => r.type === t).reduce((a, r) => a + +r.votes, 0);
-    if (n('candidate') + n('writein') !== n('total_votes')) throw new Error(`${at}: candidates + write-ins != total`);
-    if (n('total_votes') + n('overvotes') + n('undervotes') !== n('ballots_cast')) throw new Error(`${at}: total + over + under != ballots cast`);
+    const has = t => rs.some(r => r.type === t), n = t => rs.filter(r => r.type === t).reduce((a, r) => a + +r.votes, 0);
+    if (!has('candidate')) throw new Error(`${at}: no candidate counts`);
+    if (has('total_votes') && n('candidate') + n('writein') !== n('total_votes')) throw new Error(`${at}: candidates + write-ins != total`);
+    if (['total_votes', 'overvotes', 'undervotes', 'ballots_cast'].every(has) && n('total_votes') + n('overvotes') + n('undervotes') !== n('ballots_cast')) throw new Error(`${at}: total + over + under != ballots cast`);
+    if (!has('writein')) (noWritein[(rs[0].office === 'State House' ? 'HD ' : 'SD ') + rs[0].district] ||= []).push(rs[0].county);
   }
   p26.push(...ctRows);
   const covered = [...certCounties, ...totalCounties];
@@ -126,6 +131,7 @@ if (P26.length) {
     if (names(old.cands) !== names(s.cands.values())) throw new Error(`${key}: candidates differ between the two sources:\n  ${names(old.cands)}\n  ${names(s.cands.values())}`);
     races[key] = { ...old, cands: [...s.cands.values()], writein: s.writein, cert: true };
     if (s.totals.size) races[key].countyTotals = [...s.totals].sort();
+    if (noWritein[key]) races[key].writeinNotReported = noWritein[key].sort();
     if (withheld[key]) races[key].withheld = withheld[key].votes;
     const wp = [...WITHHELD_P.keys()].filter(k => (dist24[k] || {})[lab === 'HD' ? 'House' : 'Senate'] === d).map(k => k.replace('|', ' '));
     if (wp.length) races[key].withheldPrecincts = wp;
@@ -136,7 +142,8 @@ if (P26.length) {
 const SRC_PRELIM = `Secretary of State preliminary, ${asof}`, SRC_CERT = 'certified county precinct results';
 const srcOf = race => !race.cert ? SRC_PRELIM : (race.countyTotals ? `${SRC_CERT} (${race.countyTotals.join(', ')}: county-wide total)` : SRC_CERT) +
   (race.withheld ? ` (${race.withheld} votes withheld by the county not included)` : '') +
-  (race.withheldPrecincts ? ` (precincts ${race.withheldPrecincts.join(', ')} not published by the county, not included)` : '');
+  (race.withheldPrecincts ? ` (precincts ${race.withheldPrecincts.join(', ')} not published by the county, not included)` : '') +
+  (race.writeinNotReported ? ` (${race.writeinNotReported.join(', ')} write-ins not reported, not included)` : '');
 
 for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.localeCompare(b[1].chamber) || a[1].district - b[1].district)) {
   const total = race.cands.reduce((a, c) => a + c.votes, 0) + race.writein;
@@ -154,6 +161,7 @@ for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.loca
   if (race.withheld) rec.withheld = race.withheld;
   if (race.countyTotals) rec.countyTotals = race.countyTotals;
   if (race.withheldPrecincts) rec.withheldPrecincts = race.withheldPrecincts;
+  if (race.writeinNotReported) rec.wiNotReported = race.writeinNotReported;
   let note = null;
   if (!d && !r) note = 'No Democratic or Republican nominee';
   else if (d && r && d === r) note = `${d.name} held both the Democratic and Republican nominations`;
