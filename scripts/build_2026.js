@@ -5,7 +5,7 @@
 //
 // Input:  data/sources/oregon-sos-2026-general-legislative-preliminary.csv — the Secretary of State's results
 //         download (district totals only, unofficial, as of the timestamp in the file).
-//         data/full_vote_counts_2026*.csv (four-county, metro, coast, southwest, central, Klamath and Polk files) — certified 2026 precinct results for
+//         data/full_vote_counts_2026*.csv (four-county, metro, coast, southwest, central, Klamath, Polk and Jefferson files) — certified 2026 precinct results for
 //         some counties (checked by scripts/build_2026_precincts.js; run that first). A district that lies entirely
 //         in those counties gets its totals from them instead of from the preliminary download; votes a county
 //         withheld ("<10" with no imputed value, or "suppressed") are left out and their number recorded (the
@@ -14,6 +14,8 @@
 //         data/county_totals_2026.csv — certified county-wide totals (same layout, precinct blank) for counties whose
 //         precinct results are not in yet; they count toward a district's coverage and totals like the precinct files,
 //         but are not shaded by precinct. Checked here: candidates + write-ins = total, total + over + under = ballots.
+//         data/config/withheld_precincts_2026.csv — precincts a county did not publish (privacy); a certified district
+//         that contains one says so in its source note (their votes are not in its totals).
 //         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here; also tells which
 //         counties each House district spans).
 // Output: data/legislative_2026_preliminary.csv     one row per 2026 candidate
@@ -55,7 +57,9 @@ const out26 = [], swingRows = [], house = {}, senate = {};
 // ---- 2024 district totals from the precinct data (by own party)
 const y24 = {}; // "House 18" -> {d, r, dName, rName}
 const hdCounties = {}; // "18" -> Set of counties with a 2024 HD 18 contest (split-precinct parts included)
+const dist24 = {}; // "Jefferson|Lyle Gap" -> {House: '59', Senate: '30'}
 for (const r of csv.read(path.join(ROOT, 'data/full_vote_counts_2024.csv'))) {
+  if (r.office === 'State House' || r.office === 'State Senate') (dist24[r.county + '|' + r.precinct] ||= {})[r.office.slice(6)] = r.district;
   if (r.office === 'State House') (hdCounties[r.district] = hdCounties[r.district] || new Set()).add(r.county);
   if (r.type !== 'candidate' || r.office === 'President' || r.votes === '<10') continue;
   const k = (r.office === 'State House' ? 'House ' : 'Senate ') + r.district;
@@ -67,8 +71,9 @@ const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
 
 // ---- certified county precinct results replace the preliminary totals of the districts they cover entirely.
 // Summed by contest, so the minor part of a split precinct counts in its own district.
-const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const COUNTY26 = path.join(ROOT, 'data/county_totals_2026.csv');
+const WITHHELD_P = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
 let certCounties = [], totalCounties = [];
 const replaced = [], withheld = {};
 if (P26.length) {
@@ -122,13 +127,16 @@ if (P26.length) {
     races[key] = { ...old, cands: [...s.cands.values()], writein: s.writein, cert: true };
     if (s.totals.size) races[key].countyTotals = [...s.totals].sort();
     if (withheld[key]) races[key].withheld = withheld[key].votes;
+    const wp = [...WITHHELD_P.keys()].filter(k => (dist24[k] || {})[lab === 'HD' ? 'House' : 'Senate'] === d).map(k => k.replace('|', ' '));
+    if (wp.length) races[key].withheldPrecincts = wp;
     replaced.push(`${key}: ` + races[key].cands.map(c => `${lastName(c.name)} ${old.cands.find(o => o.name === c.name).votes.toLocaleString()} -> ${c.votes.toLocaleString()}`).join(', ') +
       (withheld[key] ? ` (${withheld[key].votes} votes withheld by the county in ${withheld[key].where.join(', ')}, not included)` : ''));
   }
 }
 const SRC_PRELIM = `Secretary of State preliminary, ${asof}`, SRC_CERT = 'certified county precinct results';
 const srcOf = race => !race.cert ? SRC_PRELIM : (race.countyTotals ? `${SRC_CERT} (${race.countyTotals.join(', ')}: county-wide total)` : SRC_CERT) +
-  (race.withheld ? ` (${race.withheld} votes withheld by the county not included)` : '');
+  (race.withheld ? ` (${race.withheld} votes withheld by the county not included)` : '') +
+  (race.withheldPrecincts ? ` (precincts ${race.withheldPrecincts.join(', ')} not published by the county, not included)` : '');
 
 for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.localeCompare(b[1].chamber) || a[1].district - b[1].district)) {
   const total = race.cands.reduce((a, c) => a + c.votes, 0) + race.writein;
@@ -144,6 +152,8 @@ for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.loca
   };
   if (race.cert) rec.cert = true;
   if (race.withheld) rec.withheld = race.withheld;
+  if (race.countyTotals) rec.countyTotals = race.countyTotals;
+  if (race.withheldPrecincts) rec.withheldPrecincts = race.withheldPrecincts;
   let note = null;
   if (!d && !r) note = 'No Democratic or Republican nominee';
   else if (d && r && d === r) note = `${d.name} held both the Democratic and Republican nominations`;
@@ -232,7 +242,7 @@ for (const sd of Object.keys(senate)) {
 csv.write(path.join(ROOT, 'data/legislative_2026_preliminary.csv'), ['chamber', 'district', 'candidate', 'nominated_by', 'ballot_line', 'votes', 'pct_of_votes', 'source'], out26);
 csv.write(path.join(ROOT, 'data/legislative_swing_2024_2026.csv'), ['chamber', 'district', 'dem_2026', 'rep_2026', 'dem_votes_2026', 'rep_votes_2026', 'other_votes_2026',
   'dem_2party_pct_2026', 'dem_margin_2026', 'compared_with', 'dem_margin_2024', 'swing_toward_dem', 'note', 'source'], swingRows);
-const LEG2026 = { asof, certCounties, house, senate, sdShapes };
+const LEG2026 = { asof, certCounties, totalCounties, house, senate, sdShapes };
 const line = `const LEG2026 = ${JSON.stringify(LEG2026)};`;
 const i = lineOf('LEG2026');
 if (i >= 0) lines[i] = line; else lines.splice(lineOf('SEN_REP_NAMES') + 1, 0, line);

@@ -3,13 +3,15 @@
 // (Benton, Lane, Marion and Yamhill in full_vote_counts_2026.csv; Clackamas, Multnomah and Washington in
 // full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv; Coos, Curry,
 // Jackson and Josephine in full_vote_counts_2026_southwest.csv; Deschutes, Hood River and Linn in
-// full_vote_counts_2026_central.csv; Klamath in full_vote_counts_2026_klamath.csv; Polk in full_vote_counts_2026_polk.csv), checked and turned into what the 2026 map views show by precinct.
+// full_vote_counts_2026_central.csv; Klamath in full_vote_counts_2026_klamath.csv; Polk in full_vote_counts_2026_polk.csv;
+// Jefferson in full_vote_counts_2026_jefferson.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
 // Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv, data/full_vote_counts_2026_coast.csv,
 //         data/full_vote_counts_2026_southwest.csv, data/full_vote_counts_2026_central.csv,
-//         data/full_vote_counts_2026_klamath.csv, data/full_vote_counts_2026_polk.csv — one row per candidate / write-in /
+//         data/full_vote_counts_2026_klamath.csv, data/full_vote_counts_2026_polk.csv,
+//         data/full_vote_counts_2026_jefferson.csv — one row per candidate / write-in /
 //         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
 //         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
 //         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
@@ -28,7 +30,8 @@
 //   * candidates + write-ins = total votes in every contest (with withheld cells: the known votes plus 0-9 for each
 //     "<10" cell must be able to reach the total; a "suppressed" cell can be anything up to the total)
 //   * total votes + overvotes + undervotes = ballots cast, where all four are reported
-//   * every precinct on the map in a covered county has results (except precincts with no votes in 2024 either);
+//   * every precinct on the map in a covered county has results (except precincts with no votes in 2024 either, and
+//     the ones listed in data/config/withheld_precincts_2026.csv, whose county did not publish them);
 //     precincts in the results but not on the 2024 map (new precincts) are listed, counted in district totals by
 //     scripts/build_2026.js, and not drawn
 //   * one contest per office per precinct part, in the House / Senate district the map puts the precinct in
@@ -46,8 +49,9 @@ const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
+const WITHHELD = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
 const lastName = n => n.replace(/\s*\(.*?\)\s*/g, ' ').trim().split(/\s+/).filter(w => !/^(Jr|Sr|II|III)\.?$/i.test(w)).pop();
@@ -137,13 +141,14 @@ for (const [k, p] of byPrecinct) {
 }
 // A precinct whose 2026 House contest is in a different district than the map's was redrawn (districts have not
 // changed since 2021): its 2024 shape does not fit, so it is not drawn (its votes still count in district totals).
-const redrawn = [];
+const redrawn = [], withheldP = [];
 for (const [k, P] of map) {
   const p = byPrecinct.get(k);
   if (p && p.h && P.hd && p.h.district !== P.hd) {
     redrawn.push(`${k.replace('|', ' ')}: HD ${P.hd} on the 2024 map (${(P.pres_harris ?? 0) + (P.pres_trump ?? 0) + (P.pres_other ?? 0)} presidential votes), HD ${p.h.district} in 2026 (${p.g ? p.g.ballots_cast : '?'} ballots)`);
     byPrecinct.delete(k); continue;
   }
+  if (!p && WITHHELD.has(k)) { withheldP.push(`${k.replace('|', ' ')} (HD ${P.hd}): ${WITHHELD.get(k)}`); continue; }
   if (!p) { if (P.hd) fail(`${k.replace('|', ' ')}: on the map but not in the 2026 results`); continue; } // no-vote 2024 precincts may be gone
   if (!p.h) fail(`${k.replace('|', ' ')}: no State House contest`);
   else if (P.hd && p.h.district !== P.hd) fail(`${k.replace('|', ' ')}: map HD ${P.hd}, 2026 results HD ${p.h.district}`);
@@ -210,5 +215,6 @@ console.log(`${contests.size} contests checked in ${counties.join(', ')}: candid
 if (splits.length) console.log(`${splits.length} split contests:\n  ` + splits.join('\n  '));
 if (redrawn.length) console.log(`${redrawn.length} precinct(s) redrawn since 2024 (2026 results in another House district than the 2024 shape), not drawn:\n  ` + redrawn.join('\n  '));
 if (unmapped.size) console.log(`${unmapped.size} precinct(s) in the 2026 results but not on the 2024 map (new precincts; in district totals, not drawn):\n  ` + [...unmapped.values()].join('\n  '));
+if (withheldP.length) console.log(`${withheldP.length} map precinct(s) with no published results, not drawn:\n  ` + withheldP.join('\n  '));
 if (warn.length) console.log(`${warn.length} contest(s) without a full set of over/under/ballots counts`);
 console.log(`${out.length} precincts: House margin in ${cnt('h', 'm')} (swing ${cnt('h', 'sw')}), Senate margin in ${cnt('s', 'm')}`);
