@@ -85,6 +85,8 @@
   .tip .g{color:var(--green);} .tip .p{color:var(--purple);}
   .tip .blue{color:#2154a8;} .tip .red{color:#c52e2e;}
   .tip .na{color:var(--muted);font-style:italic;}
+  /* notes and summary lines wrap to the width of the rest of the popup instead of stretching it (Leaflet tooltips are nowrap) */
+  .tip .na,.tip .delta{white-space:normal;width:0;min-width:max(100%,260px);}
   .leaflet-interactive:focus, path.leaflet-interactive:focus-visible,
   svg.leaflet-zoom-animated:focus{ outline:none !important; }
   .hdlabel{font-size:10.5px;font-weight:700;color:#111;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 2px #fff,0 0 2px #fff;
