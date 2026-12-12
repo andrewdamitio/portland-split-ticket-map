@@ -1,13 +1,13 @@
 chamber,district,dem_2026,rep_2026,dem_votes_2026,rep_votes_2026,other_votes_2026,dem_2party_pct_2026,dem_margin_2026,compared_with,dem_margin_2024,swing_toward_dem,note,source
-House,1,Cecil,Boice,12116,22211,88,35.3,-29.4,2024 HD 1 race (Cecil vs Boice),-34.8,5.4,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,2,,,,,23683,,,2024 HD 2 race (Warren vs Osborne),-42.8,,Virgle J Osborne held both the Democratic and Republican nominations,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,1,Cecil,Boice,12428,22822,90,35.3,-29.5,2024 HD 1 race (Cecil vs Boice),-34.8,5.3,,certified county precinct results
+House,2,,,,,25170,,,2024 HD 2 race (Warren vs Osborne),-42.8,,Virgle J Osborne held both the Democratic and Republican nominations,certified county precinct results
 House,3,Fischer-Maki,Yunker,12503,18555,54,40.3,-19.5,2024 HD 3 race (Seligman vs Yunker),-36.5,17,,certified county precinct results
-House,4,,Skarlatos,,,24940,,,2024 HD 4 race (Chasm vs Skarlatos),-40.6,,No Democratic nominee,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,4,,Skarlatos,,,25330,,,2024 HD 4 race (Chasm vs Skarlatos),-40.6,,No Democratic nominee,certified county precinct results
 House,5,Marsh,Krigsvold,25086,11562,33,68.5,36.9,2024 HD 5 race (Marsh vs Green),28.3,8.6,,certified county precinct results
 House,6,Holm,Wallan,12268,15264,81,44.6,-10.9,2024 HD 6 race (Caballero vs Wallan),-16.1,5.2,,certified county precinct results
 House,7,Rodley,Wilson,17098,12730,172,57.3,14.6,2024 HD 7 race (Lively vs Burket),11.8,2.8,,certified county precinct results
 House,8,Fragala,Vivian,25679,4402,64,85.4,70.7,,,,HD 8 had no Democrat-vs-Republican race in 2024,certified county precinct results
-House,9,Scheirman,Lynn,14397,18555,53,43.7,-12.6,2024 HD 9 race (Mrkvicka vs Wright),-23.9,11.3,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,9,Scheirman,Lynn,14677,18910,49,43.7,-12.6,2024 HD 9 race (Mrkvicka vs Wright),-23.9,11.3,,certified county precinct results
 House,10,,,,,26919,,,,,,David Gomberg held both the Democratic and Republican nominations; HD 10 had no Democrat-vs-Republican race in 2024,"certified county precinct results (Lincoln: county-wide total) (Lincoln write-ins not reported, not included)"
 House,11,Maluski,Jackola,10813,22922,59,32.1,-35.9,,,,HD 11 had no Democrat-vs-Republican race in 2024,certified county precinct results
 House,12,Smith,Harbick,15462,20777,408,42.7,-14.7,2024 HD 12 race (Emmons vs Harbick),-15.5,0.8,,certified county precinct results

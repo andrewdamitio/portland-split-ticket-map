@@ -1,14 +1,14 @@
 chamber,district,candidate,nominated_by,ballot_line,votes,pct_of_votes,source
-House,1,Bret Cecil,Democrat,DEM,12116,35.2,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,1,Court Boice,Republican,REP,22211,64.5,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,1,Write-in,,WRITEIN,88,0.3,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,2,Virgle J Osborne,"Republican, Democrat",DEM+REP,22447,94.8,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,2,Write-in,,WRITEIN,1236,5.2,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,1,Court Boice,Republican,REP,22822,64.6,certified county precinct results
+House,1,Bret Cecil,Democrat,DEM,12428,35.2,certified county precinct results
+House,1,Write-in,,WRITEIN,90,0.3,certified county precinct results
+House,2,Virgle J Osborne,"Republican, Democrat",DEM+REP,23771,94.4,certified county precinct results
+House,2,Write-in,,WRITEIN,1399,5.6,certified county precinct results
 House,3,Dwayne Yunker,Republican,REP,18555,59.6,certified county precinct results
 House,3,Susan Fischer-Maki,Democrat,DEM,12503,40.2,certified county precinct results
 House,3,Write-in,,WRITEIN,54,0.2,certified county precinct results
-House,4,Alek Skarlatos,Republican,REP,23615,94.7,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,4,Write-in,,WRITEIN,1325,5.3,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,4,Alek Skarlatos,Republican,REP,24169,95.4,certified county precinct results
+House,4,Write-in,,WRITEIN,1161,4.6,certified county precinct results
 House,5,Alexander Krigsvold,Republican,REP,11562,31.5,certified county precinct results
 House,5,Pam Marsh,"Democrat, Independent",DEM,25086,68.4,certified county precinct results
 House,5,Write-in,,WRITEIN,33,0.1,certified county precinct results
@@ -21,9 +21,9 @@ House,7,Write-in,,WRITEIN,172,0.6,certified county precinct results
 House,8,Bill Vivian,Republican,REP,4402,14.6,certified county precinct results
 House,8,Lisa Fragala,Democrat,DEM,25679,85.2,certified county precinct results
 House,8,Write-in,,WRITEIN,64,0.2,certified county precinct results
-House,9,John Ezra Scheirman,Democrat,DEM,14397,43.6,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,9,Claire Lynn,Republican,REP,18555,56.2,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,9,Write-in,,WRITEIN,53,0.2,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,9,John Ezra Scheirman,Democrat,DEM,14677,43.6,certified county precinct results
+House,9,Claire Lynn,Republican,REP,18910,56.2,certified county precinct results
+House,9,Write-in,,WRITEIN,49,0.1,certified county precinct results
 House,10,David Gomberg,"Democrat, Independent, Republican",DEM+REP,26532,98.6,"certified county precinct results (Lincoln: county-wide total) (Lincoln write-ins not reported, not included)"
 House,10,Write-in,,WRITEIN,387,1.4,"certified county precinct results (Lincoln: county-wide total) (Lincoln write-ins not reported, not included)"
 House,11,Ivan Maluski,"Democrat, Independent, Working Families",DEM,10813,32,certified county precinct results
