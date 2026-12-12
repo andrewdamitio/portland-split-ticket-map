@@ -42,8 +42,7 @@
   .ch-btn:first-child{border-radius:6px 0 0 6px;} .ch-btn:last-child{border-radius:0 6px 6px 0;border-left:none;}
   .ch-btn.active{background:var(--accent);color:#fff;}
   .tip .cand td:first-child small{color:#9aa3ad;}
-  .cert{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;background:#cfe8da;color:#1d5136;border-radius:3px;padding:0 4px;margin-left:3px;vertical-align:1px;}
-  .tip .prelim,.tip .cert{font-size:8.5px;}
+  .tip .prelim{font-size:8.5px;}
   .rank .caveat.prelim-note{color:#6b4b00;background:#fff6dc;border-color:#f0d58a;}
   .about{max-width:560px;width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;border:none;border-radius:12px;
     padding:20px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;line-height:1.5;}
@@ -1097,7 +1096,7 @@ const col26=rec=>currentView==='leg26'?colorPartisan(val26(rec)):colorSwing(val2
 const pts=(m,d,r)=>m>0?`${d} +${m.toFixed(1)}`:m<0?`${r} +${(-m).toFixed(1)}`:'Tied';
 function tip26(ch,id){
   const rec=LEG2026[ch][id], lab=ch==='house'?'HD':'SD';
-  let s=`<div class="h">${lab} ${id} &mdash; 2026 ${rec.cert?'<span class="cert">Certified</span>':'<span class="prelim">Preliminary</span>'}</div>`;
+  let s=`<div class="h">${lab} ${id} &mdash; 2026${rec.cert?'':' <span class="prelim">Preliminary</span>'}</div>`;
   // certified districts: no explanation line; only say what the certified totals leave out
   if(rec.cert&&(rec.withheld||rec.withheldPrecincts)) s+=`<div class="na" style="margin-bottom:3px">Not included: ${[rec.withheld&&`${rec.withheld} votes the county withheld in very small precincts`, rec.withheldPrecincts&&`precincts ${rec.withheldPrecincts.map(p=>p.replace(/^\S+ /,'')).join(' and ')} (not published by the county)`].filter(Boolean).join('; ')}</div>`;
   if(ch==='senate') s+=`<div class="na" style="margin-bottom:3px">Covers HD ${rec.hds[0]} and HD ${rec.hds[1]}</div>`;
@@ -1149,7 +1148,7 @@ function p26style(f){
 const n26=(v,sup)=>v==null?(sup?'withheld':'under 10'):v.toLocaleString();
 function tipP26(f){
   const p=f.properties, rec=p26rec(f), sen=chamber26==='senate', r=rec[sen?'s':'h'], lab=sen?'SD':'HD', id=sen?rec.sd:p.hd;
-  let s=`<div class="h">Precinct ${p.precinct} &mdash; ${lab} ${id} <small style="color:#9aa3ad">${p.county} County</small> &mdash; 2026 <span class="cert">Certified</span></div>`;
+  let s=`<div class="h">Precinct ${p.precinct} &mdash; ${lab} ${id} <small style="color:#9aa3ad">${p.county} County</small> &mdash; 2026</div>`;
   const total=r.c.reduce((a,c)=>a+(c[2]||0),0)+(r.wi||0), pc=v=>v!=null&&total?(100*v/total).toFixed(1)+'%':'';
   s+='<table class="cand">';
   for(const [n,pt,v] of [...r.c].sort((a,b)=>(b[2]??0)-(a[2]??0))) s+=`<tr><td>${n} <small>${pt||'no party'}</small></td><td class="v">${n26(v,r.sup)}</td><td class="v">${pc(v)}</td></tr>`;
