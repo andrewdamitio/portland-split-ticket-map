@@ -1095,7 +1095,8 @@ const pts=(m,d,r)=>m>0?`${d} +${m.toFixed(1)}`:m<0?`${r} +${(-m).toFixed(1)}`:'T
 function tip26(ch,id){
   const rec=LEG2026[ch][id], lab=ch==='house'?'HD':'SD';
   let s=`<div class="h">${lab} ${id} &mdash; 2026 ${rec.cert?'<span class="cert">Certified</span>':'<span class="prelim">Preliminary</span>'}</div>`;
-  if(rec.cert) s+=`<div class="na" style="margin-bottom:3px">Certified county results (the district lies entirely in ${CERT26COUNTIES} counties)${rec.countyTotals?`; ${rec.countyTotals.join(', ')} County is included as a county-wide total`:''}${rec.withheld?`; ${rec.withheld} votes the county withheld in very small precincts are not included`:''}${rec.withheldPrecincts?`; precincts ${rec.withheldPrecincts.join(' and ')} were not published by the county and are not included`:''}</div>`;
+  // certified districts: no explanation line; only say what the certified totals leave out
+  if(rec.cert&&(rec.withheld||rec.withheldPrecincts)) s+=`<div class="na" style="margin-bottom:3px">Not included: ${[rec.withheld&&`${rec.withheld} votes the county withheld in very small precincts`, rec.withheldPrecincts&&`precincts ${rec.withheldPrecincts.map(p=>p.replace(/^\S+ /,'')).join(' and ')} (not published by the county)`].filter(Boolean).join('; ')}</div>`;
   if(ch==='senate') s+=`<div class="na" style="margin-bottom:3px">Covers HD ${rec.hds[0]} and HD ${rec.hds[1]}</div>`;
   const total=rec.cands.reduce((a,c)=>a+c.v,0)+rec.wi;
   s+='<table class="cand">';
