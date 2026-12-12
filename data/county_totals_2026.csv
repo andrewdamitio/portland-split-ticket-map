@@ -7,6 +7,7 @@ Crook,,,State House,59,overvotes,,,2,,,certified
 Crook,,,State House,59,undervotes,,,292,,,certified
 Crook,,,State House,59,ballots_cast,,,14394,,,certified
 Lincoln,,,State House,10,candidate,David Gomberg,DEM+REP,19362,"Democrat, Independent, Republican",,certified
+Lincoln,,,State House,10,writein,,,564,,,certified
 Baker,,,State House,60,candidate,Beth Spell,DEM,1827,Democrat,,certified
 Baker,,,State House,60,candidate,Mark Owens,REP,6295,Republican,,certified
 Baker,,,State House,60,writein,,,15,,,certified
@@ -21,13 +22,13 @@ Malheur,,,State House,60,total_votes,,,8990,,,certified
 Malheur,,,State House,60,overvotes,,,0,,,certified
 Malheur,,,State House,60,undervotes,,,218,,,certified
 Malheur,,,State House,60,ballots_cast,,,9208,,,certified
-Wheeler,,,State House,57,candidate,Greg Smith,REP,577,Republican,,unofficial 2026-11-12
-Wheeler,,,State House,57,candidate,Josiah Dean,PGP,161,Pacific Green,,unofficial 2026-11-12
-Wheeler,,,State House,57,writein,,,5,,,unofficial 2026-11-12
-Wheeler,,,State House,57,total_votes,,,743,,,unofficial 2026-11-12
-Wheeler,,,State House,57,overvotes,,,0,,,unofficial 2026-11-12
-Wheeler,,,State House,57,undervotes,,,49,,,unofficial 2026-11-12
-Wheeler,,,State House,57,ballots_cast,,,792,,,unofficial 2026-11-12
+Wheeler,,,State House,57,candidate,Greg Smith,REP,577,Republican,,certified
+Wheeler,,,State House,57,candidate,Josiah Dean,PGP,161,Pacific Green,,certified
+Wheeler,,,State House,57,writein,,,5,,,certified
+Wheeler,,,State House,57,total_votes,,,743,,,certified
+Wheeler,,,State House,57,overvotes,,,0,,,certified
+Wheeler,,,State House,57,undervotes,,,49,,,certified
+Wheeler,,,State House,57,ballots_cast,,,792,,,certified
 Lake,,,State House,60,candidate,Beth Spell,DEM,529,Democrat,,certified
 Lake,,,State House,60,candidate,Mark Owens,REP,3019,Republican,,certified
 Lake,,,State House,60,writein,,,5,,,certified
@@ -35,3 +36,15 @@ Lake,,,State House,60,total_votes,,,3553,,,certified
 Lake,,,State House,60,overvotes,,,1,,,certified
 Lake,,,State House,60,undervotes,,,87,,,certified
 Lake,,,State House,60,ballots_cast,,,3641,,,certified
+Gilliam,,,State House,57,candidate,Greg Smith,REP,689,Republican,,certified
+Gilliam,,,State House,57,candidate,Josiah Dean,PGP,230,Pacific Green,,certified
+Gilliam,,,State House,57,writein,,,9,,,certified
+Grant,,,State House,60,candidate,Beth Spell,DEM,654,Democrat,,certified
+Grant,,,State House,60,candidate,Mark Owens,REP,3024,Republican,,certified
+Grant,,,State House,60,writein,,,12,,,certified
+Morrow,,,State House,57,candidate,Greg Smith,REP,2736,Republican,,certified
+Morrow,,,State House,57,candidate,Josiah Dean,PGP,1059,Pacific Green,,certified
+Morrow,,,State House,57,writein,,,43,,,certified
+Wallowa,,,State House,58,candidate,Brian Campbell,DEM,1328,Democrat,,certified
+Wallowa,,,State House,58,candidate,Bobby Levy,REP,3204,Republican,,certified
+Wallowa,,,State House,58,writein,,,3,,,certified
