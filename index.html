@@ -190,7 +190,7 @@
       <a href="data/full_vote_counts_2026_jefferson.csv" download><b>2026, Jefferson</b> <small>(CSV, 37&nbsp;KB)</small><br><small>Certified results: US Senate, US House, Governor, State House (no Jefferson Senate seat was up); typed in by hand from the county&rsquo;s scanned report</small></a>
       <a href="data/full_vote_counts_2026_wasco.csv" download><b>2026, Wasco</b> <small>(CSV, 25&nbsp;KB)</small><br><small>Certified results: the same five races</small></a>
       <a href="data/county_totals_2026.csv" download><b>2026, Crook (county total)</b> <small>(CSV, 1&nbsp;KB)</small><br><small>Certified county-wide HD 59 result</small></a>
-      <div class="dl-h">2026 Legislature <span class="prelim">Preliminary</span></div>
+      <div class="dl-h">2026 Legislature</div>
       <div class="dl-note">District files: certified results for the districts entirely in the twenty-one counties above (Crook: county-wide total only); unofficial Secretary of State totals for the rest (a <i>source</i> column says which)</div>
       <a href="data/legislative_2026_preliminary.csv" download><b>2026 results, by district</b> <small>(CSV, 12&nbsp;KB)</small><br><small>Every House and Senate candidate, nominating parties, votes</small></a>
       <a href="data/legislative_swing_2024_2026.csv" download><b>2024&ndash;26 House swing, by district</b> <small>(CSV, 8&nbsp;KB)</small><br><small>One row per House district: 2026 and 2024 two-party margins and the swing</small></a>
@@ -210,8 +210,8 @@
   <button class="vt-btn" data-view="undervote">House drop-off</button>
   <button class="vt-btn" data-view="senUndervote">Senate drop-off</button>
   <button class="vt-btn" data-view="leg24">2024 Legislature</button>
-  <button class="vt-btn vt-2026" data-view="leg26">2026 Legislature <span class="prelim">Preliminary</span></button>
-  <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing <span class="prelim">Preliminary</span></button>
+  <button class="vt-btn vt-2026" data-view="leg26">2026 Legislature</button>
+  <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing</button>
   <div class="ch-row" id="chamberToggle">
     <button type="button" class="ch-btn active" data-ch="house">State House</button><button type="button" class="ch-btn" data-ch="senate">State Senate</button>
   </div>
@@ -273,7 +273,7 @@
     <li>A precinct is colored only if it has at least 50 two-party votes in each race; smaller ones are gray.</li>
     <li>Only half of the State Senate seats were on the 2024 ballot; precincts in the other districts are unshaded on the Senate views.</li>
   </ul>
-  <h3>The 2026 tabs <span class="prelim">Preliminary</span></h3>
+  <h3>The 2026 tabs</h3>
   <ul>
     <li>Certified precinct results from Benton, Clackamas, Clatsop, Columbia, Coos, Curry, Deschutes, Hood River, Jackson, Jefferson, Josephine, Klamath, Lane, Linn, Marion, Multnomah, Polk, Tillamook, Wasco, Washington and Yamhill counties are used for their precincts and for the districts that lie entirely inside them; Crook County&rsquo;s certified county-wide HD 59 result counts toward HD 59. Jefferson County did not publish two tiny precincts (Suttle Lake and Lyle Gap, about 15&ndash;20 ballots each in 2024) to protect voters&rsquo; privacy; they are not in HD 59&rsquo;s totals. Every other district uses unofficial totals from the Oregon Secretary of State, published before counting finished; those numbers will change. In four of them (HD 38, 39; SD 19, 24) Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district), which are left out.</li>
     <li>Those twenty-one counties are shaded <b>precinct by precinct</b>; the rest of the state is shaded by district total. Hover a precinct for its State House or State Senate numbers. A precinct's swing compares it with its own 2024 House race, and needs at least 50 two-party votes in both years.</li>
@@ -1209,27 +1209,27 @@ function legend26(){
   const line=`<div class="row"><span class="lineSw"></span>Bold line &mdash; State ${sen?'Senate':'House'} district boundary</div>`+
     `<div class="row"><span class="sw" style="background:repeating-linear-gradient(90deg,#a3b6dc 0 4px,#e3a3a3 4px 8px)"></span>${P26COUNTIES} counties: shaded <b>by precinct</b> (certified county results); elsewhere by district total</div>`;
   if(currentView==='leg26') return {
-    title:`2026 ${sen?'Senate':'House'} margin (preliminary)`,
+    title:`2026 ${sen?'Senate':'House'} margin`,
     ramp:'linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8)', lab:'<span>Rep +40</span><span>0</span><span>Dem +40</span>',
     rows:`<div class="row"><span class="sw" style="background:#2154a8"></span>Blue &mdash; <b>Democrat</b> leads the district</div>`+
          `<div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; <b>Republican</b> leads the district</div>`+
          `<div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race (or no votes in the precinct)</div>`+unsh+line,
-    h1:`Who is leading each Oregon ${sen?'Senate':'House'} district in 2026? <span class="prelim">Preliminary</span>`,
+    h1:`Who is leading each Oregon ${sen?'Senate':'House'} district in 2026?`,
     sub:`Two-party margin (Democrat vs. Republican). Precinct by precinct in ${P26COUNTIES} counties (certified); elsewhere by district, from unofficial totals as of ${ASOF26} &mdash; except districts entirely within counties with certified results, which use them.`};
   return {
-    title:`2024&ndash;26 House swing (preliminary)`,
+    title:`2024&ndash;26 House swing`,
     ramp:'linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8)', lab:'<span>15 pts to Rep</span><span>0</span><span>15 pts to Dem</span>',
     rows:`<div class="row"><span class="sw" style="background:#2154a8"></span>Blue &mdash; moved <b>toward Democrats</b> since 2024</div>`+
          `<div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; moved <b>toward Republicans</b> since 2024</div>`+
          `<div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race in 2024 or 2026 to compare (precincts: or fewer than 50 two-party votes)</div>`+unsh+line,
-    h1:`How did Oregon House districts swing from 2024 to 2026? <span class="prelim">Preliminary</span>`,
+    h1:`How did Oregon House districts swing from 2024 to 2026?`,
     sub:`Change in the two-party margin, 2026 minus 2024 &mdash; each district, and each precinct, compared with its own 2024 House race. No Senate swing: the Senate seats up in 2026 were not on the 2024 ballot. Precinct by precinct in ${P26COUNTIES} counties (certified); other districts from unofficial totals as of ${ASOF26}.`};
 }
 function panel26(){
   const sen=chamber26==='senate', lab=sen?'SD':'HD', data=LEG2026[sen?'senate':'house'], swing=currentView==='swing26';
   const ids=Object.keys(data).sort((a,b)=>{ const va=swing?data[a].swing:data[a].m, vb=swing?data[b].swing:data[b].m;
     return (va===undefined)-(vb===undefined)||(vb??0)-(va??0)||a-b; });  // no-value rows last
-  document.getElementById('marginTitle').innerHTML=(swing?`${sen?'Senate':'House'} swing, 2024&rarr;2026`:`2026 ${sen?'Senate':'House'} margins`)+' <span class="prelim">Preliminary</span>';
+  document.getElementById('marginTitle').innerHTML=(swing?`${sen?'Senate':'House'} swing, 2024&rarr;2026`:`2026 ${sen?'Senate':'House'} margins`);
   document.getElementById('marginSub').textContent=(swing?'Change in two-party margin; positive = toward Democrats. ':'Two-party margin (Dem minus Rep). ')+'Hover a row to highlight it; click to zoom to it.';
   document.getElementById('marginThead').innerHTML=`<th class="l">${lab}</th><th class="l">Dem / Rep</th><th>${swing?'Swing':'Margin'}</th>`;
   const tb=document.querySelector('#marginTable tbody'); tb.innerHTML='';
