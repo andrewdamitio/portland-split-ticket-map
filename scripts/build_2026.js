@@ -13,7 +13,7 @@
 //         be part-replaced: the download has no county breakdown).
 //         data/county_totals_2026.csv — certified county-wide totals (candidate rows required; write-in, total and ballot rows checked when given) (same layout, precinct blank) for counties whose
 //         precinct results are not in yet; they count toward a district's coverage and totals like the precinct files,
-//         but are not shaded by precinct. Checked here: candidates + write-ins = total, total + over + under = ballots.
+//         and are shaded county-wide on the House tabs (see build_2026_precincts.js). Checked here: candidates + write-ins = total, total + over + under = ballots.
 //         data/config/withheld_precincts_2026.csv — precincts a county did not publish (privacy); a certified district
 //         that contains one says so in its source note (their votes are not in its totals).
 //         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here; also tells which
@@ -257,6 +257,6 @@ if (i >= 0) lines[i] = line; else lines.splice(lineOf('SEN_REP_NAMES') + 1, 0, l
 fs.writeFileSync(HTML, lines.join('\n'));
 const cnt = o => Object.values(o).filter(x => x.swing !== undefined).length;
 console.log(`2026 results as of ${asof}: ${Object.keys(house).length} House, ${Object.keys(senate).length} Senate districts`);
-if (totalCounties.length) console.log(`county-wide certified totals (not shaded by precinct): ${totalCounties.join(', ')}`);
+if (totalCounties.length) console.log(`county-wide certified totals (shaded county-wide on the House tabs): ${totalCounties.join(', ')}`);
 if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${[...certCounties, ...totalCounties].sort().join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
 console.log(`swing computed for ${cnt(house)} House districts (none for the Senate: its 2026 seats were not on the 2024 ballot)`);
