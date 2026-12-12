@@ -43,7 +43,6 @@
   .ch-btn.active{background:var(--accent);color:#fff;}
   .tip .cand td:first-child small{color:#9aa3ad;}
   .tip .prelim{font-size:8.5px;}
-  .rank .caveat.prelim-note{color:#6b4b00;background:#fff6dc;border-color:#f0d58a;}
   .about{max-width:560px;width:calc(100vw - 32px);max-height:calc(100vh - 48px);overflow:auto;border:none;border-radius:12px;
     padding:20px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;line-height:1.5;}
   .about::backdrop{background:rgba(20,24,29,.45);}
@@ -1136,8 +1135,6 @@ const house26Lines=L.geoJSON(DISTRICTS,{interactive:false,style:f=>({...h26Strok
 // Precinct detail where county precinct results are in (PREC2026, built by scripts/build_2026_precincts.js from
 // data/full_vote_counts_2026.csv): those precincts are shaded on their own, over the district fills
 const P26COUNTIES=PREC2026.counties.join(', ').replace(/, ([^,]*)$/,' and $1');
-// counties whose certified results count toward district totals: the precinct counties plus county-wide totals (not shaded)
-const TOT26=LEG2026.totalCounties||[], CERT26COUNTIES=[...PREC2026.counties,...TOT26].sort().join(', ').replace(/, ([^,]*)$/,' and $1');
 const p26rec=f=>PREC2026.p[f.properties.county+'|'+f.properties.precinct];
 const p26race=f=>{ const r=p26rec(f); return r&&r[chamber26==='senate'?'s':'h']; };
 function p26style(f){
@@ -1240,13 +1237,7 @@ function panel26(){
     tr.addEventListener('mouseleave',()=>{ highlight26(id,false); tr.classList.remove('hl'); });
     tb.appendChild(tr);
   }
-  const c=document.getElementById('marginCaveat'); c.classList.add('prelim-note'); c.style.display='';
-  const certIds=ids.filter(id=>data[id].cert);
-  c.innerHTML=(certIds.length?`<b>Certified</b>: ${lab} ${certIds.sort((a,b)=>a-b).join(', ')}, which lie entirely in ${CERT26COUNTIES} counties, use those counties&rsquo; certified results${TOT26.length?` (${TOT26.join(', ')}: a county-wide total, so not shaded by precinct)`:''}. `:'')+
-    `<b>Preliminary:</b> every other district uses unofficial Oregon Secretary of State totals as of ${ASOF26}, which will change. `+
-    `&ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo; mean the candidates holding those parties&rsquo; nominations. `+
-    `${P26COUNTIES} counties are shaded precinct by precinct; hover a precinct for its numbers.`+
-    (swing?' There is no Senate swing: Oregon senators serve staggered four-year terms, so the Senate seats up in 2026 were not on the 2024 ballot.':'');
+  const c=document.getElementById('marginCaveat'); c.style.display='none'; c.innerHTML='';  // the About panel explains sources
 }
 const _applyView=applyView;
 applyView=function(view){
@@ -1254,7 +1245,6 @@ applyView=function(view){
   else if(view==='split'&&chamber26==='senate') view='senateSplit';  // 2024 Legislature vs. President, Senate side
   else if(view==='dropoff') view=chamber26==='senate'?'senUndervote':'undervote';  // 2024 Turnout Drop Off: House or Senate
   _applyView(is2026(view)?'partisan':view);  // run the shared setup (House outlines etc.), then adjust
-  document.getElementById('marginCaveat').classList.remove('prelim-note');
   if(view==='swing26'&&chamber26!=='house'){ chamber26='house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch==='house')); }  // no Senate swing
   document.getElementById('chamberToggle').hidden=!['leg26','partisan','senate','split','senateSplit','undervote','senUndervote'].includes(view);
   if(!is2026(view)){
