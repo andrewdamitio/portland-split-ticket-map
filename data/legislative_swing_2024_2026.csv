@@ -9,13 +9,13 @@ House,7,Rodley,Wilson,17098,12730,172,57.3,14.6,2024 HD 7 race (Lively vs Burket
 House,8,Fragala,Vivian,25679,4402,64,85.4,70.7,,,,HD 8 had no Democrat-vs-Republican race in 2024,certified county precinct results
 House,9,Scheirman,Lynn,14397,18555,53,43.7,-12.6,2024 HD 9 race (Mrkvicka vs Wright),-23.9,11.3,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 House,10,,,,,26802,,,,,,David Gomberg held both the Democratic and Republican nominations; HD 10 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,11,Maluski,Jackola,10430,22294,55,31.9,-36.3,,,,HD 11 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,12,Smith,Harbick,15193,20480,373,42.6,-14.8,2024 HD 12 race (Emmons vs Harbick),-15.5,0.7,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,11,Maluski,Jackola,10813,22922,59,32.1,-35.9,,,,HD 11 had no Democrat-vs-Republican race in 2024,certified county precinct results
+House,12,Smith,Harbick,15462,20777,408,42.7,-14.7,2024 HD 12 race (Emmons vs Harbick),-15.5,0.8,,certified county precinct results
 House,13,Nathanson,Abrahamsen,26366,10956,63,70.6,41.3,2024 HD 13 race (Nathanson vs Sutherland),33.1,8.2,,certified county precinct results
 House,14,Fahey,Burton,20278,11140,47,64.5,29.1,,,,HD 14 had no Democrat-vs-Republican race in 2024,certified county precinct results
-House,15,Robinson,Davis,16405,17478,32,48.4,-3.2,2024 HD 15 race (Virnig vs Davis),-17.6,14.4,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,15,Robinson,Davis,16925,18236,32,48.1,-3.7,2024 HD 15 race (Virnig vs Davis),-17.6,13.9,,certified county precinct results
 House,16,,,,,23161,,,,,,Sarah Finger McDonald held both the Democratic and Republican nominations; HD 16 had no Democrat-vs-Republican race in 2024,certified county precinct results
-House,17,Nelson,Farrington,8526,14840,30,36.5,-27,2024 HD 17 race (Beem vs Diehl),-38.8,11.8,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,17,Nelson,Farrington,12133,20705,39,36.9,-26.1,2024 HD 17 race (Beem vs Diehl),-38.8,12.7,,certified county precinct results
 House,18,Kaufmann,Staehely,12181,22316,556,35.3,-29.4,2024 HD 18 race (Dow vs Lewis),-41.9,12.5,"Roy Kaufmann was nominated by Independent, Working Families, Democrat",certified county precinct results
 House,19,Andersen,Munson,17850,11671,27,60.5,20.9,2024 HD 19 race (Andersen vs Brown),8.7,12.2,,certified county precinct results
 House,20,Evans,Fudge,14989,11576,741,56.4,12.8,2024 HD 20 race (Evans vs Chambers),16.2,-3.4,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
@@ -51,8 +51,8 @@ House,49,Hudson,Walker,13536,8430,43,61.6,23.2,2024 HD 49 race (Hudson vs Tipsor
 House,50,Ruiz,Gray,14857,9247,36,61.6,23.3,2024 HD 50 race (Ruiz vs Drechsler),9.3,14,,certified county precinct results
 House,51,Mead,Bunch,15092,22499,27,40.1,-19.7,,,,HD 51 had no Democrat-vs-Republican race in 2024,certified county precinct results
 House,52,Sanders,Hege,17539,15127,46,53.7,7.4,2024 HD 52 race (Poublon vs Helfrich),-3.8,11.2,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,53,Levy,Summers,22187,16288,23,57.7,15.3,2024 HD 53 race (Levy vs Lopez),8.6,6.7,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,54,Kropf,,,,26760,,,,,,No Republican nominee; HD 54 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,53,Levy,Summers,23550,17138,15,57.9,15.8,2024 HD 53 race (Levy vs Lopez),8.6,7.2,,certified county precinct results
+House,54,Kropf,,,,28238,,,,,,No Republican nominee; HD 54 had no Democrat-vs-Republican race in 2024,certified county precinct results
 House,55,Simmons,Reschke,10835,22669,74,32.3,-35.3,2024 HD 55 race (Williamson vs Reschke),-39.4,4.1,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 House,56,,McIntire,,,21534,,,,,,No Democratic nominee; HD 56 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 House,57,,Smith,,,20625,,,,,,No Democratic nominee; HD 57 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
@@ -61,9 +61,9 @@ House,59,Jones,Breese-Iverson,10781,25838,51,29.4,-41.1,2024 HD 59 race (Samp vs
 House,60,Spell,Owens,5978,21760,64,21.6,-56.9,,,,HD 60 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 Senate,3,Krause,Hicks,35307,27390,2620,56.3,12.6,2024 House races in HD 5 and HD 6 combined,8.4,4.2,,certified county precinct results
 Senate,4,,,,,41914,,,,,,"Floyd Prozanski held both the Democratic and Republican nominations; SD 4 was not on the 2024 ballot, and its House districts (HD 7, HD 8) did not both have Democrat-vs-Republican races in 2024",certified county precinct results
-Senate,6,Williams,Tibbetts,25549,42241,1470,37.7,-24.6,,,,"SD 6 was not on the 2024 ballot, and its House districts (HD 11, HD 12) did not both have Democrat-vs-Republican races in 2024","Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+Senate,6,Williams,Tibbetts,26204,43188,1504,37.8,-24.5,,,,"SD 6 was not on the 2024 ballot, and its House districts (HD 11, HD 12) did not both have Democrat-vs-Republican races in 2024",certified county precinct results
 Senate,7,Manning,Huff,46601,21972,248,68,35.9,,,,"SD 7 was not on the 2024 ballot, and its House districts (HD 13, HD 14) did not both have Democrat-vs-Republican races in 2024",certified county precinct results
-Senate,8,Blouin,Woldeit,39733,22174,129,64.2,28.4,,,,"SD 8 was not on the 2024 ballot, and its House districts (HD 15, HD 16) did not both have Democrat-vs-Republican races in 2024","Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+Senate,8,Blouin,Woldeit,41255,23121,139,64.1,28.2,,,,"SD 8 was not on the 2024 ballot, and its House districts (HD 15, HD 16) did not both have Democrat-vs-Republican races in 2024",certified county precinct results
 Senate,10,Patterson,Plowhead,28256,19488,60,59.2,18.4,2024 House races in HD 19 and HD 20 combined,12.7,5.7,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 Senate,11,Stapleton,Cramer,26795,20654,92,56.5,12.9,2024 House races in HD 21 and HD 22 combined,-1.9,14.8,,certified county precinct results
 Senate,13,Misslin,Lancaster,42201,23365,1263,64.4,28.7,2024 House races in HD 25 and HD 26 combined,23.6,5.1,,certified county precinct results
