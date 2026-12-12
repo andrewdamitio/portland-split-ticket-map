@@ -5,7 +5,7 @@ Kamala Harris in November 2024, in every precinct of all 36 counties. It is buil
 dataset of the 2024 President, State Senate and State House results, extracted from each county's official
 results report. Every candidate, write-in, overvote and undervote is included.
 
-Open `index.html` in a browser. The **About this map** button explains the views and rules, and **Download data** offers the CSV files; `#about` in the address opens the About panel directly. Add `#president`, `#undervote`, `#senUndervote`, `#leg24`, `#leg26` or `#swing26` to the address to open a specific view; with no address the 2024 legislature vs. President tab opens on the State House. Add `/senate` (`#split/senate`, `#leg24/senate`, `#leg26/senate`) for the State Senate side of the three tabs that have one. Older links (`#senateSplit`, `#partisan`, `#senate`) still open the matching view; clicking a row in a ranking panel zooms to that district. It is a single self-contained page; the map tiles and Leaflet load from the web.
+Open `index.html` in a browser. The **About this map** button explains the views and rules, and **Download data** offers the CSV files; `#about` in the address opens the About panel directly. Add `#president`, `#undervote`, `#senUndervote`, `#leg24`, `#leg26` or `#swing26` to the address to open a specific view; with no address the 2024 Legislature vs. President tab opens on the State House. Add `/senate` (`#split/senate`, `#leg24/senate`, `#leg26/senate`) for the State Senate side of the three tabs that have one. Older links (`#senateSplit`, `#partisan`, `#senate`) still open the matching view; clicking a row in a ranking panel zooms to that district. It is a single self-contained page; the map tiles and Leaflet load from the web.
 
 ## The data
 
@@ -23,6 +23,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2026_central.csv` | The same for **Deschutes, Hood River and Linn** counties, same layout. |
 | `data/full_vote_counts_2026_klamath.csv` | The same for **Klamath** County, same layout: Governor, US Senate, US House and State House (no Klamath Senate seat was up in 2026). Transcribed by hand from the county's report (below). |
 | `data/full_vote_counts_2026_polk.csv` | The same for **Polk** County, same layout. Transcribed by hand from the county's scanned report (below). |
+| `data/county_totals_2026.csv` | Certified **county-wide** totals for counties whose precinct results are not in yet, same layout with the precinct blank: so far Crook County's HD 59 contest. These count toward a district's certified totals but are not shaded by precinct. |
 | `data/precincts_2026.csv` | One row per map precinct in those nineteen counties: 2026 State House and State Senate two-party margins, and for the House the 2024 margin and the swing. |
 | `data/sources/` | The official county results files the numbers come from, plus the Secretary of State's certified totals. |
 | `data/extracted/` | Each county's results as read from its report, before joining (`_log.txt` lists every check and correction). |
@@ -101,7 +102,7 @@ certified totals (`npm run check`):
 
 ## 2026 results (partly preliminary)
 
-The **2026 legislature** and **2024–26 House swing** tabs use two sources:
+The **2026 Legislature** and **2024–26 House swing** tabs use two sources:
 
 - **Certified county precinct results** for Benton, Lane, Marion and Yamhill (`data/full_vote_counts_2026.csv`),
   Clackamas, Multnomah and Washington (`data/full_vote_counts_2026_metro.csv`), Clatsop, Columbia and Tillamook
@@ -131,7 +132,7 @@ districts say "Certified" in their popups, and the note under the district table
 - **House:** each district is compared with its own 2024 race (38 of 60 districts had Democrat-vs-Republican races both years).
 - **Senate:** no swing. Oregon senators serve staggered four-year terms, so none of the 15 seats up in 2026 was on
   the 2024 ballot, and there is no 2024 race to compare them with. The 2024–26 House swing tab shows the House only; the
-  2026 legislature tab still shows Senate results and margins.
+  2026 Legislature tab still shows Senate results and margins.
 - Senate seat outlines are drawn from the two House district shapes, with their shared border removed.
 
 ### Precinct detail: nineteen counties
@@ -166,6 +167,11 @@ candidates, margin and (House only) swing in its popup (the Governor and US Sena
   and the legislative contests' totals equal the Governor's (a few ballots fewer than the federal contests, as printed).
   Ballot lines (`nominated_by`) come from the same candidates in the other counties' files; the report's own party
   codes agree.
+- **Crook** (`data/sources/crook-2026-general-hd59.png`): only the county-wide HD 59 result (Breese-Iverson 11,022,
+  Jones 3,054, write-ins 24; 14,394 ballots), in `data/county_totals_2026.csv`. `scripts/build_2026.js` checks it
+  (candidates + write-ins = total, total + over + under = ballots) and counts Crook as covered for HD 59, but HD 59 also
+  takes in part of Jefferson County, so it stays on the preliminary totals until Jefferson's results are added. Ballot
+  lines come from the same candidates in the Deschutes file.
 - **Jackson 27** also lists a 0-ballot HD 2 contest next to its HD 56 contest; only HD 56 is shown.
 - **Clackamas 115/116** is reported in two parts: part 115 (238 ballots, HD 41) is mapped; part 116 (3 ballots, HD 38 /
   SD 19, counts suppressed) is left out and noted.

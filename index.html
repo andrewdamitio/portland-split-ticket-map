@@ -185,7 +185,7 @@
       <a href="data/full_vote_counts_2026_central.csv" download><b>2026, Deschutes, Hood River, Linn</b> <small>(CSV, 0.3&nbsp;MB)</small><br><small>Certified results: the same five races</small></a>
       <a href="data/full_vote_counts_2026_klamath.csv" download><b>2026, Klamath</b> <small>(CSV, 67&nbsp;KB)</small><br><small>Certified results: the same races except State Senate (no Klamath seat was up); typed in by hand from an image-only copy of the county&rsquo;s report</small></a>
       <a href="data/full_vote_counts_2026_polk.csv" download><b>2026, Polk</b> <small>(CSV, 34&nbsp;KB)</small><br><small>Certified results: the same five races; typed in by hand from the county&rsquo;s scanned report</small></a>
-      <div class="dl-h">2026 legislature <span class="prelim">Preliminary</span></div>
+      <div class="dl-h">2026 Legislature <span class="prelim">Preliminary</span></div>
       <div class="dl-note">District files: certified results for the districts entirely in the nineteen counties above; unofficial Secretary of State totals for the rest (a <i>source</i> column says which)</div>
       <a href="data/legislative_2026_preliminary.csv" download><b>2026 results, by district</b> <small>(CSV, 12&nbsp;KB)</small><br><small>Every House and Senate candidate, nominating parties, votes</small></a>
       <a href="data/legislative_swing_2024_2026.csv" download><b>2024&ndash;26 House swing, by district</b> <small>(CSV, 8&nbsp;KB)</small><br><small>One row per House district: 2026 and 2024 two-party margins and the swing</small></a>
@@ -200,12 +200,12 @@
 </div>
 
 <div class="viewtoggle" id="viewToggle">
-  <button class="vt-btn active" data-view="split">2024 legislature vs. President</button>
-  <button class="vt-btn" data-view="president">Presidential margin</button>
+  <button class="vt-btn active" data-view="split">2024 Legislature vs. President</button>
+  <button class="vt-btn" data-view="president">2024 President results</button>
   <button class="vt-btn" data-view="undervote">House drop-off</button>
   <button class="vt-btn" data-view="senUndervote">Senate drop-off</button>
-  <button class="vt-btn" data-view="leg24">2024 legislature</button>
-  <button class="vt-btn vt-2026" data-view="leg26">2026 legislature <span class="prelim">Preliminary</span></button>
+  <button class="vt-btn" data-view="leg24">2024 Legislature</button>
+  <button class="vt-btn vt-2026" data-view="leg26">2026 Legislature <span class="prelim">Preliminary</span></button>
   <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing <span class="prelim">Preliminary</span></button>
   <div class="ch-row" id="chamberToggle">
     <button type="button" class="ch-btn active" data-ch="house">State House</button><button type="button" class="ch-btn" data-ch="senate">State Senate</button>
@@ -1052,8 +1052,8 @@ for(const sel of ['#rankTable tbody','#marginTable tbody']){
   });
 }
 // the URL remembers the view (e.g. ...index.html#leg24/senate), so a link can open a specific map
-// (old links still work: #partisan and #senate open the 2024 legislature tab, #senateSplit the Senate side of the
-// 2024 legislature vs. President tab)
+// (old links still work: #partisan and #senate open the 2024 Legislature tab, #senateSplit the Senate side of the
+// 2024 Legislature vs. President tab)
 const hasChamber=v=>v==='split'||v==='leg24'||v==='leg26';
 const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'split'; };
 const hashKey=v=>v==='split'&&chamber26!=='senate'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');  // the default view has no hash
@@ -1079,7 +1079,7 @@ document.querySelectorAll('.vt-btn').forEach(btn=>{
 // scripts/build_2026.js from the Secretary of State's unofficial results download)
 // ======================================================================================================
 const is2026=v=>v==='leg26'||v==='swing26';
-let chamber26='house';  // chamber shown by the chamber-toggle tabs: 2024 legislature vs. President, 2024 and 2026 legislature (the swing view is House only)
+let chamber26='house';  // chamber shown by the chamber-toggle tabs: 2024 Legislature vs. President, 2024 and 2026 Legislature (the swing view is House only)
 const ASOF26=(()=>{ const m=LEG2026.asof.match(/^(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):\d+\s*(AM|PM)/); if(!m) return LEG2026.asof;
   return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[1]-1]+' '+m[2]+', '+m[3]+', '+(+m[4])+':'+m[5]+' '+m[6]; })();
 function colorSwing(s){
@@ -1243,8 +1243,8 @@ function panel26(){
 }
 const _applyView=applyView;
 applyView=function(view){
-  if(view==='leg24') view=chamber26==='senate'?'senate':'partisan';  // 2024 legislature: the State House or State Senate margin view
-  else if(view==='split'&&chamber26==='senate') view='senateSplit';  // 2024 legislature vs. President, Senate side
+  if(view==='leg24') view=chamber26==='senate'?'senate':'partisan';  // 2024 Legislature: the State House or State Senate margin view
+  else if(view==='split'&&chamber26==='senate') view='senateSplit';  // 2024 Legislature vs. President, Senate side
   _applyView(is2026(view)?'partisan':view);  // run the shared setup (House outlines etc.), then adjust
   document.getElementById('marginCaveat').classList.remove('prelim-note');
   if(view==='swing26'&&chamber26!=='house'){ chamber26='house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch==='house')); }  // no Senate swing

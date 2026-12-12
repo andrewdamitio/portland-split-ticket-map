@@ -11,6 +11,9 @@
 //         withheld ("<10" with no imputed value, or "suppressed") are left out and their number recorded (the
 //         contest total minus the reported counts). Every other district keeps the preliminary totals (it cannot
 //         be part-replaced: the download has no county breakdown).
+//         data/county_totals_2026.csv — certified county-wide totals (same layout, precinct blank) for counties whose
+//         precinct results are not in yet; they count toward a district's coverage and totals like the precinct files,
+//         but are not shaded by precinct. Checked here: candidates + write-ins = total, total + over + under = ballots.
 //         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here; also tells which
 //         counties each House district spans).
 // Output: data/legislative_2026_preliminary.csv     one row per 2026 candidate
@@ -65,12 +68,26 @@ const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
 // ---- certified county precinct results replace the preliminary totals of the districts they cover entirely.
 // Summed by contest, so the minor part of a split precinct counts in its own district.
 const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
-let certCounties = [];
+const COUNTY26 = path.join(ROOT, 'data/county_totals_2026.csv');
+let certCounties = [], totalCounties = [];
 const replaced = [], withheld = {};
 if (P26.length) {
   const p26 = P26.flatMap(f => csv.read(f));
   certCounties = [...new Set(p26.map(r => r.county))].sort();
-  const inside = hd => !!hdCounties[hd] && [...hdCounties[hd]].every(c => certCounties.includes(c));
+  // county-wide totals: check each contest, and never count a county twice
+  const ctRows = fs.existsSync(COUNTY26) ? csv.read(COUNTY26) : [];
+  totalCounties = [...new Set(ctRows.map(r => r.county))].sort();
+  for (const c of totalCounties) if (certCounties.includes(c)) throw new Error(`${c} is in both the precinct files and county_totals_2026.csv`);
+  const byContest = {};
+  for (const r of ctRows) (byContest[[r.county, r.office, r.district].join(' ')] ||= []).push(r);
+  for (const [at, rs] of Object.entries(byContest)) {
+    const n = t => rs.filter(r => r.type === t).reduce((a, r) => a + +r.votes, 0);
+    if (n('candidate') + n('writein') !== n('total_votes')) throw new Error(`${at}: candidates + write-ins != total`);
+    if (n('total_votes') + n('overvotes') + n('undervotes') !== n('ballots_cast')) throw new Error(`${at}: total + over + under != ballots cast`);
+  }
+  p26.push(...ctRows);
+  const covered = [...certCounties, ...totalCounties];
+  const inside = hd => !!hdCounties[hd] && [...hdCounties[hd]].every(c => covered.includes(c));
   const sums = {}, contest = {}; // contest: county|precinct|part|office|district -> {total, known, where}
   for (const r of p26) {
     if (!['State House', 'State Senate'].includes(r.office)) continue;
@@ -85,7 +102,8 @@ if (P26.length) {
       ct.withheld = true; continue;
     }
     ct.known += v;
-    const s = sums[key] = sums[key] || { cands: new Map(), writein: 0 };
+    const s = sums[key] = sums[key] || { cands: new Map(), writein: 0, totals: new Set() };
+    if (!r.precinct) s.totals.add(r.county);  // a county-wide total
     if (r.type === 'writein') { s.writein += v; continue; }
     if (!s.cands.has(r.candidate)) s.cands.set(r.candidate, { name: r.candidate, lines: r.nominated_by.split(',').map(x => x.trim()).filter(Boolean), votes: 0 });
     s.cands.get(r.candidate).votes += v;
@@ -102,13 +120,15 @@ if (P26.length) {
     const names = m => [...m].map(c => c.name + ' / ' + c.lines.join(', ')).sort().join('; ');
     if (names(old.cands) !== names(s.cands.values())) throw new Error(`${key}: candidates differ between the two sources:\n  ${names(old.cands)}\n  ${names(s.cands.values())}`);
     races[key] = { ...old, cands: [...s.cands.values()], writein: s.writein, cert: true };
+    if (s.totals.size) races[key].countyTotals = [...s.totals].sort();
     if (withheld[key]) races[key].withheld = withheld[key].votes;
     replaced.push(`${key}: ` + races[key].cands.map(c => `${lastName(c.name)} ${old.cands.find(o => o.name === c.name).votes.toLocaleString()} -> ${c.votes.toLocaleString()}`).join(', ') +
       (withheld[key] ? ` (${withheld[key].votes} votes withheld by the county in ${withheld[key].where.join(', ')}, not included)` : ''));
   }
 }
 const SRC_PRELIM = `Secretary of State preliminary, ${asof}`, SRC_CERT = 'certified county precinct results';
-const srcOf = race => !race.cert ? SRC_PRELIM : race.withheld ? `${SRC_CERT} (${race.withheld} votes withheld by the county not included)` : SRC_CERT;
+const srcOf = race => !race.cert ? SRC_PRELIM : (race.countyTotals ? `${SRC_CERT} (${race.countyTotals.join(', ')}: county-wide total)` : SRC_CERT) +
+  (race.withheld ? ` (${race.withheld} votes withheld by the county not included)` : '');
 
 for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.localeCompare(b[1].chamber) || a[1].district - b[1].district)) {
   const total = race.cands.reduce((a, c) => a + c.votes, 0) + race.writein;
@@ -219,5 +239,6 @@ if (i >= 0) lines[i] = line; else lines.splice(lineOf('SEN_REP_NAMES') + 1, 0, l
 fs.writeFileSync(HTML, lines.join('\n'));
 const cnt = o => Object.values(o).filter(x => x.swing !== undefined).length;
 console.log(`2026 results as of ${asof}: ${Object.keys(house).length} House, ${Object.keys(senate).length} Senate districts`);
-if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${certCounties.join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
+if (totalCounties.length) console.log(`county-wide certified totals (not shaded by precinct): ${totalCounties.join(', ')}`);
+if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${[...certCounties, ...totalCounties].sort().join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
 console.log(`swing computed for ${cnt(house)} House districts (none for the Senate: its 2026 seats were not on the 2024 ballot)`);

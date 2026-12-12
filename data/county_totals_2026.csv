@@ -1,0 +1,8 @@
+county,precinct,precinct_label,office,district,type,candidate,party,votes,nominated_by,votes_imputed
+Crook,,,State House,59,candidate,Vikki Breese-Iverson,REP,11022,Republican,
+Crook,,,State House,59,candidate,Lawrence Jones,DEM,3054,Democrat,
+Crook,,,State House,59,writein,,,24,,
+Crook,,,State House,59,total_votes,,,14100,,
+Crook,,,State House,59,overvotes,,,2,,
+Crook,,,State House,59,undervotes,,,292,,
+Crook,,,State House,59,ballots_cast,,,14394,,
