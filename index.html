@@ -105,7 +105,7 @@
   .rank .caveat{font-size:10.5px;color:#8a5a12;background:#fdf3e2;border:1px solid #f0dcb0;border-radius:6px;padding:6px 8px;margin:8px 0 0;line-height:1.4;}
   .rank table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;}
   .rank th:first-child{width:34%;}
-  #rankTable th:nth-child(1){width:30%;} #rankTable th:nth-child(2){width:24%;} #rankTable th:nth-child(5){width:13%;}
+  #rankTable th:nth-child(1){width:28%;} #rankTable th:nth-child(2){width:27%;} #rankTable th:nth-child(5){width:13%;}
   .rank td.l{overflow-wrap:anywhere;} .rank .co{letter-spacing:0;white-space:normal;overflow-wrap:normal;display:inline-block;line-height:1.25;}
   .rank th{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:right;padding:3px 4px;border-bottom:1px solid var(--line);font-weight:600;position:sticky;top:0;background:#fff;}
   .rank th.l{text-align:left;}
@@ -258,40 +258,49 @@
   <div class="ramp" id="legendRamp"></div>
   <div class="ramp-lab" id="legendRampLab"><span>13 pts behind</span><span>0</span><span>3 pts ahead</span></div>
   <div id="legendRows">
-  <div class="row"><span class="sw" style="background:#2e8b57"></span>Green &mdash; House Dem <b>overperformed</b> Harris</div>
-  <div class="row"><span class="sw" style="background:#6a3d9a"></span>Purple &mdash; House Dem <b>underperformed</b> Harris</div>
-  <div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican House race, or too few votes to compare</div>
-  <div class="row"><span class="lineSw"></span>Bold line &mdash; State House district boundary</div>
+  <div class="row"><span class="sw" style="background:#2e8b57"></span>Green &mdash; House Democrat ran <b>ahead of</b> Harris</div>
+  <div class="row"><span class="sw" style="background:#6a3d9a"></span>Purple &mdash; House Democrat ran <b>behind</b> Harris</div>
+  <div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race, or too few votes to compare</div>
+  <div class="row"><span class="lineSw"></span>Bold line &mdash; State House district</div>
   </div>
 </div>
 
 <dialog class="about" id="aboutDialog" aria-labelledby="aboutTitle">
   <button type="button" class="about-x" id="aboutClose" aria-label="Close">&times;</button>
   <h2 id="aboutTitle">About this map</h2>
-  <p>This map compares how Oregon's Democratic candidates for the State House and State Senate did against Kamala Harris
-  in the November 2024 election, precinct by precinct, in all 36 counties.</p>
+  <p>This map shows how Oregon voted for the State House and State Senate. For November 2024 it compares the legislative
+  Democrats with Kamala Harris, precinct by precinct, in all 36 counties. For November 2026 it shows the results and
+  how each House district swung since 2024.</p>
   <h3>Reading the map</h3>
   <ul>
-    <li><b>Green / purple</b> views: a legislative Democrat's share of the two-party vote minus Harris's share in the same precinct.
-      Green means the Democrat ran ahead of Harris, purple behind.</li>
-    <li><b>Margin</b> views: who won each precinct and by how much (blue Democratic, red Republican).</li>
-    <li><b>Turnout drop-off</b> view: the share of Harris + Trump voters who didn't cast a Democrat or Republican vote in the legislative race.</li>
-    <li>Hover over (or tap) a precinct for its numbers. Click a row in a ranking panel to zoom to that district.</li>
+    <li><b>2024 Legislature vs. President</b> (green / purple): the State House or State Senate Democrat&rsquo;s two-party share minus Harris&rsquo;s
+      in the same precinct. Green means the Democrat ran ahead of Harris, purple behind.</li>
+    <li><b>Legislature</b> and <b>President</b> (blue / red): the two-party margin, Democrat minus Republican (Harris minus Trump).
+      Blue means the Democrat was ahead, red the Republican; the darker, the bigger the margin.</li>
+    <li><b>2024 Turnout Drop Off</b> (orange): the share of Harris + Trump voters who did not cast a Democratic or Republican
+      vote in the State House or State Senate race.</li>
+    <li><b>House swing since 2024</b> (blue / red): how far the two-party margin moved from 2024 to 2026, toward Democrats (blue)
+      or Republicans (red).</li>
+    <li>Gray means there was no Democrat-vs-Republican race, or too few votes to compare. On the Senate views, districts whose seat
+      was not on that year&rsquo;s ballot are unshaded.</li>
+    <li>The <b>State House / State Senate</b> buttons switch chambers. Hover over (or tap) a precinct or district for its numbers.
+      The panel on the right ranks the districts that had a Democrat-vs-Republican race: hover a row to outline the district, click it to zoom there.</li>
   </ul>
   <h3>The rules</h3>
   <ul>
     <li><b>Two-party</b> means Democrat &divide; (Democrat + Republican). Third-party and write-in votes are left out of the shares
-      but listed in each precinct's popup.</li>
-    <li>A race is compared only if it had both a Democrat and a Republican on the ballot.</li>
-    <li>A precinct is colored only if it has at least 50 two-party votes in each race; smaller ones are gray.</li>
-    <li>Only half of the State Senate seats were on the 2024 ballot; precincts in the other districts are unshaded on the Senate views.</li>
+      and margins but listed in each popup.</li>
+    <li>A race is compared only if it had both a Democrat and a Republican on the ballot. &ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo;
+      mean the candidates holding those parties&rsquo; nominations, since several candidates were cross-nominated.</li>
+    <li>A precinct is colored only if it has at least 50 two-party votes in each race it compares; smaller ones are gray.</li>
+    <li>Oregon senators serve staggered four-year terms, so only 15 of the 30 State Senate seats were on the ballot in each year.</li>
   </ul>
   <h3>The 2026 tabs</h3>
   <ul>
-    <li>Certified precinct results from Benton, Clackamas, Clatsop, Columbia, Coos, Curry, Deschutes, Douglas, Harney, Hood River, Jackson, Jefferson, Josephine, Klamath, Lane, Linn, Marion, Multnomah, Polk, Sherman, Tillamook, Umatilla, Union, Wasco, Washington and Yamhill counties are used for their precincts. The other ten counties (Baker, Crook, Gilliam, Grant, Lake, Lincoln, Malheur, Morrow, Wallowa and Wheeler) have only a certified county-wide State House total, from the county&rsquo;s own report or the Secretary of State&rsquo;s certified abstract of votes; on the House tabs every precinct in them shows that county-wide figure. District totals are the Secretary of State&rsquo;s certified figures (its abstract of votes), which include every vote; the county results shade the map. Jefferson County did not publish two tiny precincts (Suttle Lake and Lyle Gap, about 15&ndash;20 ballots each in 2024) to protect voters&rsquo; privacy, so they are not shaded; in HD 38, 39 and SD 19, 24 Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district). The district totals include those votes.</li>
-    <li>Those twenty-six counties are shaded <b>precinct by precinct</b>, the other ten with their county-wide House total. Hover a precinct for its State House or State Senate numbers. A precinct's swing compares it with its own 2024 House race, and needs at least 50 two-party votes in both years.</li>
-    <li><b>Swing</b> is the change in the two-party margin from 2024 to 2026; positive means toward Democrats. It is shown for the State House only, each district compared with its own 2024 race. Oregon senators serve staggered four-year terms, so none of the Senate seats up in 2026 was on the 2024 ballot and there is no Senate swing.</li>
-    <li>&ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo; mean the candidates holding those parties&rsquo; nominations, since several 2026 candidates were cross-nominated.</li>
+    <li><b>By precinct</b> in 26 counties, from their certified precinct results: Benton, Clackamas, Clatsop, Columbia, Coos, Curry, Deschutes, Douglas, Harney, Hood River, Jackson, Jefferson, Josephine, Klamath, Lane, Linn, Marion, Multnomah, Polk, Sherman, Tillamook, Umatilla, Union, Wasco, Washington and Yamhill.</li>
+    <li><b>County-wide</b> in the other ten (Baker, Crook, Gilliam, Grant, Lake, Lincoln, Malheur, Morrow, Wallowa and Wheeler), which have only a certified county-wide State House total, from the county&rsquo;s own report or the Secretary of State&rsquo;s abstract of votes. On the House views, every precinct in them shows that total. None of the 2026 Senate seats is in those counties.</li>
+    <li><b>District totals</b> (in the district popups and the panel) are the Secretary of State&rsquo;s certified figures from its abstract of votes, which include every vote. The precinct shading leaves out a few: Jefferson County did not publish two tiny precincts (Suttle Lake and Lyle Gap, about 15&ndash;20 ballots each in 2024) to protect voters&rsquo; privacy, and in HD 38, 39 and SD 19, 24 Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district).</li>
+    <li><b>Swing</b> is the 2026 two-party margin minus the 2024 one; positive means toward Democrats. Each district, and each precinct, is compared with its own 2024 House race; a precinct needs at least 50 two-party votes in both years. There is no Senate swing: none of the Senate seats up in 2026 was on the 2024 ballot.</li>
   </ul>
   <h3>Where the numbers come from</h3>
   <p>Every 2024 count was taken from the official results report of each county, and checked against the reports' own totals and
@@ -882,11 +891,11 @@ for(const sel of ['#rankTable tbody','#marginTable tbody']){
 const hasChamber=v=>v==='split'||v==='leg24'||v==='dropoff'||v==='leg26';
 const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'split'; };
 const hashKey=v=>v==='split'&&chamber26!=='senate'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');  // the default view has no hash
-function openFromHash(){ let [v,ch]=location.hash.slice(1).split('/'); if(!v){ v='split'; ch='house'; }
+function openFromHash(initial){ let [v,ch]=location.hash.slice(1).split('/'); if(!v){ v='split'; ch='house'; }
   if(v==='partisan'||v==='senate'){ ch=v==='senate'?'senate':'house'; v='leg24'; }
   if(v==='senateSplit'){ ch='senate'; v='split'; }
   if(v==='undervote'||v==='senUndervote'){ ch=v==='senUndervote'?'senate':'house'; v='dropoff'; }
-  const b=document.querySelector(`.vt-btn[data-view="${v}"]`); if(!b) return;
+  const b=document.querySelector(`.vt-btn[data-view="${v}"]`); if(!b){ if(initial) applyView(activeView()); return; }  // e.g. #about: the default view, URL kept
   if(hasChamber(v)){ chamber26=ch==='senate'?'senate':'house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch===chamber26)); }
   b.click(); }
 window.addEventListener('hashchange',()=>{ if(location.hash.slice(1)!==hashKey(activeView())) openFromHash(); });
@@ -1100,7 +1109,7 @@ if(window.innerWidth <= 768){
   document.getElementById('marginPanel').classList.add('collapsed');
 }
 if(window.innerWidth <= 480) document.getElementById('legend').classList.add('collapsed');  // tap the legend title to open it
-openFromHash();  // open the view named in the URL (none: the default view)
+openFromHash(true);  // open the view named in the URL (none: the default view)
 wrapLegendRows(); placePanels(); declutterAll();
 </script>
 </body>
