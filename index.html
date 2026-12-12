@@ -59,6 +59,10 @@
     padding:6px 14px;border-radius:7px;cursor:pointer;transition:all .15s;white-space:nowrap;}
   .vt-btn.active{background:var(--accent);color:#fff;}
   .vt-btn:not(.active):hover{background:#eef1f4;color:var(--ink);}
+  /* one row of tabs per election year, each led by its year */
+  .vt-row{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;}
+  .vt-row+.vt-row{border-top:1px solid var(--line);margin-top:2px;padding-top:2px;}
+  .vt-year{width:42px;flex:none;text-align:right;padding-right:8px;font-size:11px;font-weight:700;color:var(--ink);letter-spacing:.3px;}
   .legend{position:absolute;bottom:18px;left:12px;z-index:1000;width:250px;background:var(--panel);
     border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.16);padding:13px 15px;}
   .legend h2{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 8px;}
@@ -156,7 +160,9 @@
     .rank th { font-size: 8px; }
     .rank .sub { font-size: 8.5px; }
     /* buttons in a compact grid on the left, ranking panel button on the right, attribution on one short line */
-    .viewtoggle { left: 8px; right: 8px; transform: none; max-width: none; display: grid; grid-template-columns: 1fr 1fr; }
+    .viewtoggle { left: 8px; right: 8px; transform: none; max-width: none; }
+    .vt-row { display: grid; grid-template-columns: auto 1fr 1fr; }
+    .vt-year { width: auto; padding: 0 4px 0 2px; font-size: 10px; grid-row: span 2; align-self: center; }
     .vt-btn { white-space: normal; padding: 5px 6px; }
     .leaflet-top.leaflet-left { top: var(--toggle-bottom, 200px); }
     .leaflet-control-attribution { font-size: 8px; max-width: 70vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -203,12 +209,16 @@
 </div>
 
 <div class="viewtoggle" id="viewToggle">
-  <button class="vt-btn active" data-view="split">2024 Legislature vs. President</button>
-  <button class="vt-btn" data-view="president">2024 President results</button>
-  <button class="vt-btn" data-view="dropoff">2024 Turnout Drop Off</button>
-  <button class="vt-btn" data-view="leg24">2024 Legislature</button>
-  <button class="vt-btn vt-2026" data-view="leg26">2026 Legislature</button>
-  <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing</button>
+  <div class="vt-row" role="group" aria-label="2024 maps"><span class="vt-year">2024</span>
+    <button class="vt-btn active" data-view="split">Legislature vs. President</button>
+    <button class="vt-btn" data-view="leg24">Legislature</button>
+    <button class="vt-btn" data-view="president">President</button>
+    <button class="vt-btn" data-view="dropoff">Turnout Drop Off</button>
+  </div>
+  <div class="vt-row" role="group" aria-label="2026 maps"><span class="vt-year">2026</span>
+    <button class="vt-btn" data-view="leg26">Legislature</button>
+    <button class="vt-btn" data-view="swing26">House swing since 2024</button>
+  </div>
   <div class="ch-row" id="chamberToggle">
     <button type="button" class="ch-btn active" data-ch="house">State House</button><button type="button" class="ch-btn" data-ch="senate">State Senate</button>
   </div>

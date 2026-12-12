@@ -104,7 +104,7 @@ certified totals (`npm run check`):
 
 ## 2026 results (partly preliminary)
 
-The **2026 Legislature** and **2024–26 House swing** tabs use two sources:
+The 2026 **Legislature** and **House swing since 2024** tabs use two sources:
 
 - **Certified county precinct results** for Benton, Lane, Marion and Yamhill (`data/full_vote_counts_2026.csv`),
   Clackamas, Multnomah and Washington (`data/full_vote_counts_2026_metro.csv`), Clatsop, Columbia and Tillamook
@@ -136,7 +136,7 @@ districts say "Certified" in their popups, and the note under the district table
 - **Swing** = 2026 two-party margin minus 2024 two-party margin, in points; positive means toward Democrats.
 - **House:** each district is compared with its own 2024 race (38 of 60 districts had Democrat-vs-Republican races both years).
 - **Senate:** no swing. Oregon senators serve staggered four-year terms, so none of the 15 seats up in 2026 was on
-  the 2024 ballot, and there is no 2024 race to compare them with. The 2024–26 House swing tab shows the House only; the
+  the 2024 ballot, and there is no 2024 race to compare them with. The House swing since 2024 tab shows the House only; the
   2026 Legislature tab still shows Senate results and margins.
 - Senate seat outlines are drawn from the two House district shapes, with their shared border removed.
 
