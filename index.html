@@ -6,8 +6,7 @@
 <title>Oregon Legislature 2024 and 2026: Split-Ticket and Results Map</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
 <style>
-  :root{ --ink:#14181d; --muted:#6b7480; --line:#e3e7ec; --panel:#fff; --accent:#1a3d6b;
-         --green:#2e8b57; --purple:#6a3d9a; }
+  :root{ --ink:#14181d; --muted:#6b7480; --line:#e3e7ec; --panel:#fff; --accent:#1a3d6b; }
   *{box-sizing:border-box;}
   html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#eef1f4;}
   #map{position:absolute;inset:0;}
@@ -75,7 +74,7 @@
   .legend.collapsed h2{margin:0;} .legend.collapsed h2::after{content:'\25B2';}
   .legend.collapsed .ramp,.legend.collapsed .ramp-lab,.legend.collapsed #legendRows{display:none;}
   .ramp{height:12px;border-radius:2px;margin:8px 0 2px;
-    background:linear-gradient(90deg,#6a3d9a,#b9a3d6,#f4f0f7,#cfe8da,#2e8b57);}
+    background:linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8);}
   .ramp-lab{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);}
   .leaflet-tooltip.tip{background:#fff;border:1px solid var(--line);border-radius:7px;
     box-shadow:0 2px 10px rgba(0,0,0,.15);padding:8px 10px;font-size:12px;color:var(--ink);}
@@ -84,7 +83,6 @@
   .tip td{padding:1px 4px 1px 0;}
   .tip td.v{text-align:right;font-variant-numeric:tabular-nums;}
   .tip .delta{margin-top:5px;padding-top:4px;border-top:1px solid var(--line);font-weight:600;}
-  .tip .g{color:var(--green);} .tip .p{color:var(--purple);}
   .tip .blue{color:#2154a8;} .tip .red{color:#c52e2e;}
   .tip .na{color:var(--muted);font-style:italic;}
   /* notes and summary lines wrap to the width of the rest of the popup instead of stretching it (Leaflet tooltips are nowrap) */
@@ -117,7 +115,7 @@
   .rank .nm{color:var(--muted);font-size:11px;}
   .rank .co{font-size:9px;text-transform:uppercase;letter-spacing:.3px;color:#9aa3ad;}
   .rank .bar{display:inline-block;height:9px;border-radius:2px;vertical-align:middle;}
-  .rank .dv{font-weight:600;} .rank .dv.g{color:var(--green);} .rank .dv.p{color:var(--purple);}
+  .rank .dv{font-weight:600;}
   .rank .dv.blue{color:#2154a8;} .rank .dv.red{color:#c52e2e;}
 
   @media (max-width: 768px) {
@@ -256,12 +254,12 @@
 </div>
 
 <div class="legend" id="legend">
-  <h2 id="legendTitle">2024 State House: Dem vs. Harris</h2>
+  <h2 id="legendTitle">2024 State House vs. President</h2>
   <div class="ramp" id="legendRamp"></div>
-  <div class="ramp-lab" id="legendRampLab"><span>13 pts behind</span><span>0</span><span>3 pts ahead</span></div>
+  <div class="ramp-lab" id="legendRampLab"><span>13 pts more Rep</span><span>0</span><span>3 pts more Dem</span></div>
   <div id="legendRows">
-  <div class="row"><span class="sw" style="background:#2e8b57"></span>Green &mdash; House Democrat ran <b>ahead of</b> Harris</div>
-  <div class="row"><span class="sw" style="background:#6a3d9a"></span>Purple &mdash; House Democrat ran <b>behind</b> Harris</div>
+  <div class="row"><span class="sw" style="background:#2154a8"></span>Blue &mdash; House race <b>more Democratic</b> than President (the Democrat ran ahead of Harris)</div>
+  <div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; House race <b>more Republican</b> than President (the Democrat ran behind Harris)</div>
   <div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race, or too few votes to compare</div>
   <div class="row"><span class="lineSw"></span>Bold line &mdash; State House district</div>
   </div>
@@ -275,8 +273,9 @@
   how each House district swung since 2024.</p>
   <h3>Reading the map</h3>
   <ul>
-    <li><b>2024 Legislature vs. President</b> (green / purple): the State House or State Senate Democrat&rsquo;s two-party share minus Harris&rsquo;s
-      in the same precinct. Green means the Democrat ran ahead of Harris, purple behind.</li>
+    <li><b>2024 Legislature vs. President</b> (blue / red): the State House or State Senate Democrat&rsquo;s two-party share minus Harris&rsquo;s
+      in the same precinct. Blue means the legislative race was more Democratic than the presidential race (the Democrat ran ahead of Harris),
+      red that it was more Republican (the Democrat ran behind Harris). It shows which way voters split their tickets, not who won.</li>
     <li><b>Legislature</b> and <b>President</b> (blue / red): the two-party margin, Democrat minus Republican (Harris minus Trump).
       Blue means the Democrat was ahead, red the Republican; the darker, the bigger the margin.</li>
     <li><b>2024 Turnout Drop Off</b> (orange): the share of Harris + Trump voters who did not cast a Democratic or Republican
@@ -338,12 +337,12 @@ function hex(c){return '#'+c.map(x=>Math.round(Math.max(0,Math.min(255,x))).toSt
 
 let currentView='split';  // 'split' or 'partisan'
 
-// Split-ticket diverging scale: purple (behind) <-> neutral <-> green (ahead)
+// Legislature vs. President scale: red (legislative race more Republican than President) <-> white <-> blue (more Democratic)
 function colorSplit(d){
   if(d===null||d===undefined) return '#d6dade';
-  const purple=[106,61,154], neutral=[244,242,247], green=[46,139,87];
-  if(d>=0){ const t=Math.min(1,d/3); return hex([lerp(neutral[0],green[0],t),lerp(neutral[1],green[1],t),lerp(neutral[2],green[2],t)]); }
-  const t=Math.min(1,-d/13); return hex([lerp(neutral[0],purple[0],t),lerp(neutral[1],purple[1],t),lerp(neutral[2],purple[2],t)]);
+  const red=[197,46,46], white=[245,245,245], blue=[33,84,168];  // the margin maps' colors
+  if(d>=0){ const t=Math.min(1,d/3); return hex([lerp(white[0],blue[0],t),lerp(white[1],blue[1],t),lerp(white[2],blue[2],t)]); }
+  const t=Math.min(1,-d/13); return hex([lerp(white[0],red[0],t),lerp(white[1],red[1],t),lerp(white[2],red[2],t)]);
 }
 // Presidential margin diverging scale: red (Trump) <-> white <-> blue (Harris), capped at +/-40 pts
 function colorPartisan(m){
@@ -426,7 +425,7 @@ function tip(f){
       :[p.delta,p.dem_name,p.house_dem2p,p.house_other,p.house_other_min,p.house_others,'House',p.note||'no comparable State House race'];
     if(d==null) return s+`<div class="na">${note}</div>`+(harrisRow?`<table>${harrisRow}</table>`:'');
     s+=`<table>${harrisRow}<tr><td>${dn}, two-party share</td><td class="v">${pct1(share)}</td></tr></table>`;
-    s+=`<div class="delta ${d>0?'g':d<0?'p':''}">${dn} ran ${Math.abs(d)>=0.05?`${Math.abs(d).toFixed(1)} pts ${d>0?'ahead of':'behind'}`:'even with'} Harris</div>`;
+    s+=`<div class="delta ${d>0?'blue':d<0?'red':''}">${dn} ran ${Math.abs(d)>=0.05?`${Math.abs(d).toFixed(1)} pts ${d>0?'ahead of':'behind'} Harris (${office} race more ${d>0?'Democratic':'Republican'})`:'even with Harris'}</div>`;
     if(other||p.pres_other) s+=`<div class="na">Left out of the two-party shares: ${fmtN(other,omin)} other ${office} votes${others?` (${others}, write-ins)`:''}, ${fmtN(p.pres_other,p.pres_other_min)} other presidential votes</div>`;
     return s;
   }
@@ -664,7 +663,7 @@ function renderRanking(view){
   const hl = hl24(isSenate? dBySd : dByHd);
   document.querySelector('#rankTable thead tr').innerHTML = `<th class="l">${isSenate?'SD':'HD'}</th><th class="l">Democrat</th><th>${ch}</th><th>Harris</th><th>&Delta;</th>`;
   document.querySelector('#rankPanel .head h2').textContent = `${ch} districts: Dem vs. Harris`;
-  document.querySelector('#rankPanel .sub').textContent = `The State ${ch} Democrat's two-party share minus Harris's, over the whole district, in points. ${notListed('in 2024')} ${HOVER}`;
+  document.querySelector('#rankPanel .sub').textContent = `The State ${ch} Democrat's two-party share minus Harris's, over the whole district, in points; positive = the ${ch} race was more Democratic than the presidential race. ${notListed('in 2024')} ${HOVER}`;
   const tbody=document.querySelector('#rankTable tbody');
   tbody.innerHTML='';
   data.forEach(r=>{
@@ -673,7 +672,7 @@ function renderRanking(view){
     tr.innerHTML=`<td class="l"><span class="hd">${id}</span><br><span class="co">${r.counties}</span></td>`+
       `<td class="l nm">${r.dem}</td>`+
       `<td>${pct1(r[pctKey])}</td><td>${pct1(r.pres2p)}</td>`+
-      `<td><span class="dv ${r.delta>0?'g':r.delta<0?'p':''}">${sg1(r.delta)}</span></td>`;
+      `<td><span class="dv ${r.delta>0?'blue':r.delta<0?'red':''}">${sg1(r.delta)}</span></td>`;
     tr.addEventListener('mouseenter',()=>{ hl(id,true); tr.classList.add('hl'); });
     tr.addEventListener('mouseleave',()=>{ hl(id,false); tr.classList.remove('hl'); });
     tbody.appendChild(tr);
@@ -778,15 +777,15 @@ const LROW=(sw,txt)=>`<div class="row"><span class="sw" style="${sw}"></span>${t
 const LLINE=ch=>`<div class="row"><span class="lineSw"></span>Bold line &mdash; State ${ch} district</div>`;
 const LUNSH=y=>LROW('background:#fff;border:1px solid #ccc',`Unshaded &mdash; Senate seat not on the ${y} ballot`);
 const LGRAY='background:#d6dade', LBLUE='background:#2154a8', LRED='background:#c52e2e';
-const RAMP_M='linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8)', RAMP_S='linear-gradient(90deg,#6a3d9a,#b9a3d6,#f4f0f7,#cfe8da,#2e8b57)', RAMP_U='linear-gradient(90deg,#f5f5f5,#fdcc8a,#d95f0e)';
+const RAMP_M='linear-gradient(90deg,#c52e2e,#e3a3a3,#f5f5f5,#a3b6dc,#2154a8)', RAMP_U='linear-gradient(90deg,#f5f5f5,#fdcc8a,#d95f0e)';
 const LAB=(a,b,c)=>`<span>${a}</span><span>${b}</span><span>${c}</span>`;
 const SEN24_UP=new Set(PRECINCTS.features.filter(f=>f.properties.sen_up).map(f=>f.properties.sd)).size;  // Senate seats on the 2024 ballot
 function legend24(view){
   const sen=view==='senateSplit'||view==='senate'||view==='senUndervote', ch=sen?'Senate':'House';
   const tail=(sen?LUNSH(2024):'')+LLINE(ch);
   const cov=sen?`November 2024 &middot; the ${SEN24_UP} State Senate seats on the ballot, by precinct`:'November 2024 &middot; all 36 counties, by precinct';
-  if(view==='split'||view==='senateSplit') return {title:`2024 State ${ch}: Dem vs. Harris`, ramp:RAMP_S, lab:LAB('13 pts behind','0','3 pts ahead'),
-    rows:LROW('background:#2e8b57',`Green &mdash; ${ch} Democrat ran <b>ahead of</b> Harris`)+LROW('background:#6a3d9a',`Purple &mdash; ${ch} Democrat ran <b>behind</b> Harris`)+
+  if(view==='split'||view==='senateSplit') return {title:`2024 State ${ch} vs. President`, ramp:RAMP_M, lab:LAB('13 pts more Rep','0','3 pts more Dem'),
+    rows:LROW(LBLUE,`Blue &mdash; ${ch} race <b>more Democratic</b> than President (the Democrat ran ahead of Harris)`)+LROW(LRED,`Red &mdash; ${ch} race <b>more Republican</b> than President (the Democrat ran behind Harris)`)+
       LROW(LGRAY,'Gray &mdash; no Democrat-vs-Republican race, or too few votes to compare')+tail,
     h1:`Did State ${ch} Democrats run ahead of Harris in 2024?`, sub:`${cov} &middot; the ${ch} Democrat&rsquo;s two-party share minus Harris&rsquo;s.`};
   if(view==='partisan'||view==='senate') return {title:`2024 State ${ch} margin`, ramp:RAMP_M, lab:LAB('Rep +40','0','Dem +40'),
