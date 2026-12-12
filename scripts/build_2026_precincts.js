@@ -212,7 +212,8 @@ const COUNTY26 = path.join(ROOT, 'data/county_totals_2026.csv');
 for (const r of fs.existsSync(COUNTY26) ? csv.read(COUNTY26) : []) {
   const o = OFFICES[r.office]; if (o !== 'h' && o !== 's') continue;
   if (counties.includes(r.county)) fail(`${r.county} has both precinct results and a county-wide total`);
-  const t = (CT[r.county] ||= {})[o] ||= { county: r.county, office: r.office, district: r.district, cands: [], writein: 0, writeinKnown: false };
+  const t = (CT[r.county] ||= {})[o] ||= { county: r.county, office: r.office, district: r.district, status: r.status, cands: [], writein: 0, writeinKnown: false };
+  if (t.status !== r.status) fail(`${r.county} ${r.office}: county totals of two statuses`);
   if (t.district !== r.district) fail(`${r.county} ${r.office}: county totals for two districts`);
   if (r.type === 'candidate') t.cands.push({ name: r.candidate, party: r.party, lines: r.nominated_by.split(',').map(s => s.trim()).filter(Boolean), v: +r.votes });
   else if (r.type === 'writein') { t.writein += +r.votes; t.writeinKnown = true; }
@@ -238,7 +239,9 @@ for (const [county, offs] of Object.entries(CT)) {
     if (!t.writeinKnown) x.wiNR = 1;
     x.n = inD.length;
     rec[o] = x; rec[o + 'd'] = t.district;
-    ctLog.push(`${county} ${t.office} ${t.district} (${inD.length} precincts): ${x.m !== undefined ? `margin ${x.m}${x.sw !== undefined ? `, swing ${x.sw}` : ''}` : x.note}`);
+    const uo = (t.status || '').match(/^unofficial (\d{4}-\d{2}-\d{2})$/);
+    if (uo) rec.uo = uo[1]; else if (t.status !== 'certified') fail(`${county}: county-total status "${t.status}"`);
+    ctLog.push(`${county} ${t.office} ${t.district}${uo ? ' [unofficial ' + uo[1] + ']' : ''} (${inD.length} precincts): ${x.m !== undefined ? `margin ${x.m}${x.sw !== undefined ? `, swing ${x.sw}` : ''}` : x.note}`);
   }
   ctOut[county] = rec;
 }

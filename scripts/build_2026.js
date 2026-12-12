@@ -11,8 +11,9 @@
 //         withheld ("<10" with no imputed value, or "suppressed") are left out and their number recorded (the
 //         contest total minus the reported counts). Every other district keeps the preliminary totals (it cannot
 //         be part-replaced: the download has no county breakdown).
-//         data/county_totals_2026.csv — certified county-wide totals (candidate rows required; write-in, total and ballot rows checked when given) (same layout, precinct blank) for counties whose
-//         precinct results are not in yet; they count toward a district's coverage and totals like the precinct files,
+//         data/county_totals_2026.csv — county-wide totals (candidate rows required; write-in, total and ballot rows checked when given) (same layout, precinct blank, plus
+//         status: "certified" or "unofficial YYYY-MM-DD") for counties whose precinct results are not in yet; certified ones count
+//         toward a district's coverage and totals like the precinct files (unofficial ones never make a district certified),
 //         and are shaded county-wide on the House tabs (see build_2026_precincts.js). Checked here: candidates + write-ins = total, total + over + under = ballots.
 //         data/config/withheld_precincts_2026.csv — precincts a county did not publish (privacy); a certified district
 //         that contains one says so in its source note (their votes are not in its totals).
@@ -74,17 +75,22 @@ const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
 const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const COUNTY26 = path.join(ROOT, 'data/county_totals_2026.csv');
 const WITHHELD_P = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
-let certCounties = [], totalCounties = [];
+let certCounties = [], totalCounties = [], unofficialCounties = [];
 const replaced = [], withheld = {};
 if (P26.length) {
   const p26 = P26.flatMap(f => csv.read(f));
   certCounties = [...new Set(p26.map(r => r.county))].sort();
   // county-wide totals: check each contest, and never count a county twice
-  const ctRows = fs.existsSync(COUNTY26) ? csv.read(COUNTY26) : [];
+  const ctAll = fs.existsSync(COUNTY26) ? csv.read(COUNTY26) : [];
+  for (const r of ctAll) if (!/^(certified|unofficial \d{4}-\d{2}-\d{2})$/.test(r.status)) throw new Error(`county_totals_2026.csv: ${r.county} status "${r.status}"`);
+  for (const c of new Set(ctAll.map(r => r.county))) if (new Set(ctAll.filter(r => r.county === c).map(r => r.status)).size > 1) throw new Error(`county_totals_2026.csv: ${c} has rows of two statuses`);
+  const ctRows = ctAll.filter(r => r.status === 'certified');
+  unofficialCounties = [...new Set(ctAll.filter(r => r.status !== 'certified').map(r => r.county))].sort();
+  for (const c of unofficialCounties) if (certCounties.includes(c)) throw new Error(`${c} is in both the precinct files and county_totals_2026.csv`);
   totalCounties = [...new Set(ctRows.map(r => r.county))].sort();
   for (const c of totalCounties) if (certCounties.includes(c)) throw new Error(`${c} is in both the precinct files and county_totals_2026.csv`);
   const byContest = {};
-  for (const r of ctRows) (byContest[[r.county, r.office, r.district].join(' ')] ||= []).push(r);
+  for (const r of ctAll) (byContest[[r.county, r.office, r.district].join(' ')] ||= []).push(r);
   // a county total may give only the candidates' votes (Lincoln HD 10): each check runs on the counts that are given,
   // and a contest with no write-in count is recorded so the district's write-ins are labelled as leaving it out
   const noWritein = {};  // 'HD 10' -> ['Lincoln']
@@ -258,5 +264,6 @@ fs.writeFileSync(HTML, lines.join('\n'));
 const cnt = o => Object.values(o).filter(x => x.swing !== undefined).length;
 console.log(`2026 results as of ${asof}: ${Object.keys(house).length} House, ${Object.keys(senate).length} Senate districts`);
 if (totalCounties.length) console.log(`county-wide certified totals (shaded county-wide on the House tabs): ${totalCounties.join(', ')}`);
+if (unofficialCounties.length) console.log(`county-wide unofficial totals (shaded and labelled unofficial; not counted toward certification): ${unofficialCounties.join(', ')}`);
 if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${[...certCounties, ...totalCounties].sort().join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
 console.log(`swing computed for ${cnt(house)} House districts (none for the Senate: its 2026 seats were not on the 2024 ballot)`);
