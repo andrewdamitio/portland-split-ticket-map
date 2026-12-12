@@ -45,7 +45,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'data/sources/oregon-sos-2026-general-legislative-preliminary.csv');
 const HTML = path.join(ROOT, 'index.html');
 const r1 = x => Math.round(x * 10) / 10;
-const lastName = n => n.replace(/\s*\(.*?\)\s*/g, ' ').trim().split(/\s+/).filter(w => !/^(Jr|Sr|II|III)\.?$/i.test(w)).pop();
+const lastName = require('./lib/short_name');
 
 // ---- 2026 results
 const rows = csv.read(SRC);
@@ -209,7 +209,7 @@ for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.loca
   let basis = null, m24 = null;
   if (race.chamber === 'House') {
     const a = y24['House ' + race.district];
-    if (a && a.d && a.r) { m24 = margin(a.d, a.r); basis = `2024 HD ${race.district} race (${a.dName} vs ${a.rName})`; }
+    if (a && a.d && a.r) { m24 = margin(a.d, a.r); basis = `2024 HD ${race.district} race (${a.dName} vs. ${a.rName})`; }
     else rec.n24 = `HD ${race.district} had no Democrat-vs-Republican race in 2024`;
   }
   if (m24 !== null) { rec.m24 = r1(m24); rec.basis = basis; }

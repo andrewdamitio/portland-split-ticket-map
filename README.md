@@ -165,6 +165,9 @@ preliminary totals would carry a "Preliminary" tag in its popup; none does now.
 - **Party by ballot line:** the Democrat is the candidate holding the Democratic nomination, the Republican the one
   holding the Republican nomination (several 2026 candidates were cross-nominated, e.g. Roy Kaufmann in HD 18 by the
   Independent, Working Families and Democratic parties). A race counts only if different candidates hold the two lines.
+- **Names:** the map shows candidates by surname, as on the 2024 views: the `short_name` in `data/config/candidates.csv`
+  for candidates who ran in 2024 (e.g. Jones Isadore, Boshart Davis), the compound surnames listed in
+  `scripts/lib/short_name.js` (e.g. Gelser Blouin, Neron Misslin), else the last word of the name.
 - **Swing** = 2026 two-party margin minus 2024 two-party margin, in points; positive means toward Democrats.
 - **House:** each district is compared with its own 2024 race (38 of 60 districts had Democrat-vs-Republican races both years).
 - **Senate:** no swing. Oregon senators serve staggered four-year terms, so none of the 15 seats up in 2026 was on

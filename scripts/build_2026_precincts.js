@@ -57,7 +57,7 @@ const HTML = path.join(ROOT, 'index.html');
 const WITHHELD = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
-const lastName = n => n.replace(/\s*\(.*?\)\s*/g, ' ').trim().split(/\s+/).filter(w => !/^(Jr|Sr|II|III)\.?$/i.test(w)).pop();
+const lastName = require('./lib/short_name');
 const OFFICES = { 'State House': 'h', 'State Senate': 's', 'Governor': 'g', 'US Senate': 'us' };
 
 const errors = [], warn = [];
