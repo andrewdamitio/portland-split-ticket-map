@@ -200,15 +200,14 @@
 </div>
 
 <div class="viewtoggle" id="viewToggle">
-  <button class="vt-btn active" data-view="split">State House Dem vs. President</button>
-  <button class="vt-btn" data-view="senateSplit">State Senate Dem vs. President</button>
+  <button class="vt-btn active" data-view="split">2024 legislature vs. President</button>
   <button class="vt-btn" data-view="president">Presidential margin</button>
   <button class="vt-btn" data-view="undervote">House drop-off</button>
   <button class="vt-btn" data-view="senUndervote">Senate drop-off</button>
   <button class="vt-btn" data-view="leg24">2024 legislature</button>
   <button class="vt-btn vt-2026" data-view="leg26">2026 legislature <span class="prelim">Preliminary</span></button>
   <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing <span class="prelim">Preliminary</span></button>
-  <div class="ch-row" id="chamberToggle" hidden>
+  <div class="ch-row" id="chamberToggle">
     <button type="button" class="ch-btn active" data-ch="house">State House</button><button type="button" class="ch-btn" data-ch="senate">State Senate</button>
   </div>
 </div>
@@ -271,7 +270,7 @@
   </ul>
   <h3>The 2026 tabs <span class="prelim">Preliminary</span></h3>
   <ul>
-    <li>Certified precinct results from Benton, Clackamas, Clatsop, Columbia, Coos, Curry, Deschutes, Hood River, Jackson, Josephine, Klamath, Lane, Linn, Marion, Multnomah, Polk, Tillamook, Washington and Yamhill counties are used for their precincts and for the districts that lie entirely inside them (marked <span class="cert">&#10003;</span> in the district table). Every other district uses unofficial totals from the Oregon Secretary of State, published before counting finished; those numbers will change. In four of them (HD 38, 39; SD 19, 24) Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district), which are left out.</li>
+    <li>Certified precinct results from Benton, Clackamas, Clatsop, Columbia, Coos, Curry, Deschutes, Hood River, Jackson, Josephine, Klamath, Lane, Linn, Marion, Multnomah, Polk, Tillamook, Washington and Yamhill counties are used for their precincts and for the districts that lie entirely inside them. Every other district uses unofficial totals from the Oregon Secretary of State, published before counting finished; those numbers will change. In four of them (HD 38, 39; SD 19, 24) Clackamas County withheld the counts of a few tiny precincts (3&ndash;66 votes per district), which are left out.</li>
     <li>Those nineteen counties are shaded <b>precinct by precinct</b>; the rest of the state is shaded by district total. Hover a precinct for its State House or State Senate numbers. A precinct's swing compares it with its own 2024 House race, and needs at least 50 two-party votes in both years.</li>
     <li><b>Swing</b> is the change in the two-party margin from 2024 to 2026; positive means toward Democrats. It is shown for the State House only, each district compared with its own 2024 race. Oregon senators serve staggered four-year terms, so none of the Senate seats up in 2026 was on the 2024 ballot and there is no Senate swing.</li>
     <li>&ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo; mean the candidates holding those parties&rsquo; nominations, since several 2026 candidates were cross-nominated.</li>
@@ -1053,11 +1052,14 @@ for(const sel of ['#rankTable tbody','#marginTable tbody']){
   });
 }
 // the URL remembers the view (e.g. ...index.html#leg24/senate), so a link can open a specific map
-// (#partisan and #senate, the old 2024 State House and State Senate margin tabs, open the 2024 legislature view)
-const hasChamber=v=>v==='leg24'||v==='leg26';
+// (old links still work: #partisan and #senate open the 2024 legislature tab, #senateSplit the Senate side of the
+// 2024 legislature vs. President tab)
+const hasChamber=v=>v==='split'||v==='leg24'||v==='leg26';
 const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'split'; };
-const hashKey=v=>v==='split'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');
-function openFromHash(){ let [v,ch]=location.hash.slice(1).split('/'); if(v==='partisan'||v==='senate'){ ch=v==='senate'?'senate':'house'; v='leg24'; }
+const hashKey=v=>v==='split'&&chamber26!=='senate'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');  // the default view has no hash
+function openFromHash(){ let [v,ch]=location.hash.slice(1).split('/'); if(!v){ v='split'; ch='house'; }
+  if(v==='partisan'||v==='senate'){ ch=v==='senate'?'senate':'house'; v='leg24'; }
+  if(v==='senateSplit'){ ch='senate'; v='split'; }
   const b=document.querySelector(`.vt-btn[data-view="${v}"]`); if(!b) return;
   if(hasChamber(v)){ chamber26=ch==='senate'?'senate':'house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch===chamber26)); }
   b.click(); }
@@ -1077,7 +1079,7 @@ document.querySelectorAll('.vt-btn').forEach(btn=>{
 // scripts/build_2026.js from the Secretary of State's unofficial results download)
 // ======================================================================================================
 const is2026=v=>v==='leg26'||v==='swing26';
-let chamber26='house';  // chamber shown by the 2024 and 2026 legislature views (the swing view is House only)
+let chamber26='house';  // chamber shown by the chamber-toggle tabs: 2024 legislature vs. President, 2024 and 2026 legislature (the swing view is House only)
 const ASOF26=(()=>{ const m=LEG2026.asof.match(/^(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):\d+\s*(AM|PM)/); if(!m) return LEG2026.asof;
   return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[1]-1]+' '+m[2]+', '+m[3]+', '+(+m[4])+':'+m[5]+' '+m[6]; })();
 function colorSwing(s){
@@ -1225,7 +1227,7 @@ function panel26(){
   const tb=document.querySelector('#marginTable tbody'); tb.innerHTML='';
   for(const id of ids){
     const r=data[id], v=swing?r.swing:r.m, tr=document.createElement('tr'); tr.dataset.id=id;
-    tr.innerHTML=`<td class="l"><span class="hd">${id}</span>${r.cert?' <span class="cert" title="Certified county results">&#10003;</span>':''}</td><td class="l nm">${r.dem||'&mdash;'} / ${r.rep||'&mdash;'}</td>`+
+    tr.innerHTML=`<td class="l"><span class="hd">${id}</span></td><td class="l nm">${r.dem||'&mdash;'} / ${r.rep||'&mdash;'}</td>`+
       `<td>${v===undefined?'<span class="nm">n/a</span>':`<span class="dv ${v>0?'blue':v<0?'red':''}">${v>0?'+':''}${v.toFixed(1)}</span>`}</td>`;
     tr.addEventListener('mouseenter',()=>{ highlight26(id,true); tr.classList.add('hl'); });
     tr.addEventListener('mouseleave',()=>{ highlight26(id,false); tr.classList.remove('hl'); });
@@ -1233,7 +1235,7 @@ function panel26(){
   }
   const c=document.getElementById('marginCaveat'); c.classList.add('prelim-note'); c.style.display='';
   const certIds=ids.filter(id=>data[id].cert);
-  c.innerHTML=(certIds.length?`<b>Certified</b> (<span class="cert">&#10003;</span>): ${lab} ${certIds.sort((a,b)=>a-b).join(', ')}, which lie entirely in ${P26COUNTIES} counties, use those counties&rsquo; certified precinct results. `:'')+
+  c.innerHTML=(certIds.length?`<b>Certified</b>: ${lab} ${certIds.sort((a,b)=>a-b).join(', ')}, which lie entirely in ${P26COUNTIES} counties, use those counties&rsquo; certified precinct results. `:'')+
     `<b>Preliminary:</b> every other district uses unofficial Oregon Secretary of State totals as of ${ASOF26}, which will change. `+
     `&ldquo;Democrat&rdquo; and &ldquo;Republican&rdquo; mean the candidates holding those parties&rsquo; nominations. `+
     `${P26COUNTIES} counties are shaded precinct by precinct; hover a precinct for its numbers.`+
@@ -1242,10 +1244,11 @@ function panel26(){
 const _applyView=applyView;
 applyView=function(view){
   if(view==='leg24') view=chamber26==='senate'?'senate':'partisan';  // 2024 legislature: the State House or State Senate margin view
+  else if(view==='split'&&chamber26==='senate') view='senateSplit';  // 2024 legislature vs. President, Senate side
   _applyView(is2026(view)?'partisan':view);  // run the shared setup (House outlines etc.), then adjust
   document.getElementById('marginCaveat').classList.remove('prelim-note');
   if(view==='swing26'&&chamber26!=='house'){ chamber26='house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch==='house')); }  // no Senate swing
-  document.getElementById('chamberToggle').hidden=!(view==='leg26'||view==='partisan'||view==='senate');
+  document.getElementById('chamberToggle').hidden=!['leg26','partisan','senate','split','senateSplit'].includes(view);
   if(!is2026(view)){
     currentView=view;
     for(const l of [house26Layer,house26Lines,p26Layer,senate26Layer,sd26Labels]) if(map.hasLayer(l)) map.removeLayer(l);

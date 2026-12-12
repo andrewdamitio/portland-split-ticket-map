@@ -5,7 +5,7 @@ Kamala Harris in November 2024, in every precinct of all 36 counties. It is buil
 dataset of the 2024 President, State Senate and State House results, extracted from each county's official
 results report. Every candidate, write-in, overvote and undervote is included.
 
-Open `index.html` in a browser. The **About this map** button explains the views and rules, and **Download data** offers the CSV files; `#about` in the address opens the About panel directly. Add `#senateSplit`, `#president`, `#undervote`, `#senUndervote`, `#leg24`, `#leg26` or `#swing26` to the address to open a specific view (`#leg24/senate` and `#leg26/senate` open the State Senate side of the 2024 and 2026 legislature tabs; the old `#partisan` and `#senate` links still open the 2024 legislature tab); clicking a row in a ranking panel zooms to that district. It is a single self-contained page; the map tiles and Leaflet load from the web.
+Open `index.html` in a browser. The **About this map** button explains the views and rules, and **Download data** offers the CSV files; `#about` in the address opens the About panel directly. Add `#president`, `#undervote`, `#senUndervote`, `#leg24`, `#leg26` or `#swing26` to the address to open a specific view; with no address the 2024 legislature vs. President tab opens on the State House. Add `/senate` (`#split/senate`, `#leg24/senate`, `#leg26/senate`) for the State Senate side of the three tabs that have one. Older links (`#senateSplit`, `#partisan`, `#senate`) still open the matching view; clicking a row in a ranking panel zooms to that district. It is a single self-contained page; the map tiles and Leaflet load from the web.
 
 ## The data
 
@@ -122,7 +122,7 @@ The **2026 legislature** and **2024–26 House swing** tabs use two sources:
 
 `npm run build2026` runs `scripts/build_2026_precincts.js` (checks the precinct file and builds the precinct figures)
 and then `scripts/build_2026.js` (district totals, swing, and the Senate seat outlines). In the map, certified
-districts are marked with a check mark in the side table and "Certified" in their popups.
+districts say "Certified" in their popups, and the note under the district table lists them.
 
 - **Party by ballot line:** the Democrat is the candidate holding the Democratic nomination, the Republican the one
   holding the Republican nomination (several 2026 candidates were cross-nominated, e.g. Roy Kaufmann in HD 18 by the
