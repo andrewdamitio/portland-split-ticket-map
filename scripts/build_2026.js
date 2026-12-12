@@ -5,7 +5,7 @@
 //
 // Input:  data/sources/oregon-sos-2026-general-legislative-preliminary.csv — the Secretary of State's results
 //         download (district totals only, unofficial, as of the timestamp in the file).
-//         data/full_vote_counts_2026*.csv (four-county, metro and coast files) — certified 2026 precinct results for
+//         data/full_vote_counts_2026*.csv (four-county, metro, coast and southwest files) — certified 2026 precinct results for
 //         some counties (checked by scripts/build_2026_precincts.js; run that first). A district that lies entirely
 //         in those counties gets its totals from them instead of from the preliminary download; votes a county
 //         withheld ("<10" with no imputed value, or "suppressed") are left out and their number recorded (the
@@ -65,7 +65,7 @@ const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
 
 // ---- certified county precinct results replace the preliminary totals of the districts they cover entirely.
 // Summed by contest, so the minor part of a split precinct counts in its own district.
-const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 let certCounties = [];
 const replaced = [], withheld = {};
 if (P26.length) {

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Certified 2026 precinct results for the counties whose precinct results are in data/full_vote_counts_2026*.csv
 // (Benton, Lane, Marion and Yamhill in full_vote_counts_2026.csv; Clackamas, Multnomah and Washington in
-// full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv), checked and turned into what the 2026 map views show by precinct.
+// full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv; Coos, Curry,
+// Jackson and Josephine in full_vote_counts_2026_southwest.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
-// Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv, data/full_vote_counts_2026_coast.csv — one row per candidate / write-in /
+// Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv, data/full_vote_counts_2026_coast.csv,
+//         data/full_vote_counts_2026_southwest.csv — one row per candidate / write-in /
 //         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
 //         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
 //         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
@@ -43,7 +45,7 @@ const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
@@ -127,7 +129,7 @@ for (const [k, p] of byPrecinct) {
     // part votes on it) the office is not shown for this precinct
     const main = inMain.find(c => c.district === want) || inMain.reduce((a, b) => (!a || b.ballots_cast > a.ballots_cast ? b : a), null);
     const others = list.filter(c => c !== main);
-    if (main) { p[o] = main; main.others = others.map(c => ({ district: c.district, ballots: c.ballots_cast, part: c.label !== c.precinct ? c.label : undefined })); }
+    if (main) { p[o] = main; main.others = others.filter(c => c.ballots_cast !== 0).map(c => ({ district: c.district, ballots: c.ballots_cast, part: c.label !== c.precinct ? c.label : undefined })); }
     else delete p[o];
     splits.push(`${k.replace('|', ' ')} ${list[0].office}: ${main ? desc(main) + ' shown' : 'not shown'}; left out ${others.map(desc).join(' + ')}`);
   }
@@ -158,7 +160,7 @@ function race(c, m24, n24) {
   const d = dC.length === 1 ? dC[0] : null, r = rC.length === 1 ? rC[0] : null;
   const o = { c: c.cands.map(x => [x.name, x.lines.join(', '), x.v]), wi: c.writeinKnown ? c.writein : null, ballots: c.ballots_cast };
   if (c.sup) o.sup = 1; // withheld counts here are "suppressed" (Clackamas), not "under 10" (Lane)
-  if (c.others) o.split = c.others.map(x => x.part ? [x.district, x.ballots, x.part] : [x.district, x.ballots]);
+  if (c.others && c.others.length) o.split = c.others.map(x => x.part ? [x.district, x.ballots, x.part] : [x.district, x.ballots]);
   if (!d || !r || d === r) {
     o.note = !d && !r ? 'No Democratic or Republican nominee' : d && d === r ? `${d.name} held both the Democratic and Republican nominations`
       : !d ? 'No Democratic nominee' : 'No Republican nominee';

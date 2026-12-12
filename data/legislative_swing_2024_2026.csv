@@ -1,10 +1,10 @@
 chamber,district,dem_2026,rep_2026,dem_votes_2026,rep_votes_2026,other_votes_2026,dem_2party_pct_2026,dem_margin_2026,compared_with,dem_margin_2024,swing_toward_dem,note,source
 House,1,Cecil,Boice,12116,22211,88,35.3,-29.4,2024 HD 1 race (Cecil vs Boice),-34.8,5.4,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 House,2,,,,,23683,,,2024 HD 2 race (Warren vs Osborne),-42.8,,Virgle J Osborne held both the Democratic and Republican nominations,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,3,Fischer-Maki,Yunker,12050,17897,67,40.2,-19.5,2024 HD 3 race (Seligman vs Yunker),-36.5,17,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,3,Fischer-Maki,Yunker,12503,18555,54,40.3,-19.5,2024 HD 3 race (Seligman vs Yunker),-36.5,17,,certified county precinct results
 House,4,,Skarlatos,,,24940,,,2024 HD 4 race (Chasm vs Skarlatos),-40.6,,No Democratic nominee,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,5,Marsh,Krigsvold,24519,11374,50,68.3,36.6,2024 HD 5 race (Marsh vs Green),28.3,8.3,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-House,6,Holm,Wallan,12013,15048,85,44.4,-11.2,2024 HD 6 race (Caballero vs Wallan),-16.1,4.9,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+House,5,Marsh,Krigsvold,25086,11562,33,68.5,36.9,2024 HD 5 race (Marsh vs Green),28.3,8.6,,certified county precinct results
+House,6,Holm,Wallan,12268,15264,81,44.6,-10.9,2024 HD 6 race (Caballero vs Wallan),-16.1,5.2,,certified county precinct results
 House,7,Rodley,Wilson,17098,12730,172,57.3,14.6,2024 HD 7 race (Lively vs Burket),11.8,2.8,,certified county precinct results
 House,8,Fragala,Vivian,25679,4402,64,85.4,70.7,,,,HD 8 had no Democrat-vs-Republican race in 2024,certified county precinct results
 House,9,Scheirman,Lynn,14397,18555,53,43.7,-12.6,2024 HD 9 race (Mrkvicka vs Wright),-23.9,11.3,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
@@ -59,7 +59,7 @@ House,57,,Smith,,,20625,,,,,,No Democratic nominee; HD 57 had no Democrat-vs-Rep
 House,58,Campbell,Levy,8834,21784,30,28.9,-42.3,,,,HD 58 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 House,59,Jones,Breese-Iverson,10781,25838,51,29.4,-41.1,2024 HD 59 race (Samp vs Breese-Iverson),-43.6,2.5,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 House,60,Spell,Owens,5978,21760,64,21.6,-56.9,,,,HD 60 had no Democrat-vs-Republican race in 2024,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
-Senate,3,Krause,Hicks,34532,26981,2573,56.1,12.3,2024 House races in HD 5 and HD 6 combined,8.4,3.9,,"Secretary of State preliminary, 11/7/2026 4:34:22 AM"
+Senate,3,Krause,Hicks,35307,27390,2620,56.3,12.6,2024 House races in HD 5 and HD 6 combined,8.4,4.2,,certified county precinct results
 Senate,4,,,,,41914,,,,,,"Floyd Prozanski held both the Democratic and Republican nominations; SD 4 was not on the 2024 ballot, and its House districts (HD 7, HD 8) did not both have Democrat-vs-Republican races in 2024",certified county precinct results
 Senate,6,Williams,Tibbetts,25549,42241,1470,37.7,-24.6,,,,"SD 6 was not on the 2024 ballot, and its House districts (HD 11, HD 12) did not both have Democrat-vs-Republican races in 2024","Secretary of State preliminary, 11/7/2026 4:34:22 AM"
 Senate,7,Manning,Huff,46601,21972,248,68,35.9,,,,"SD 7 was not on the 2024 ballot, and its House districts (HD 13, HD 14) did not both have Democrat-vs-Republican races in 2024",certified county precinct results
