@@ -1,11 +1,16 @@
 #!/usr/bin/env node
-// PRELIMINARY 2026 legislative results and the 2024 -> 2026 swing, by district.
+// 2026 legislative results and the 2024 -> 2026 swing, by district.
 //
 //   node scripts/build_2026.js
 //
 // Input:  data/sources/oregon-sos-2026-general-legislative-preliminary.csv — the Secretary of State's results
 //         download (district totals only, unofficial, as of the timestamp in the file).
-//         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here).
+//         data/full_vote_counts_2026.csv — certified 2026 precinct results for some counties (checked by
+//         scripts/build_2026_precincts.js; run that first). A district that lies entirely in those counties gets
+//         its totals from them instead of from the preliminary download; every other district keeps the
+//         preliminary totals (it cannot be part-replaced: the download has no county breakdown).
+//         data/full_vote_counts_2024.csv — 2024 precinct results (summed to districts here; also tells which
+//         counties each House district spans).
 // Output: data/legislative_2026_preliminary.csv     one row per 2026 candidate
 //         data/legislative_swing_2024_2026.csv      one row per 2026 district: result, 2024 comparison, swing
 //         the LEG2026 line in index.html             what the two 2026 map views show
@@ -45,7 +50,9 @@ const out26 = [], swingRows = [], house = {}, senate = {};
 
 // ---- 2024 district totals from the precinct data (by own party)
 const y24 = {}; // "House 18" -> {d, r, dName, rName}
+const hdCounties = {}; // "18" -> Set of counties with a 2024 HD 18 contest (split-precinct parts included)
 for (const r of csv.read(path.join(ROOT, 'data/full_vote_counts_2024.csv'))) {
+  if (r.office === 'State House') (hdCounties[r.district] = hdCounties[r.district] || new Set()).add(r.county);
   if (r.type !== 'candidate' || r.office === 'President' || r.votes === '<10') continue;
   const k = (r.office === 'State House' ? 'House ' : 'Senate ') + r.district;
   const a = y24[k] = y24[k] || { d: 0, r: 0, dName: null, rName: null };
@@ -54,18 +61,52 @@ for (const r of csv.read(path.join(ROOT, 'data/full_vote_counts_2024.csv'))) {
 }
 const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
 
+// ---- certified county precinct results replace the preliminary totals of the districts they cover entirely.
+// Summed by contest, so the minor part of a split precinct counts in its own district.
+const P26 = path.join(ROOT, 'data/full_vote_counts_2026.csv');
+let certCounties = [];
+const replaced = [];
+if (fs.existsSync(P26)) {
+  const p26 = csv.read(P26);
+  certCounties = [...new Set(p26.map(r => r.county))].sort();
+  const inside = hd => !!hdCounties[hd] && [...hdCounties[hd]].every(c => certCounties.includes(c));
+  const sums = {};
+  for (const r of p26) {
+    if (!['State House', 'State Senate'].includes(r.office) || !['candidate', 'writein'].includes(r.type)) continue;
+    const key = (r.office === 'State House' ? 'HD ' : 'SD ') + r.district;
+    const v = r.votes === '<10' ? (r.votes_imputed === '' ? NaN : +r.votes_imputed) : +r.votes;
+    if (!Number.isInteger(v)) throw new Error(`${r.county} ${r.precinct}, ${key}: count "${r.votes}" cannot be used`);
+    const s = sums[key] = sums[key] || { cands: new Map(), writein: 0 };
+    if (r.type === 'writein') { s.writein += v; continue; }
+    if (!s.cands.has(r.candidate)) s.cands.set(r.candidate, { name: r.candidate, lines: r.nominated_by.split(',').map(x => x.trim()).filter(Boolean), votes: 0 });
+    s.cands.get(r.candidate).votes += v;
+  }
+  for (const [key, s] of Object.entries(sums)) {
+    const [lab, d] = key.split(' ');
+    if (!(lab === 'HD' ? inside(d) : inside(String(2 * d - 1)) && inside(String(2 * d)))) continue;
+    const old = races[key];
+    if (!old) throw new Error(`${key} is in ${path.basename(P26)} but not in the Secretary of State download`);
+    const names = m => [...m].map(c => c.name + ' / ' + c.lines.join(', ')).sort().join('; ');
+    if (names(old.cands) !== names(s.cands.values())) throw new Error(`${key}: candidates differ between the two sources:\n  ${names(old.cands)}\n  ${names(s.cands.values())}`);
+    races[key] = { ...old, cands: [...s.cands.values()], writein: s.writein, cert: true };
+    replaced.push(`${key}: ` + races[key].cands.map(c => `${lastName(c.name)} ${old.cands.find(o => o.name === c.name).votes.toLocaleString()} -> ${c.votes.toLocaleString()}`).join(', '));
+  }
+}
+const SRC_PRELIM = `Secretary of State preliminary, ${asof}`, SRC_CERT = 'certified county precinct results';
+
 for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.localeCompare(b[1].chamber) || a[1].district - b[1].district)) {
   const total = race.cands.reduce((a, c) => a + c.votes, 0) + race.writein;
   const dC = race.cands.filter(c => c.lines.includes('Democrat')), rC = race.cands.filter(c => c.lines.includes('Republican'));
   for (const c of race.cands) out26.push([race.chamber, race.district, c.name, c.lines.join(', '),
-    c.lines.includes('Democrat') && c.lines.includes('Republican') ? 'DEM+REP' : c.lines.includes('Democrat') ? 'DEM' : c.lines.includes('Republican') ? 'REP' : 'OTHER', c.votes, r1(c.votes / total * 100)]);
-  out26.push([race.chamber, race.district, 'Write-in', '', 'WRITEIN', race.writein, r1(race.writein / total * 100)]);
+    c.lines.includes('Democrat') && c.lines.includes('Republican') ? 'DEM+REP' : c.lines.includes('Democrat') ? 'DEM' : c.lines.includes('Republican') ? 'REP' : 'OTHER', c.votes, r1(c.votes / total * 100), race.cert ? SRC_CERT : SRC_PRELIM]);
+  out26.push([race.chamber, race.district, 'Write-in', '', 'WRITEIN', race.writein, r1(race.writein / total * 100), race.cert ? SRC_CERT : SRC_PRELIM]);
 
   const d = dC.length === 1 ? dC[0] : null, r = rC.length === 1 ? rC[0] : null;
   const rec = {
     cands: race.cands.map(c => ({ n: c.name, p: c.lines.join(', '), v: c.votes })), wi: race.writein,
     dem: d && d !== r ? lastName(d.name) : null, rep: r && r !== d ? lastName(r.name) : null,
   };
+  if (race.cert) rec.cert = true;
   let note = null;
   if (!d && !r) note = 'No Democratic or Republican nominee';
   else if (d && r && d === r) note = `${d.name} held both the Democratic and Republican nominations`;
@@ -94,7 +135,7 @@ for (const [key, race] of Object.entries(races).sort((a, b) => a[1].chamber.loca
   if (flag.length && !note) rec.flag = flag.join('; ');
   (race.chamber === 'House' ? house : senate)[race.district] = rec;
   swingRows.push([race.chamber, race.district, rec.dem || '', rec.rep || '', rec.dv ?? '', rec.rv ?? '',
-    total - (rec.dv || 0) - (rec.rv || 0), rec.d2p ?? '', rec.m ?? '', rec.basis || '', rec.m24 ?? '', rec.swing ?? '', [note, rec.n24, rec.flag].filter(Boolean).join('; ')]);
+    total - (rec.dv || 0) - (rec.rv || 0), rec.d2p ?? '', rec.m ?? '', rec.basis || '', rec.m24 ?? '', rec.swing ?? '', [note, rec.n24, rec.flag].filter(Boolean).join('; '), race.cert ? SRC_CERT : SRC_PRELIM]);
 }
 
 // ---- Senate district shapes for the 2026 seats: SD n = HD 2n-1 + HD 2n. Outline = both House outlines minus the
@@ -155,14 +196,15 @@ for (const sd of Object.keys(senate)) {
 }
 
 // ---- write
-csv.write(path.join(ROOT, 'data/legislative_2026_preliminary.csv'), ['chamber', 'district', 'candidate', 'nominated_by', 'ballot_line', 'votes', 'pct_of_votes'], out26);
+csv.write(path.join(ROOT, 'data/legislative_2026_preliminary.csv'), ['chamber', 'district', 'candidate', 'nominated_by', 'ballot_line', 'votes', 'pct_of_votes', 'source'], out26);
 csv.write(path.join(ROOT, 'data/legislative_swing_2024_2026.csv'), ['chamber', 'district', 'dem_2026', 'rep_2026', 'dem_votes_2026', 'rep_votes_2026', 'other_votes_2026',
-  'dem_2party_pct_2026', 'dem_margin_2026', 'compared_with', 'dem_margin_2024', 'swing_toward_dem', 'note'], swingRows);
-const LEG2026 = { asof, house, senate, sdShapes };
+  'dem_2party_pct_2026', 'dem_margin_2026', 'compared_with', 'dem_margin_2024', 'swing_toward_dem', 'note', 'source'], swingRows);
+const LEG2026 = { asof, certCounties, house, senate, sdShapes };
 const line = `const LEG2026 = ${JSON.stringify(LEG2026)};`;
 const i = lineOf('LEG2026');
 if (i >= 0) lines[i] = line; else lines.splice(lineOf('SEN_REP_NAMES') + 1, 0, line);
 fs.writeFileSync(HTML, lines.join('\n'));
 const cnt = o => Object.values(o).filter(x => x.swing !== undefined).length;
 console.log(`2026 results as of ${asof}: ${Object.keys(house).length} House, ${Object.keys(senate).length} Senate districts`);
+if (replaced.length) console.log(`${replaced.length} districts lie entirely in ${certCounties.join(', ')} and use their certified precinct results (preliminary -> certified):\n  ` + replaced.join('\n  '));
 console.log(`swing computed for ${cnt(house)} House and ${cnt(senate)} Senate districts`);
