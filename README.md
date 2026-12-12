@@ -250,6 +250,14 @@ The precinct and district shapes are stored only inside `index.html` (the `PRECI
 be rebuilt from this repo. The one exception is Yamhill precinct 11 (Gaston Area), which was missing and was added
 from the county precinct file in `data/geo/` by `scripts/add_geometry.js`.
 
+The HD 57 and HD 58 outlines were redrawn in Umatilla County: the original outline put all of Umatilla in HD 58,
+but 16 of its precincts (101–105, 108C, 108R, 119, 120, 126–131, 133: Hermiston, Umatilla, Helix and part of
+Milton-Freewater) vote in HD 57 in both 2024 and 2026. The area of those precincts was moved from the HD 58 outline to
+HD 57 (a one-off polygon union and difference on the precinct shapes; slivers under about 0.15 km² dropped). The new
+border follows precinct lines, so the ten precincts split between the two districts (103, 108R, 120, 131 in HD 57;
+106R, 115, 123, 124R, 125R, 132 in HD 58) sit wholly on the side of their larger part. A detached piece of precinct
+131 inside precinct 123 is a small HD 57 island.
+
 ## Known gaps
 
 - Washington 323 and Marion 716 are precincts on the map with no voters; no county report lists them.
