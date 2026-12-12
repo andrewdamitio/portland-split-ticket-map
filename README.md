@@ -14,7 +14,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2024.csv` | **The full results.** One row per precinct × contest × item (31,471 rows, 1,313 precincts). |
 | `data/president_2024.csv`, `data/state_house_2024.csv`, `data/state_senate_2024.csv` | The same rows split by race (same columns), for when you only need one. |
 | `data/split_ticket_data.csv` | The per-precinct figures the map shows: two-party shares and differences, drop-off, notes, and third-party votes for President, House and Senate. Third-party votes are given as a total (`*_other`) and by party, e.g. `pres_lib`, `house_pgp`, `sen_nav`, `*_writein`. |
-| `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for the 68 districts entirely in the counties with certified 2026 results (twenty-four with precinct results, plus Crook's and Lincoln's county totals; below), preliminary for the rest; the `source` column says which. |
+| `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for the 68 districts entirely in the counties with certified 2026 results (twenty-four with precinct results, plus Baker's, Crook's and Lincoln's county totals; below), preliminary for the rest; the `source` column says which. |
 | `data/legislative_swing_2024_2026.csv` | One row per House district (same mix of certified and preliminary, with a `source` column): two-party margins in 2026 and 2024, the swing, and what each was compared with. There is no Senate swing (see below). |
 | `data/full_vote_counts_2026.csv` | Certified 2026 precinct results for **Benton, Lane, Marion and Yamhill** counties: Governor, US Senate, US House, State Senate and State House. Same layout as the 2024 file, plus two columns (below). |
 | `data/full_vote_counts_2026_metro.csv` | The same for **Clackamas, Multnomah and Washington** counties, same layout. |
@@ -24,7 +24,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2026_klamath.csv` | The same for **Klamath** County, same layout: Governor, US Senate, US House and State House (no Klamath Senate seat was up in 2026). Transcribed by hand from the county's report (below). |
 | `data/full_vote_counts_2026_polk.csv` | The same for **Polk** County, same layout. Transcribed by hand from the county's scanned report (below). |
 | `data/full_vote_counts_2026_jefferson.csv` | The same for **Jefferson** County, same layout: Governor, US Senate, US House and State House (no Jefferson Senate seat was up). Transcribed by hand from the county's scanned report (below). |
-| `data/county_totals_2026.csv` | Certified **county-wide** totals for counties whose precinct results are not in yet, same layout with the precinct blank: so far Crook County's HD 59 contest and Lincoln County's HD 10 contest (candidate votes only). These count toward a district's certified totals but are not shaded by precinct. |
+| `data/county_totals_2026.csv` | Certified **county-wide** totals for counties whose precinct results are not in yet, same layout with the precinct blank: so far Baker County's HD 60 contest, Crook County's HD 59 contest and Lincoln County's HD 10 contest (candidate votes only). These count toward a district's certified totals but are not shaded by precinct. |
 | `data/full_vote_counts_2026_wasco.csv` | The same for **Wasco** County, same layout: Governor, US Senate, US House, SD 26, HD 52 and HD 57. Taken from the text of the county's certified Statement of Votes Cast (below). |
 | `data/full_vote_counts_2026_sherman.csv` | The same for **Sherman** County, same layout: Governor, US Senate, US House and HD 57 (no Sherman Senate seat was up). Transcribed by hand from the county's scanned report (below). |
 | `data/full_vote_counts_2026_umatilla.csv` | The same for **Umatilla** County, same layout: Governor, US Senate, US House, HD 57 and HD 58 (no Umatilla Senate seat was up). Taken from the text of the county's certified report (below). |
@@ -116,8 +116,8 @@ The 2026 **Legislature** and **House swing since 2024** tabs use two sources:
   (`data/full_vote_counts_2026_central.csv`), Klamath (`data/full_vote_counts_2026_klamath.csv`), Polk
   (`data/full_vote_counts_2026_polk.csv`), Jefferson (`data/full_vote_counts_2026_jefferson.csv`), Wasco
   (`data/full_vote_counts_2026_wasco.csv`), Sherman (`data/full_vote_counts_2026_sherman.csv`), Umatilla
-  (`data/full_vote_counts_2026_umatilla.csv`) and Union (`data/full_vote_counts_2026_union.csv`), plus Crook's
-  county-wide HD 59 total and Lincoln's HD 10 total (`data/county_totals_2026.csv`). The precinct counties are shaded precinct by precinct, and the
+  (`data/full_vote_counts_2026_umatilla.csv`) and Union (`data/full_vote_counts_2026_union.csv`), plus Baker's
+  county-wide HD 60 total, Crook's HD 59 total and Lincoln's HD 10 total (`data/county_totals_2026.csv`). The precinct counties are shaded precinct by precinct, and the
   68 districts that lie entirely inside these counties take their district totals from these results, summed
   by contest (so the small part of a split precinct, and precincts not on the 2024 map, count in their own district):
   HD 3, 5, 6, 7, 8, 10–56, 59; SD 3, 4, 6, 7, 8, 10, 11, 13, 15, 16, 17, 19, 20, 24, 26. A district is "entirely
@@ -189,6 +189,12 @@ candidates, margin and (House only) swing in its popup (the Governor and US Sena
   build checks only the counts a county total includes, and HD 10's write-ins (and its `source` column and popup) say
   they leave out Lincoln's. With Benton and Lane, HD 10 is certified: Gomberg 26,532. He held the Democratic,
   Republican and Independent nominations, so HD 10 has no margin. His ballot lines come from the Benton file.
+- **Baker** (`data/sources/baker-2026-general.pdf`, the county's certified "Summary Results Report", a scan with no
+  text layer): only county-wide totals, no precinct results. Its HD 60 contest was typed in from the page image (Spell
+  1,827, Owens 6,295, write-ins 15; 8,137 votes + 1 overvote + 245 undervotes = 8,383 ballots, the county's ballots
+  cast) into `data/county_totals_2026.csv`. HD 60 also spans Deschutes, Grant, Harney, Lake and Malheur, so it stays
+  preliminary for now. The report's US Senate, US House and Governor totals are not used. Ballot lines come from the
+  Secretary of State's download (Spell: Democrat; Owens: Republican).
 - **Jefferson** (`data/sources/jefferson-2026-general.pdf`, the county's certified "Detail Results By Precinct") is a
   scan, so its 15 published precincts' US Senate, US House, Governor and State House (HD 59 or HD 57) results were typed
   in from the page images. In every contest candidates + write-ins + over + under = the contest's ballots, and in every
