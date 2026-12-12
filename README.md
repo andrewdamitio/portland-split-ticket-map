@@ -14,10 +14,11 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2024.csv` | **The full results.** One row per precinct × contest × item (31,471 rows, 1,313 precincts). |
 | `data/president_2024.csv`, `data/state_house_2024.csv`, `data/state_senate_2024.csv` | The same rows split by race (same columns), for when you only need one. |
 | `data/split_ticket_data.csv` | The per-precinct figures the map shows: two-party shares and differences, drop-off, notes, and third-party votes for President, House and Senate. Third-party votes are given as a total (`*_other`) and by party, e.g. `pres_lib`, `house_pgp`, `sen_nav`, `*_writein`. |
-| `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for the 11 districts entirely in Benton, Lane, Marion and Yamhill, preliminary for the rest; the `source` column says which. |
+| `data/legislative_2026_preliminary.csv` | 2026 State House and Senate results by district: every candidate, the parties that nominated them, and votes. Certified for the 43 districts entirely in the seven counties with 2026 precinct results (below), preliminary for the rest; the `source` column says which. |
 | `data/legislative_swing_2024_2026.csv` | One row per 2026 district (same mix of certified and preliminary, with a `source` column): two-party margins in 2026 and 2024, the swing, and what each was compared with. |
-| `data/full_vote_counts_2026.csv` | Certified 2026 precinct results for **Benton, Lane, Marion and Yamhill** counties only: Governor, US Senate, US House, State Senate and State House. Same layout as the 2024 file, plus two columns (below). |
-| `data/precincts_2026.csv` | One row per precinct in those four counties: 2026 House, Senate, Governor and US Senate two-party margins, the 2024 margins they are compared with, and the swing. |
+| `data/full_vote_counts_2026.csv` | Certified 2026 precinct results for **Benton, Lane, Marion and Yamhill** counties: Governor, US Senate, US House, State Senate and State House. Same layout as the 2024 file, plus two columns (below). |
+| `data/full_vote_counts_2026_metro.csv` | The same for **Clackamas, Multnomah and Washington** counties, same layout. |
+| `data/precincts_2026.csv` | One row per map precinct in those seven counties: 2026 House, Senate, Governor and US Senate two-party margins, the 2024 margins they are compared with, and the swing. |
 | `data/sources/` | The official county results files the numbers come from, plus the Secretary of State's certified totals. |
 | `data/extracted/` | Each county's results as read from its report, before joining (`_log.txt` lists every check and correction). |
 
@@ -32,13 +33,15 @@ Open `index.html` in a browser. The **About this map** button explains the views
 Lane County prints small counts as "<10", and those cells say `<10` here too. `registered` and `ballots_cast`
 appear only where the county report prints them (or, for `ballots_cast`, where they follow from votes + over + under).
 
-`full_vote_counts_2026.csv` has the same columns, with `office` also `Governor`, `US Senate` and `US House`, and:
+`full_vote_counts_2026.csv` and `full_vote_counts_2026_metro.csv` have the same columns, with `office` also `Governor`, `US Senate` and `US House`, and:
 
 - `nominated_by`: every party that nominated the candidate, as on the ballot (e.g. `Democrat, Working Families`);
   `party` is `DEM+REP` for a candidate nominated by both
 - `votes_imputed`: for a Lane County `<10` cell whose value follows from the contest total (the only unknown in
   its contest), that value; blank otherwise. Of 227 `<10` cells, 8 (two each in four Lane US Senate contests) cannot be resolved.
-- Lane County does not report `registered`.
+- Clackamas County withholds the counts in contests with very few ballots; those cells say `suppressed` (51 cells,
+  in 10 contests with 3–93 ballots). Its precinct `115/116` is reported in two parts, told apart by `precinct_label`.
+- Lane and Multnomah counties do not report `registered`.
 
 ## How the numbers were checked
 
@@ -93,13 +96,18 @@ certified totals (`npm run check`):
 
 The **2026 legislature** and **2024–26 swing** tabs use two sources:
 
-- **Certified county precinct results** for Benton, Lane, Marion and Yamhill (`data/full_vote_counts_2026.csv`).
-  These counties are shaded precinct by precinct, and the 11 districts that lie entirely inside them (HD 7, 8, 13, 14,
-  16, 19, 21, 22; SD 4, 7, 11) take their district totals from these results, summed by contest (so the small part
-  of a split precinct counts in its own district). A district is "entirely inside" if every 2024 House contest in it
-  was in these counties; the build also requires the same candidates and ballot lines in both sources.
+- **Certified county precinct results** for Benton, Lane, Marion and Yamhill (`data/full_vote_counts_2026.csv`) and
+  Clackamas, Multnomah and Washington (`data/full_vote_counts_2026_metro.csv`). These counties are shaded precinct by
+  precinct, and the 43 districts that lie entirely inside them take their district totals from these results, summed
+  by contest (so the small part of a split precinct, and precincts not on the 2024 map, count in their own district):
+  HD 7, 8, 13, 14, 16, 18, 19, 21, 22, 25–30, 33–51; SD 4, 7, 11, 13, 15, 17, 19, 20, 24. A district is "entirely
+  inside" if every 2024 House contest in it was in these counties; the build also requires the same candidates and
+  ballot lines in both sources. In four of them Clackamas withheld the counts of a few tiny precincts; those votes
+  (contest total minus reported counts) are left out and the number is given in the `source` column and the popup:
+  HD 38, 66 votes (Clackamas 134, 320 and part 116 of 115/116); HD 39, 50 (Clackamas 100); SD 19, 3 (part 116);
+  SD 24, 9 (Clackamas 104).
 - **The Oregon Secretary of State's unofficial results download** (`data/sources/oregon-sos-2026-general-legislative-preliminary.csv`,
-  as of Nov 7, 2026, 4:34 AM) for every other district, including the ones that are only partly in those four counties
+  as of Nov 7, 2026, 4:34 AM) for every other district, including the ones that are only partly in those seven counties
   (the download has district totals only, so they cannot be part-replaced). These figures are preliminary.
 
 `npm run build2026` runs `scripts/build_2026_precincts.js` (checks the precinct file and builds the precinct figures)
@@ -115,24 +123,35 @@ districts are marked with a check mark in the side table and "Certified" in thei
   results of its two House districts (SD n = HD 2n−1 + HD 2n), when both had Democrat-vs-Republican races (7 of 15).
 - Senate seat outlines are drawn from the two House district shapes, with their shared border removed.
 
-### Precinct detail: Benton, Lane, Marion and Yamhill
+### Precinct detail: seven counties
 
-`data/full_vote_counts_2026.csv` has certified precinct results for four counties so far. On the two 2026 tabs,
+`data/full_vote_counts_2026.csv` and `data/full_vote_counts_2026_metro.csv` have certified precinct results for seven
+counties so far (607 map precincts). On the two 2026 tabs,
 their precincts are shaded one by one over the district fills, with each precinct's candidates, margin, swing and
 Governor-vs-2024-President numbers in its popup. `scripts/build_2026_precincts.js` builds them into
 `data/precincts_2026.csv` and the `PREC2026` line in `index.html`.
 
 - **Checks** (the build stops if any fails): candidates + write-ins = total votes in every contest (for `<10` cells,
-  the total must be reachable with 0–9 each); total + overvotes + undervotes = ballots cast; every precinct is on
-  the map, every map precinct in those counties has results, and each is in the House and Senate district the map
-  puts it in. All 1,057 contests pass.
+  the total must be reachable with 0–9 each; a `suppressed` cell can be anything up to the total); total +
+  overvotes + undervotes = ballots cast, where all four are reported; every map precinct in those counties has
+  results, and each is in the House and Senate district the map puts it in. All 2,831 contests pass.
 - **Precinct swing** compares each precinct with its own 2024 House race; for the Senate (not on the 2024 ballot)
   also with the precinct's 2024 House race. It needs at least 50 two-party votes in both years, as on the 2024 views.
 - **Governor** is compared with the 2024 presidential race in the CSV and popups (not shaded on the map).
 - **Split precincts:** five Lane precincts (741, 743, 1560, 1784, 1894) vote in two House districts. As in 2024, the
   part in the precinct's main district is mapped and the other part (20–143 ballots) is left out and noted.
-- Marion 313, 325, 694, 699, 716, 982 and 983 have no ballots in the file and are gray.
-- The source file was supplied as a compiled CSV; the county reports it came from are not in `data/sources/`.
+- **Clackamas 115/116** is reported in two parts: part 115 (238 ballots, HD 41) is mapped; part 116 (3 ballots, HD 38 /
+  SD 19, counts suppressed) is left out and noted.
+- **Not drawn:** Multnomah 4106, 4107 and 4209 are new since 2024 and have no shape on the map. Washington 445 and 454
+  were redrawn: 445 had 1 voter in HD 29 in 2024 and has 1,419 ballots in HD 36 in 2026; 454's 2026 results are a
+  15-ballot HD 26 piece of what was an HD 30 precinct. Their 2024 shapes do not fit, so they are not shaded. All five
+  still count in their district totals.
+- Washington 323 (no voters in 2024) is not in the 2026 file.
+- Marion 313, 325, 694, 699, 716, 982 and 983 and Clackamas 109, 112, 355 and 374 have no ballots in the files and are gray.
+- In the Washington County rows, precincts 381 and 382 have no US House contest, while 384 and 385 each have an
+  extra CD 1 contest whose ballot counts match 381 and 382. These look like mislabeled rows. US House is not used
+  by the map, so they are left as supplied.
+- Both source files were supplied as compiled CSVs; the county reports they came from are not in `data/sources/`.
 
 ## Map shapes
 
@@ -146,8 +165,9 @@ from the county precinct file in `data/geo/` by `scripts/add_geometry.js`.
 - Washington 323 and Marion 716 are precincts on the map with no voters; no county report lists them.
 - Washington 451's ballots had no State House contest in the county's report, so the precinct has no House figure.
 - Lane County's "<10" cells make its third-party and write-in totals minimums ("at least …").
-- 2026 precinct results cover only Benton, Lane, Marion and Yamhill counties; districts outside or partly outside them
-  still use the Secretary of State's Nov 7 preliminary totals.
+- 2026 precinct results cover only Benton, Clackamas, Lane, Marion, Multnomah, Washington and Yamhill counties;
+  districts outside or partly outside them still use the Secretary of State's Nov 7 preliminary totals. HD 38, 39 and
+  SD 19, 24 leave out 3–66 votes Clackamas withheld.
 
 ## Corrections to the previous version of the data
 

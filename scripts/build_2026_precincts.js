@@ -1,26 +1,31 @@
 #!/usr/bin/env node
-// Certified 2026 precinct results for the counties whose precinct results are in data/full_vote_counts_2026.csv
-// (Benton, Lane, Marion and Yamhill so far), checked and turned into what the 2026 map views show by precinct.
+// Certified 2026 precinct results for the counties whose precinct results are in data/full_vote_counts_2026*.csv
+// (Benton, Lane, Marion and Yamhill in full_vote_counts_2026.csv; Clackamas, Multnomah and Washington in
+// full_vote_counts_2026_metro.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
-// Input:  data/full_vote_counts_2026.csv — one row per candidate / write-in / total / overvote / undervote /
-//         ballots-cast count, per precinct and contest (same layout as full_vote_counts_2024.csv, plus
-//         nominated_by and votes_imputed).
+// Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv — one row per candidate / write-in /
+//         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
+//         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
+//         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
 //         index.html — the PRECINCTS line (2024 precinct results and House/Senate district per precinct) and
 //         the LEG2026 line (only to know which Senate seats are up in 2026). Run this before scripts/build_2026.js,
-//         which uses the checked file for the districts it covers entirely.
-// Output: data/precincts_2026.csv   one row per precinct in the covered counties: 2026 House, Senate, Governor and
-//                                    US Senate two-party margins, the 2024 margins they are compared with, and swing
+//         which uses the checked files for the districts they cover entirely.
+// Output: data/precincts_2026.csv   one row per map precinct in the covered counties: 2026 House, Senate, Governor
+//                                    and US Senate two-party margins, the 2024 margins they are compared with, and swing
 //         the PREC2026 line in index.html
 //
 // Checks (the build stops if any fails):
-//   * every vote count is a whole number or "<10"; an imputed count is 0-9 and only given for a "<10" cell
-//   * candidates + write-ins = total votes in every contest (with "<10" cells: the known votes plus 0-9 each must
-//     be able to reach the total)
-//   * total votes + overvotes + undervotes = ballots cast
-//   * every precinct is on the map, and every precinct on the map in a covered county has results
-//   * one contest per office per precinct, in the House / Senate district the map puts the precinct in
+//   * every vote count is a whole number, "<10" (Lane) or "suppressed" (Clackamas: withheld in very small
+//     contests); an imputed count is 0-9 and only given for a "<10" cell
+//   * candidates + write-ins = total votes in every contest (with withheld cells: the known votes plus 0-9 for each
+//     "<10" cell must be able to reach the total; a "suppressed" cell can be anything up to the total)
+//   * total votes + overvotes + undervotes = ballots cast, where all four are reported
+//   * every precinct on the map in a covered county has results (except precincts with no votes in 2024 either);
+//     precincts in the results but not on the 2024 map (new precincts) are listed, counted in district totals by
+//     scripts/build_2026.js, and not drawn
+//   * one contest per office per precinct part, in the House / Senate district the map puts the precinct in
 //
 // Rules (as in scripts/build_2026.js and scripts/build_map.js):
 //   * Party by ballot line: the Democrat is the candidate nominated by the Democratic Party, the Republican the one
@@ -30,11 +35,13 @@
 //     ballot, so each precinct is compared with its 2024 House race (as the district view compares each seat with its
 //     two House districts). Governor is compared with the 2024 presidential race.
 //   * A swing is computed only when both races have at least MIN_TWO_PARTY two-party votes in the precinct.
+//   * Split precincts: the map shows the part in the district the map puts the precinct in, and notes the other part.
+//     A precinct reported in parts shows its largest part.
 const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRC = path.join(ROOT, 'data/full_vote_counts_2026.csv');
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
@@ -45,21 +52,26 @@ const errors = [], warn = [];
 const fail = m => errors.push(m);
 
 // ---- read and group into contests
-const contests = new Map(); // county|precinct|office|district -> contest
-for (const [i, r] of csv.read(SRC).entries()) {
-  const at = `line ${i + 2} (${r.county} ${r.precinct}, ${r.office}${r.district ? ' ' + r.district : ''})`;
-  let v;
+const contests = new Map(); // county|precinct|label|office|district -> contest
+for (const SRC of SRCS) for (const [i, r] of csv.read(SRC).entries()) {
+  const at = `${path.basename(SRC)} line ${i + 2} (${r.county} ${r.precinct}${r.precinct_label !== r.precinct ? ' part ' + r.precinct_label : ''}, ${r.office}${r.district ? ' ' + r.district : ''})`;
+  let v, w = null; // w: why a count is withheld ('lt10' | 'sup')
   if (r.votes === '<10') {
-    v = r.votes_imputed === '' ? null : +r.votes_imputed;
+    v = r.votes_imputed === '' ? null : +r.votes_imputed; if (v === null) w = 'lt10';
     if (v !== null && !(Number.isInteger(v) && v >= 0 && v <= 9)) fail(`${at}: imputed count "${r.votes_imputed}" is not 0-9`);
+  } else if (r.votes === 'suppressed') {
+    v = null; w = 'sup';
+    if (r.votes_imputed !== '') fail(`${at}: imputed count given for a suppressed count`);
   } else {
     v = +r.votes;
     if (r.votes === '' || !Number.isInteger(v) || v < 0) fail(`${at}: vote count "${r.votes}" is not a whole number`);
     if (r.votes_imputed !== '') fail(`${at}: imputed count given for a reported count`);
   }
-  const key = [r.county, r.precinct, r.office, r.district].join('|');
-  if (!contests.has(key)) contests.set(key, { county: r.county, precinct: r.precinct, office: r.office, district: r.district, cands: [], writein: 0, writeinKnown: true });
+  const label = r.precinct_label || r.precinct;
+  const key = [r.county, r.precinct, label, r.office, r.district].join('|');
+  if (!contests.has(key)) contests.set(key, { county: r.county, precinct: r.precinct, label, office: r.office, district: r.district, cands: [], writein: 0, writeinKnown: true, lt10: 0, sup: 0 });
   const c = contests.get(key);
+  if (w && (r.type === 'candidate' || r.type === 'writein')) c[w]++;
   if (r.type === 'candidate') c.cands.push({ name: r.candidate, party: r.party, lines: r.nominated_by.split(',').map(s => s.trim()).filter(Boolean), v });
   else if (r.type === 'writein') { if (v === null) c.writeinKnown = false; else c.writein += v; }
   else if (['total_votes', 'overvotes', 'undervotes', 'ballots_cast', 'registered'].includes(r.type)) {
@@ -70,12 +82,12 @@ for (const [i, r] of csv.read(SRC).entries()) {
 
 // ---- arithmetic checks
 for (const c of contests.values()) {
-  const at = `${c.county} ${c.precinct}, ${c.office}${c.district ? ' ' + c.district : ''}`;
+  const at = `${c.county} ${c.precinct}${c.label !== c.precinct ? ' part ' + c.label : ''}, ${c.office}${c.district ? ' ' + c.district : ''}`;
   const known = c.cands.reduce((a, x) => a + (x.v ?? 0), 0) + c.writein;
-  const unknown = c.cands.filter(x => x.v === null).length + (c.writeinKnown ? 0 : 1);
+  const max = c.sup ? Infinity : known + 9 * c.lt10;
   if (c.total_votes == null) fail(`${at}: no total_votes`);
-  else if (!unknown && known !== c.total_votes) fail(`${at}: candidates + write-ins = ${known}, total_votes = ${c.total_votes}`);
-  else if (unknown && !(c.total_votes >= known && c.total_votes <= known + 9 * unknown)) fail(`${at}: total_votes ${c.total_votes} cannot be reached from ${known} plus ${unknown} counts under 10`);
+  else if (!c.lt10 && !c.sup && known !== c.total_votes) fail(`${at}: candidates + write-ins = ${known}, total_votes = ${c.total_votes}`);
+  else if (!(c.total_votes >= known && c.total_votes <= max)) fail(`${at}: total_votes ${c.total_votes} cannot be reached from ${known} plus ${c.lt10} counts under 10`);
   if ([c.total_votes, c.overvotes, c.undervotes, c.ballots_cast].some(x => x == null)) warn.push(`${at}: total/over/under/ballots not all reported`);
   else if (c.total_votes + c.overvotes + c.undervotes !== c.ballots_cast) fail(`${at}: total ${c.total_votes} + over ${c.overvotes} + under ${c.undervotes} != ballots cast ${c.ballots_cast}`);
 }
@@ -87,39 +99,54 @@ const constOf = name => JSON.parse(lines[lineOf(name)].replace(/^const \w+ = /, 
 const PRECINCTS = constOf('PRECINCTS'), LEG2026 = constOf('LEG2026');
 const counties = [...new Set([...contests.values()].map(c => c.county))].sort();
 const map = new Map(PRECINCTS.features.filter(f => counties.includes(f.properties.county)).map(f => [f.properties.county + '|' + f.properties.precinct, f.properties]));
-const byPrecinct = new Map();
+const byPrecinct = new Map(), unmapped = new Map();
 for (const c of contests.values()) {
   const k = c.county + '|' + c.precinct;
-  if (!map.has(k)) { fail(`${c.county} ${c.precinct}: in the 2026 results but not on the map`); continue; }
+  if (!map.has(k)) { if (c.office === 'Governor') unmapped.set(k, `${c.county} ${c.precinct} (${c.ballots_cast} ballots)`); continue; }
   if (!byPrecinct.has(k)) byPrecinct.set(k, {});
   const o = OFFICES[c.office]; if (!o) continue; // US House is checked but not mapped
   (byPrecinct.get(k)[o] ||= []).push(c);
 }
 // a precinct split between districts has one contest per part: keep the part in the district the map puts the
-// precinct in (as the 2024 build does; it is the larger part in every case so far) and note the other part
+// precinct in (as the 2024 build does; it is the larger part in every case so far) and note the other part.
+// A precinct reported in parts (precinct_label) is shown by its largest part; the other parts are noted.
 const splits = [];
+const desc = c => `${c.label !== c.precinct ? 'part ' + c.label + ' ' : ''}${c.district ? (c.office === 'State House' ? 'HD ' : 'SD ') + c.district + ' ' : ''}(${c.ballots_cast ?? '?'} ballots)`;
 for (const [k, p] of byPrecinct) {
   const P = map.get(k);
+  const all = Object.values(p).flat(), labels = [...new Set(all.map(c => c.label))];
+  const mainLabel = labels.length < 2 ? labels[0] : labels.map(l => [l, Math.max(...all.filter(c => c.label === l).map(c => c.ballots_cast ?? 0))]).sort((a, b) => b[1] - a[1])[0][0];
   for (const [o, list] of Object.entries(p)) {
-    if (list.length === 1) { p[o] = list[0]; continue; }
-    if (o === 'g' || o === 'us') { fail(`${k.replace('|', ' ')}: ${list.length} ${list[0].office} contests`); continue; }
-    const want = o === 'h' ? P.hd : P.sd;
-    const main = list.find(c => c.district === want) || list.reduce((a, b) => (b.ballots_cast > a.ballots_cast ? b : a));
-    p[o] = main;
-    main.others = list.filter(c => c !== main).map(c => ({ district: c.district, ballots: c.ballots_cast }));
-    splits.push(`${k.replace('|', ' ')} ${list[0].office}: ${[main, ...list.filter(c => c !== main)].map(c => `${c.district} (${c.ballots_cast} ballots)`).join(' + ')}`);
+    const want = o === 'h' ? P.hd : o === 's' ? P.sd : '';
+    const inMain = list.filter(c => c.label === mainLabel);
+    if (list.length === 1 && inMain.length === 1) { p[o] = list[0]; continue; }
+    if ((o === 'g' || o === 'us') && inMain.length > 1) { fail(`${k.replace('|', ' ')}: ${inMain.length} ${list[0].office} contests`); continue; }
+    // the main part votes on this office: keep its contest (in the map's district if it has two); else (only a minor
+    // part votes on it) the office is not shown for this precinct
+    const main = inMain.find(c => c.district === want) || inMain.reduce((a, b) => (!a || b.ballots_cast > a.ballots_cast ? b : a), null);
+    const others = list.filter(c => c !== main);
+    if (main) { p[o] = main; main.others = others.map(c => ({ district: c.district, ballots: c.ballots_cast, part: c.label !== c.precinct ? c.label : undefined })); }
+    else delete p[o];
+    splits.push(`${k.replace('|', ' ')} ${list[0].office}: ${main ? desc(main) + ' shown' : 'not shown'}; left out ${others.map(desc).join(' + ')}`);
   }
 }
+// A precinct whose 2026 House contest is in a different district than the map's was redrawn (districts have not
+// changed since 2021): its 2024 shape does not fit, so it is not drawn (its votes still count in district totals).
+const redrawn = [];
 for (const [k, P] of map) {
   const p = byPrecinct.get(k);
-  if (!p) { fail(`${k.replace('|', ' ')}: on the map but not in the 2026 results`); continue; }
+  if (p && p.h && P.hd && p.h.district !== P.hd) {
+    redrawn.push(`${k.replace('|', ' ')}: HD ${P.hd} on the 2024 map (${(P.pres_harris ?? 0) + (P.pres_trump ?? 0) + (P.pres_other ?? 0)} presidential votes), HD ${p.h.district} in 2026 (${p.g ? p.g.ballots_cast : '?'} ballots)`);
+    byPrecinct.delete(k); continue;
+  }
+  if (!p) { if (P.hd) fail(`${k.replace('|', ' ')}: on the map but not in the 2026 results`); continue; } // no-vote 2024 precincts may be gone
   if (!p.h) fail(`${k.replace('|', ' ')}: no State House contest`);
   else if (P.hd && p.h.district !== P.hd) fail(`${k.replace('|', ' ')}: map HD ${P.hd}, 2026 results HD ${p.h.district}`);
   if (p.s && P.sd && p.s.district !== P.sd) fail(`${k.replace('|', ' ')}: map SD ${P.sd}, 2026 results SD ${p.s.district}`);
   if (!p.s && P.sd && LEG2026.senate[P.sd]) fail(`${k.replace('|', ' ')}: SD ${P.sd} is up in 2026 but has no Senate contest here`);
   if (!p.g || !p.us) fail(`${k.replace('|', ' ')}: missing Governor or US Senate contest`);
 }
-if (errors.length) { console.error(`${errors.length} problem(s) in ${path.relative(ROOT, SRC)}:\n  ` + errors.slice(0, 40).join('\n  ')); process.exit(1); }
+if (errors.length) { console.error(`${errors.length} problem(s) in ${SRCS.map(f => path.relative(ROOT, f)).join(', ')}:\n  ` + errors.slice(0, 40).join('\n  ')); process.exit(1); }
 
 // ---- per-precinct figures
 const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
@@ -128,14 +155,15 @@ function race(c, m24, n24) {
   const dC = c.cands.filter(x => x.lines.includes('Democrat')), rC = c.cands.filter(x => x.lines.includes('Republican'));
   const d = dC.length === 1 ? dC[0] : null, r = rC.length === 1 ? rC[0] : null;
   const o = { c: c.cands.map(x => [x.name, x.lines.join(', '), x.v]), wi: c.writeinKnown ? c.writein : null, ballots: c.ballots_cast };
-  if (c.others) o.split = c.others.map(x => [x.district, x.ballots]);
+  if (c.sup) o.sup = 1; // withheld counts here are "suppressed" (Clackamas), not "under 10" (Lane)
+  if (c.others) o.split = c.others.map(x => x.part ? [x.district, x.ballots, x.part] : [x.district, x.ballots]);
   if (!d || !r || d === r) {
     o.note = !d && !r ? 'No Democratic or Republican nominee' : d && d === r ? `${d.name} held both the Democratic and Republican nominations`
       : !d ? 'No Democratic nominee' : 'No Republican nominee';
     return o;
   }
   o.dem = lastName(d.name); o.rep = lastName(r.name); o._dn = d.name; o._rn = r.name; // (full names go only to the CSV)
-  if (d.v === null || r.v === null) { o.note = 'The county reported the Democratic or Republican count only as "under 10"'; return o; }
+  if (d.v === null || r.v === null) { o.note = c.sup ? 'The county withheld the Democratic and Republican counts (too few ballots to report)' : 'The county reported the Democratic or Republican count only as "under 10"'; return o; }
   o.dv = d.v; o.rv = r.v;
   if (d.v + r.v === 0) { o.note = 'No votes cast'; return o; }
   o.m = r1(margin(d.v, r.v));
@@ -150,6 +178,7 @@ const PREC = {}, out = [];
 const num = x => x ?? '';
 for (const [k, P] of [...map].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true }))) {
   const p = byPrecinct.get(k);
+  if (!p) continue; // a precinct with no votes in 2024 and no 2026 results
   const h24 = P.house_margin ?? null, h24n = (P.house_dem ?? 0) + (P.house_rep ?? 0);
   const p24 = P.pres_margin ?? null, p24n = (P.pres_harris ?? 0) + (P.pres_trump ?? 0);
   const rec = { h: race(p.h, h24, h24n), s: race(p.s, h24, h24n), g: race(p.g, p24, p24n), us: race(p.us, null) };
@@ -159,7 +188,7 @@ for (const [k, P] of [...map].sort((a, b) => a[0].localeCompare(b[0], 'en', { nu
   for (const o of Object.keys(rec)) if (rec[o] === null) delete rec[o];
   PREC[k] = rec;
   const row = o => o ? [o._dn || '', o._rn || '', num(o.dv), num(o.rv), num(o.m), num(o.m24), num(o.sw),
-    [o.note || o.few || o.n24, o.split && `split precinct: the ${o.split.map(([d, b]) => `${b} ballots in district ${d}`).join(' and ')} are left out`].filter(Boolean).join('; ')] :['', '', '', '', '', '', '', ''];
+    [o.note || o.few || o.n24, o.split && `split precinct: the ${o.split.map(([d, b, part]) => `${b ?? '?'} ballots ${part ? `in precinct part ${part}${d ? ` (district ${d})` : ''}` : `in district ${d}`}`).join(' and ')} are left out`].filter(Boolean).join('; ')] :['', '', '', '', '', '', '', ''];
   out.push([P.county, P.precinct, P.hd || '', rec.sd || '', Math.max(p.g ? p.g.ballots_cast : 0, p.us ? p.us.ballots_cast : 0), ...row(rec.h), ...row(rec.s), ...row(rec.g), ...row(rec.us).slice(0, 5)]);
 }
 
@@ -176,6 +205,8 @@ fs.writeFileSync(HTML, lines.join('\n'));
 
 const cnt = (o, f) => Object.values(PREC).filter(p => p[o] && p[o][f] !== undefined).length;
 console.log(`${contests.size} contests checked in ${counties.join(', ')}: candidates + write-ins match totals, totals + over + under match ballots cast`);
-if (splits.length) console.log(`${splits.length} split contests (the first part listed is mapped):\n  ` + splits.join('\n  '));
+if (splits.length) console.log(`${splits.length} split contests:\n  ` + splits.join('\n  '));
+if (redrawn.length) console.log(`${redrawn.length} precinct(s) redrawn since 2024 (2026 results in another House district than the 2024 shape), not drawn:\n  ` + redrawn.join('\n  '));
+if (unmapped.size) console.log(`${unmapped.size} precinct(s) in the 2026 results but not on the 2024 map (new precincts; in district totals, not drawn):\n  ` + [...unmapped.values()].join('\n  '));
 if (warn.length) console.log(`${warn.length} contest(s) without a full set of over/under/ballots counts`);
 console.log(`${out.length} precincts: House margin in ${cnt('h', 'm')} (swing ${cnt('h', 'sw')}), Senate margin in ${cnt('s', 'm')} (swing ${cnt('s', 'sw')}), Governor margin in ${cnt('g', 'm')}`);
