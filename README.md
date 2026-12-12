@@ -5,7 +5,7 @@ Kamala Harris in November 2024, in every precinct of all 36 counties. It is buil
 dataset of the 2024 President, State Senate and State House results, extracted from each county's official
 results report. Every candidate, write-in, overvote and undervote is included.
 
-Open `index.html` in a browser. The **About this map** button explains the views and rules, and **Download data** offers the CSV files; `#about` in the address opens the About panel directly. Add `#senate`, `#president`, `#partisan`, `#senateSplit`, `#undervote` or `#senUndervote` to the address to open a specific view; clicking a row in a ranking panel zooms to that district. It is a single self-contained page; the map tiles and Leaflet load from the web.
+Open `index.html` in a browser. The **About this map** button explains the views and rules, and **Download data** offers the CSV files; `#about` in the address opens the About panel directly. Add `#senateSplit`, `#president`, `#undervote`, `#senUndervote`, `#leg24`, `#leg26` or `#swing26` to the address to open a specific view (`#leg24/senate` and `#leg26/senate` open the State Senate side of the 2024 and 2026 legislature tabs; the old `#partisan` and `#senate` links still open the 2024 legislature tab); clicking a row in a ranking panel zooms to that district. It is a single self-contained page; the map tiles and Leaflet load from the web.
 
 ## The data
 

@@ -202,11 +202,10 @@
 <div class="viewtoggle" id="viewToggle">
   <button class="vt-btn active" data-view="split">State House Dem vs. President</button>
   <button class="vt-btn" data-view="senateSplit">State Senate Dem vs. President</button>
-  <button class="vt-btn" data-view="partisan">State House margin</button>
   <button class="vt-btn" data-view="president">Presidential margin</button>
-  <button class="vt-btn" data-view="senate">State Senate margin</button>
   <button class="vt-btn" data-view="undervote">House drop-off</button>
   <button class="vt-btn" data-view="senUndervote">Senate drop-off</button>
+  <button class="vt-btn" data-view="leg24">2024 legislature</button>
   <button class="vt-btn vt-2026" data-view="leg26">2026 legislature <span class="prelim">Preliminary</span></button>
   <button class="vt-btn vt-2026" data-view="swing26">2024&ndash;26 House swing <span class="prelim">Preliminary</span></button>
   <div class="ch-row" id="chamberToggle" hidden>
@@ -1053,18 +1052,23 @@ for(const sel of ['#rankTable tbody','#marginTable tbody']){
     if(window.innerWidth<=768) tr.closest('.rank').classList.add('collapsed');
   });
 }
-// the URL remembers the view (e.g. ...index.html#senate), so a link can open a specific map
-function openFromHash(){ const [v,ch]=location.hash.slice(1).split('/'); const b=document.querySelector(`.vt-btn[data-view="${v}"]`); if(!b) return;
-  if(is2026(v)){ chamber26=ch==='senate'?'senate':'house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch===chamber26)); }
+// the URL remembers the view (e.g. ...index.html#leg24/senate), so a link can open a specific map
+// (#partisan and #senate, the old 2024 State House and State Senate margin tabs, open the 2024 legislature view)
+const hasChamber=v=>v==='leg24'||v==='leg26';
+const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'split'; };
+const hashKey=v=>v==='split'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');
+function openFromHash(){ let [v,ch]=location.hash.slice(1).split('/'); if(v==='partisan'||v==='senate'){ ch=v==='senate'?'senate':'house'; v='leg24'; }
+  const b=document.querySelector(`.vt-btn[data-view="${v}"]`); if(!b) return;
+  if(hasChamber(v)){ chamber26=ch==='senate'?'senate':'house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch===chamber26)); }
   b.click(); }
-window.addEventListener('hashchange',()=>{ if(location.hash.slice(1)!==currentView+(is2026(currentView)&&chamber26==='senate'?'/senate':'')) openFromHash(); });
+window.addEventListener('hashchange',()=>{ if(location.hash.slice(1)!==hashKey(activeView())) openFromHash(); });
 window.addEventListener('resize',()=>{placePanels();declutterAll();});
 document.querySelectorAll('.vt-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('.vt-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     applyView(btn.dataset.view);
-    history.replaceState(null,'',btn.dataset.view==='split'?location.pathname+location.search:'#'+btn.dataset.view+(is2026(btn.dataset.view)&&chamber26==='senate'?'/senate':''));
+    const k=hashKey(btn.dataset.view); history.replaceState(null,'',k?'#'+k:location.pathname+location.search);
   });
 });
 
@@ -1073,7 +1077,7 @@ document.querySelectorAll('.vt-btn').forEach(btn=>{
 // scripts/build_2026.js from the Secretary of State's unofficial results download)
 // ======================================================================================================
 const is2026=v=>v==='leg26'||v==='swing26';
-let chamber26='house';
+let chamber26='house';  // chamber shown by the 2024 and 2026 legislature views (the swing view is House only)
 const ASOF26=(()=>{ const m=LEG2026.asof.match(/^(\d+)\/(\d+)\/(\d+)\s+(\d+):(\d+):\d+\s*(AM|PM)/); if(!m) return LEG2026.asof;
   return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[1]-1]+' '+m[2]+', '+m[3]+', '+(+m[4])+':'+m[5]+' '+m[6]; })();
 function colorSwing(s){
@@ -1237,10 +1241,11 @@ function panel26(){
 }
 const _applyView=applyView;
 applyView=function(view){
+  if(view==='leg24') view=chamber26==='senate'?'senate':'partisan';  // 2024 legislature: the State House or State Senate margin view
   _applyView(is2026(view)?'partisan':view);  // run the shared setup (House outlines etc.), then adjust
   document.getElementById('marginCaveat').classList.remove('prelim-note');
   if(view==='swing26'&&chamber26!=='house'){ chamber26='house'; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x.dataset.ch==='house')); }  // no Senate swing
-  document.getElementById('chamberToggle').hidden=view!=='leg26';
+  document.getElementById('chamberToggle').hidden=!(view==='leg26'||view==='partisan'||view==='senate');
   if(!is2026(view)){
     currentView=view;
     for(const l of [house26Layer,house26Lines,p26Layer,senate26Layer,sd26Labels]) if(map.hasLayer(l)) map.removeLayer(l);
@@ -1270,7 +1275,7 @@ applyView=function(view){
 };
 document.querySelectorAll('.ch-btn').forEach(b=>b.addEventListener('click',()=>{
   chamber26=b.dataset.ch; document.querySelectorAll('.ch-btn').forEach(x=>x.classList.toggle('active',x===b));
-  applyView(currentView); history.replaceState(null,'','#'+currentView+(chamber26==='senate'?'/senate':''));
+  const v=activeView(); applyView(v); history.replaceState(null,'','#'+hashKey(v));
 }));
 map.on('zoomend moveend',()=>declutter(sd26Labels));
 
