@@ -24,7 +24,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/full_vote_counts_2026_klamath.csv` | The same for **Klamath** County, same layout: Governor, US Senate, US House and State House (no Klamath Senate seat was up in 2026). Transcribed by hand from the county's report (below). |
 | `data/full_vote_counts_2026_polk.csv` | The same for **Polk** County, same layout. Transcribed by hand from the county's scanned report (below). |
 | `data/full_vote_counts_2026_jefferson.csv` | The same for **Jefferson** County, same layout: Governor, US Senate, US House and State House (no Jefferson Senate seat was up). Transcribed by hand from the county's scanned report (below). |
-| `data/county_totals_2026.csv` | Certified **county-wide** totals for counties whose precinct results are not in yet, same layout with the precinct blank: so far Baker County's HD 60 contest, Crook County's HD 59 contest and Lincoln County's HD 10 contest (candidate votes only). These count toward a district's certified totals but are not shaded by precinct. |
+| `data/county_totals_2026.csv` | Certified **county-wide** totals for counties whose precinct results are not in yet, same layout with the precinct blank: so far Baker County's HD 60 contest, Crook County's HD 59 contest and Lincoln County's HD 10 contest (candidate votes only). These count toward a district's certified totals. On the House tabs every precinct of the county in that district is shaded with the county-wide figure, and its popup says it is a county-wide total. |
 | `data/full_vote_counts_2026_wasco.csv` | The same for **Wasco** County, same layout: Governor, US Senate, US House, SD 26, HD 52 and HD 57. Taken from the text of the county's certified Statement of Votes Cast (below). |
 | `data/full_vote_counts_2026_sherman.csv` | The same for **Sherman** County, same layout: Governor, US Senate, US House and HD 57 (no Sherman Senate seat was up). Transcribed by hand from the county's scanned report (below). |
 | `data/full_vote_counts_2026_umatilla.csv` | The same for **Umatilla** County, same layout: Governor, US Senate, US House, HD 57 and HD 58 (no Umatilla Senate seat was up). Taken from the text of the county's certified report (below). |
@@ -151,6 +151,12 @@ map precincts). On the two 2026 tabs,
 their precincts are shaded one by one over the district fills, with each precinct's State House or State Senate
 candidates, margin and (House only) swing in its popup (the Governor and US Senate races in the files are not used). `scripts/build_2026_precincts.js` builds them into
 `data/precincts_2026.csv` and the `PREC2026` line in `index.html`.
+
+The county-wide totals in `data/county_totals_2026.csv` (Baker HD 60, Crook HD 59, Lincoln HD 10) go into `PREC2026.ct`:
+on the House tabs all of that county's precincts in the district are shaded with the county figure and highlight
+together on hover, and the popup names it a county-wide total (2024 comparison: the same precincts' 2024 House
+result, summed). They are not written to `data/precincts_2026.csv`. The build stops if a county has both precinct
+results and a county-wide total, or county-wide totals for two districts of one chamber.
 
 - **Checks** (the build stops if any fails): candidates + write-ins = total votes in every contest (for `<10` cells,
   the total must be reachable with 0–9 each; a `suppressed` cell can be anything up to the total); total +

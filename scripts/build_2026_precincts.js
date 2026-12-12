@@ -204,11 +204,51 @@ for (const [k, P] of [...map].sort((a, b) => a[0].localeCompare(b[0], 'en', { nu
   out.push([P.county, P.precinct, P.hd || '', rec.sd || '', (x => x.length ? Math.max(...x) : '')([p.g, p.us].map(c => c && c.ballots_cast).filter(x => x != null)), ...row(rec.h), ...row(rec.s, false)]);
 }
 
+// ---- county-wide certified totals (data/county_totals_2026.csv) for counties with no precinct results: every map
+// precinct of the county in that district is shaded with the county figure, and its popup says so. The swing compares
+// the county with its own 2024 House race, summed over the same precincts.
+const CT = {};
+const COUNTY26 = path.join(ROOT, 'data/county_totals_2026.csv');
+for (const r of fs.existsSync(COUNTY26) ? csv.read(COUNTY26) : []) {
+  const o = OFFICES[r.office]; if (o !== 'h' && o !== 's') continue;
+  if (counties.includes(r.county)) fail(`${r.county} has both precinct results and a county-wide total`);
+  const t = (CT[r.county] ||= {})[o] ||= { county: r.county, office: r.office, district: r.district, cands: [], writein: 0, writeinKnown: false };
+  if (t.district !== r.district) fail(`${r.county} ${r.office}: county totals for two districts`);
+  if (r.type === 'candidate') t.cands.push({ name: r.candidate, party: r.party, lines: r.nominated_by.split(',').map(s => s.trim()).filter(Boolean), v: +r.votes });
+  else if (r.type === 'writein') { t.writein += +r.votes; t.writeinKnown = true; }
+  else t[r.type] = +r.votes;
+}
+const ctOut = {}, ctLog = [];
+for (const [county, offs] of Object.entries(CT)) {
+  const ps = PRECINCTS.features.map(f => f.properties).filter(p => p.county === county);
+  const rec = {};
+  for (const [o, t] of Object.entries(offs)) {
+    const inD = ps.filter(p => (o === 'h' ? p.hd : p.sd) === t.district);
+    if (!inD.length) { fail(`${county}: no map precincts in ${t.office} ${t.district}`); continue; }
+    let m24 = null, n24 = 0;
+    if (o === 'h' && inD.every(p => p.house_margin != null)) {
+      const d = inD.reduce((a, p) => a + p.house_dem, 0), r = inD.reduce((a, p) => a + p.house_rep, 0);
+      m24 = margin(d, r); n24 = d + r;
+    }
+    const x = race(t, m24, n24);
+    if (o === 'h' && m24 === null && x.m !== undefined) {
+      const notes = [...new Set(inD.map(p => p.note).filter(Boolean))];
+      x.n24 = notes.length === 1 ? 'In 2024: ' + notes[0] : 'No Democrat-vs-Republican House race here in 2024';
+    }
+    if (!t.writeinKnown) x.wiNR = 1;
+    x.n = inD.length;
+    rec[o] = x; rec[o + 'd'] = t.district;
+    ctLog.push(`${county} ${t.office} ${t.district} (${inD.length} precincts): ${x.m !== undefined ? `margin ${x.m}${x.sw !== undefined ? `, swing ${x.sw}` : ''}` : x.note}`);
+  }
+  ctOut[county] = rec;
+}
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+
 // ---- write
 csv.write(path.join(ROOT, 'data/precincts_2026.csv'), ['county', 'precinct', 'hd', 'sd_2026', 'ballots_cast',
   'house_dem', 'house_rep', 'house_dem_votes', 'house_rep_votes', 'house_dem_margin_2026', 'house_dem_margin_2024', 'house_swing_toward_dem', 'house_note',
   'senate_dem', 'senate_rep', 'senate_dem_votes', 'senate_rep_votes', 'senate_dem_margin_2026', 'senate_note'], out);
-const PREC2026 = { counties, p: PREC };
+const PREC2026 = { counties, p: PREC, ct: ctOut };
 const line = `const PREC2026 = ${JSON.stringify(PREC2026, (k, v) => k.startsWith('_') ? undefined : v)};`;
 const i = lineOf('PREC2026');
 if (i >= 0) lines[i] = line; else lines.splice(lineOf('LEG2026') + 1, 0, line);
@@ -220,5 +260,6 @@ if (splits.length) console.log(`${splits.length} split contests:\n  ` + splits.j
 if (redrawn.length) console.log(`${redrawn.length} precinct(s) redrawn since 2024 (2026 results in another House district than the 2024 shape), not drawn:\n  ` + redrawn.join('\n  '));
 if (unmapped.size) console.log(`${unmapped.size} precinct(s) in the 2026 results but not on the 2024 map (new precincts; in district totals, not drawn):\n  ` + [...unmapped.values()].join('\n  '));
 if (withheldP.length) console.log(`${withheldP.length} map precinct(s) with no published results, not drawn:\n  ` + withheldP.join('\n  '));
+if (ctLog.length) console.log(`county-wide totals shaded over their precincts:\n  ` + ctLog.join("\n  "));
 if (warn.length) console.log(`${warn.length} contest(s) without a full set of over/under/ballots counts`);
 console.log(`${out.length} precincts: House margin in ${cnt('h', 'm')} (swing ${cnt('h', 'sw')}), Senate margin in ${cnt('s', 'm')}`);
