@@ -3,13 +3,13 @@
 // (Benton, Lane, Marion and Yamhill in full_vote_counts_2026.csv; Clackamas, Multnomah and Washington in
 // full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv; Coos, Curry,
 // Jackson and Josephine in full_vote_counts_2026_southwest.csv; Deschutes, Hood River and Linn in
-// full_vote_counts_2026_central.csv; Klamath in full_vote_counts_2026_klamath.csv), checked and turned into what the 2026 map views show by precinct.
+// full_vote_counts_2026_central.csv; Klamath in full_vote_counts_2026_klamath.csv; Polk in full_vote_counts_2026_polk.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
 // Input:  data/full_vote_counts_2026.csv, data/full_vote_counts_2026_metro.csv, data/full_vote_counts_2026_coast.csv,
 //         data/full_vote_counts_2026_southwest.csv, data/full_vote_counts_2026_central.csv,
-//         data/full_vote_counts_2026_klamath.csv — one row per candidate / write-in /
+//         data/full_vote_counts_2026_klamath.csv, data/full_vote_counts_2026_polk.csv — one row per candidate / write-in /
 //         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
 //         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
 //         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
@@ -46,7 +46,7 @@ const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
