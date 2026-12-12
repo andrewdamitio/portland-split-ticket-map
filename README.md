@@ -18,7 +18,7 @@ Open `index.html` in a browser. The **About this map** button explains the views
 | `data/legislative_swing_2024_2026.csv` | One row per 2026 district (same mix of certified and preliminary, with a `source` column): two-party margins in 2026 and 2024, the swing, and what each was compared with. |
 | `data/full_vote_counts_2026.csv` | Certified 2026 precinct results for **Benton, Lane, Marion and Yamhill** counties: Governor, US Senate, US House, State Senate and State House. Same layout as the 2024 file, plus two columns (below). |
 | `data/full_vote_counts_2026_metro.csv` | The same for **Clackamas, Multnomah and Washington** counties, same layout. |
-| `data/precincts_2026.csv` | One row per map precinct in those seven counties: 2026 House, Senate, Governor and US Senate two-party margins, the 2024 margins they are compared with, and the swing. |
+| `data/precincts_2026.csv` | One row per map precinct in those seven counties: 2026 State House and State Senate two-party margins, the 2024 margins they are compared with, and the swing. |
 | `data/sources/` | The official county results files the numbers come from, plus the Secretary of State's certified totals. |
 | `data/extracted/` | Each county's results as read from its report, before joining (`_log.txt` lists every check and correction). |
 
@@ -111,8 +111,8 @@ The **2026 legislature** and **2024–26 swing** tabs use two sources:
   (the download has district totals only, so they cannot be part-replaced). These figures are preliminary.
 
 `npm run build2026` runs `scripts/build_2026_precincts.js` (checks the precinct file and builds the precinct figures)
-and then `scripts/build_2026.js` (district totals, swing, and the Senate seat outlines). In the map, certified
-districts are marked with a check mark in the side table and "Certified" in their popups.
+and then `scripts/build_2026.js` (district totals, swing, and the Senate seat outlines). In the map, districts that
+still use the preliminary totals are marked "Preliminary" in their popups.
 
 - **Party by ballot line:** the Democrat is the candidate holding the Democratic nomination, the Republican the one
   holding the Republican nomination (several 2026 candidates were cross-nominated, e.g. Roy Kaufmann in HD 18 by the
@@ -127,8 +127,8 @@ districts are marked with a check mark in the side table and "Certified" in thei
 
 `data/full_vote_counts_2026.csv` and `data/full_vote_counts_2026_metro.csv` have certified precinct results for seven
 counties so far (607 map precincts). On the two 2026 tabs,
-their precincts are shaded one by one over the district fills, with each precinct's candidates, margin, swing and
-Governor-vs-2024-President numbers in its popup. `scripts/build_2026_precincts.js` builds them into
+their precincts are shaded one by one over the district fills, with each precinct's State House or State Senate
+candidates, margin and swing in its popup (the Governor and US Senate races in the files are not used). `scripts/build_2026_precincts.js` builds them into
 `data/precincts_2026.csv` and the `PREC2026` line in `index.html`.
 
 - **Checks** (the build stops if any fails): candidates + write-ins = total votes in every contest (for `<10` cells,
@@ -137,7 +137,6 @@ Governor-vs-2024-President numbers in its popup. `scripts/build_2026_precincts.j
   results, and each is in the House and Senate district the map puts it in. All 2,831 contests pass.
 - **Precinct swing** compares each precinct with its own 2024 House race; for the Senate (not on the 2024 ballot)
   also with the precinct's 2024 House race. It needs at least 50 two-party votes in both years, as on the 2024 views.
-- **Governor** is compared with the 2024 presidential race in the CSV and popups (not shaded on the map).
 - **Split precincts:** five Lane precincts (741, 743, 1560, 1784, 1894) vote in two House districts. As in 2024, the
   part in the precinct's main district is mapped and the other part (20–143 ballots) is left out and noted.
 - **Clackamas 115/116** is reported in two parts: part 115 (238 ballots, HD 41) is mapped; part 116 (3 ballots, HD 38 /
