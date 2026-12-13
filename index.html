@@ -210,14 +210,14 @@
     </div>
   </details>
   </div>
-  <h1 id="mapTitle">Where did 2024 voters split their tickets between President and State House?</h1>
-  <div class="tag" id="mapSubtitle">November 2024 &middot; all 36 counties, by precinct &middot; the House Democrat&rsquo;s two-party share minus Harris&rsquo;s.</div>
+  <h1 id="mapTitle">How did Oregon vote for State House in 2024?</h1>
+  <div class="tag" id="mapSubtitle">November 2024 &middot; all 36 counties, by precinct &middot; two-party margin, Democrat minus Republican.</div>
 </div>
 
 <div class="viewtoggle" id="viewToggle">
   <div class="vt-row" role="group" aria-label="2024 maps"><span class="vt-year">2024</span>
-    <button class="vt-btn" data-view="leg24">Legislature</button>
-    <button class="vt-btn active" data-view="split">Legislature vs. President</button>
+    <button class="vt-btn active" data-view="leg24">Legislature</button>
+    <button class="vt-btn" data-view="split">Legislature vs. President</button>
     <button class="vt-btn" data-view="president">President</button>
     <button class="vt-btn" data-view="dropoff">Turnout Drop Off</button>
   </div>
@@ -254,13 +254,13 @@
 </div>
 
 <div class="legend" id="legend">
-  <h2 id="legendTitle">2024 State House vs. President</h2>
+  <h2 id="legendTitle">2024 State House margin</h2>
   <div class="ramp" id="legendRamp"></div>
-  <div class="ramp-lab" id="legendRampLab"><span>13 pts more Rep</span><span>0</span><span>3 pts more Dem</span></div>
+  <div class="ramp-lab" id="legendRampLab"><span>Rep +40</span><span>0</span><span>Dem +40</span></div>
   <div id="legendRows">
-  <div class="row"><span class="sw" style="background:#2154a8"></span>Blue &mdash; House race <b>more Democratic</b> than President (the Democrat ran ahead of Harris)</div>
-  <div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; House race <b>more Republican</b> than President (the Democrat ran behind Harris)</div>
-  <div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race, or too few votes to compare</div>
+  <div class="row"><span class="sw" style="background:#2154a8"></span>Blue &mdash; <b>Democrat</b> ahead</div>
+  <div class="row"><span class="sw" style="background:#c52e2e"></span>Red &mdash; <b>Republican</b> ahead</div>
+  <div class="row"><span class="sw" style="background:#d6dade"></span>Gray &mdash; no Democrat-vs-Republican race</div>
   <div class="row"><span class="lineSw"></span>Bold line &mdash; State House district</div>
   </div>
 </div>
@@ -890,9 +890,9 @@ for(const sel of ['#rankTable tbody','#marginTable tbody']){
 // (old links still work: #partisan and #senate open the 2024 Legislature tab, #senateSplit the Senate side of the
 // 2024 Legislature vs. President tab, #undervote and #senUndervote the 2024 Turnout Drop Off tab)
 const hasChamber=v=>v==='split'||v==='leg24'||v==='dropoff'||v==='leg26';
-const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'split'; };
-const hashKey=v=>v==='split'&&chamber26!=='senate'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');  // the default view has no hash
-function openFromHash(initial){ let [v,ch]=location.hash.slice(1).split('/'); if(!v){ v='split'; ch='house'; }
+const activeView=()=>{ const b=document.querySelector('.vt-btn.active'); return b?b.dataset.view:'leg24'; };
+const hashKey=v=>v==='leg24'&&chamber26!=='senate'?'':v+(hasChamber(v)&&chamber26==='senate'?'/senate':'');  // the default view has no hash
+function openFromHash(initial){ let [v,ch]=location.hash.slice(1).split('/'); if(!v){ v='leg24'; ch='house'; }
   if(v==='partisan'||v==='senate'){ ch=v==='senate'?'senate':'house'; v='leg24'; }
   if(v==='senateSplit'){ ch='senate'; v='split'; }
   if(v==='undervote'||v==='senUndervote'){ ch=v==='senUndervote'?'senate':'house'; v='dropoff'; }
