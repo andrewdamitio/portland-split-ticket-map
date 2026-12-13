@@ -447,13 +447,13 @@ function tip(f){
   const [u,dv,rv,office,note]=sen?[p.sen_undervote,p.sen_dem,p.sen_rep,'Senate',p.sen_note||'no State Senate result for this precinct']
     :[p.undervote,p.house_dem,p.house_rep,'House',p.note||'no drop-off figure for this precinct'];
   const pt=p.pres_harris!=null&&p.pres_trump!=null?p.pres_harris+p.pres_trump:null;
-  const presRow=pt!=null?`<tr><td>Harris + Trump votes</td><td class="v">${pt.toLocaleString()}</td></tr>`:'';
+  const presRow=pt!=null?`<tr><td>Presidential voters</td><td class="v">${pt.toLocaleString()}</td></tr>`:'';
   if(u==null) return s+`<div class="na">${note}</div>`+(presRow?`<table>${presRow}</table>`:'');
   const lt=dv+rv, drop=pt-lt;
-  s+=`<table>${presRow}<tr><td>State ${office} Democrat + Republican votes</td><td class="v">${lt.toLocaleString()}</td></tr>`+
+  s+=`<table>${presRow}<tr><td>State ${office} voters</td><td class="v">${lt.toLocaleString()}</td></tr>`+
      `<tr><td>Drop-off</td><td class="v">${drop.toLocaleString()} (${pct1(u)})</td></tr></table>`;
-  s+=u<0?`<div class="delta">The ${office} race drew ${(-drop).toLocaleString()} more Democratic and Republican votes than Harris and Trump did (likely third-party presidential voters)</div>`
-        :`<div class="delta">${pct1(u)} of Harris + Trump voters did not cast a Democratic or Republican State ${office} vote</div>`;
+  s+=u<0?`<div class="delta">The State ${office} race drew ${(-drop).toLocaleString()} more voters than the presidential race (likely third-party presidential voters)</div>`
+        :`<div class="delta">${pct1(u)} of presidential voters skipped the State ${office} race</div>`;
   if(sen&&p.sd==='12') s+=`<div class="na">SD 12 had a strong minor-party Senate candidate. This measure counts only Democratic and Republican votes, so much of the drop-off here is votes for that candidate, not skipped races.</div>`;
   return s;
 }
