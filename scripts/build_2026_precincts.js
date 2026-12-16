@@ -4,7 +4,7 @@
 // full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv; Coos, Curry,
 // Jackson and Josephine in full_vote_counts_2026_southwest.csv; Deschutes, Hood River and Linn in
 // full_vote_counts_2026_central.csv; Klamath in full_vote_counts_2026_klamath.csv; Polk in full_vote_counts_2026_polk.csv;
-// Jefferson in full_vote_counts_2026_jefferson.csv; Wasco in full_vote_counts_2026_wasco.csv; Sherman in full_vote_counts_2026_sherman.csv; Umatilla in full_vote_counts_2026_umatilla.csv; Union in full_vote_counts_2026_union.csv; Douglas in full_vote_counts_2026_douglas.csv; Harney in full_vote_counts_2026_harney.csv; Morrow in full_vote_counts_2026_morrow.csv; Grant in full_vote_counts_2026_grant.csv), checked and turned into what the 2026 map views show by precinct.
+// Jefferson in full_vote_counts_2026_jefferson.csv; Wasco in full_vote_counts_2026_wasco.csv; Sherman in full_vote_counts_2026_sherman.csv; Umatilla in full_vote_counts_2026_umatilla.csv; Union in full_vote_counts_2026_union.csv; Douglas in full_vote_counts_2026_douglas.csv; Harney in full_vote_counts_2026_harney.csv; Morrow in full_vote_counts_2026_morrow.csv; Grant in full_vote_counts_2026_grant.csv; Lake in full_vote_counts_2026_lake.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
@@ -15,7 +15,7 @@
 //         data/full_vote_counts_2026_sherman.csv, data/full_vote_counts_2026_umatilla.csv,
 //         data/full_vote_counts_2026_union.csv, data/full_vote_counts_2026_douglas.csv,
 //         data/full_vote_counts_2026_harney.csv, data/full_vote_counts_2026_morrow.csv,
-//         data/full_vote_counts_2026_grant.csv — one row per candidate / write-in /
+//         data/full_vote_counts_2026_grant.csv, data/full_vote_counts_2026_lake.csv — one row per candidate / write-in /
 //         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
 //         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
 //         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
@@ -39,6 +39,8 @@
 //     precincts in the results but not on the 2024 map (new precincts) are listed, counted in district totals by
 //     scripts/build_2026.js, and not drawn
 //   * one contest per office per precinct part, in the House / Senate district the map puts the precinct in
+//   * two precincts the county reported together (data/config/combined_precincts_2026.csv: Lake 5 with 18) have
+//     their contests on one of them only; both are shaded with the joint figures and their popups say so
 //
 // Rules (as in scripts/build_2026.js and scripts/build_map.js):
 //   * Party by ballot line: the Democrat is the candidate nominated by the Democratic Party, the Republican the one
@@ -53,8 +55,9 @@ const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv', 'data/full_vote_counts_2026_harney.csv', 'data/full_vote_counts_2026_morrow.csv', 'data/full_vote_counts_2026_grant.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv', 'data/full_vote_counts_2026_harney.csv', 'data/full_vote_counts_2026_morrow.csv', 'data/full_vote_counts_2026_grant.csv', 'data/full_vote_counts_2026_lake.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
+const COMBINED = new Map(csv.read(path.join(ROOT, 'data/config/combined_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r]));
 const WITHHELD = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
 const MIN_TWO_PARTY = 50;
 const r1 = x => Math.round(x * 10) / 10;
@@ -145,6 +148,18 @@ for (const [k, p] of byPrecinct) {
     splits.push(`${k.replace('|', ' ')} ${list[0].office}: ${main ? desc(main, parts) + ' shown' : 'not shown'}; left out ${others.map(c => desc(c, parts)).join(' + ')}`);
   }
 }
+// Two precincts reported together: the joint contests are on the 'with' precinct; the other gets the same contests
+// (its own may be only the ones the county reported apart, e.g. US House), and both are marked. Their votes are in the
+// results files once, so district totals count them once.
+const together = new Map();  // county|precinct -> the precinct it was reported with
+for (const [k, c] of COMBINED) {
+  const w = c.county + '|' + c.with, p = byPrecinct.get(k) || {}, q = byPrecinct.get(w);
+  if (!map.has(k) || !map.has(w)) { fail(`${k.replace('|', ' ')} with ${c.with}: not both on the map`); continue; }
+  if (!q) { fail(`${k.replace('|', ' ')} is reported with ${c.with}, which has no results`); continue; }
+  if (map.get(k).house_margin != null || map.get(w).house_margin != null) fail(`${k.replace('|', ' ')} with ${c.with}: a 2024 House margin to compare is not supported for combined precincts`);
+  for (const o of ['g', 'us', 'h', 's']) { if (p[o] && q[o]) fail(`${k.replace('|', ' ')}: has its own ${o} contest but is reported with ${c.with}`); if (q[o] && !p[o]) p[o] = q[o]; }
+  byPrecinct.set(k, p); together.set(k, c.with); together.set(w, c.precinct);
+}
 // A precinct whose 2026 House contest is in a different district than the map's was redrawn (districts have not
 // changed since 2021): its 2024 shape does not fit, so it is not drawn (its votes still count in district totals).
 const redrawn = [], withheldP = [];
@@ -200,9 +215,10 @@ for (const [k, P] of [...map].sort((a, b) => a[0].localeCompare(b[0], 'en', { nu
   if (rec.s) rec.sd = p.s.district;
   if (h24 === null && rec.h && rec.h.m !== undefined) rec.h.n24 = P.note ? "In 2024: " + P.note : 'No Democrat-vs-Republican House race here in 2024';
   for (const o of Object.keys(rec)) if (rec[o] === null) delete rec[o];
+  if (together.has(k)) for (const o of ['h', 's']) if (rec[o]) rec[o].cb = together.get(k);
   PREC[k] = rec;
   const row = (o, sw = true) => o ? [o._dn || '', o._rn || '', num(o.dv), num(o.rv), num(o.m), ...(sw ? [num(o.m24), num(o.sw)] : []),
-    [o.note || o.few || o.n24, o.split && `split precinct: the ${o.split.map(([d, b, part]) => `${b ?? '?'} ballots ${part ? `in precinct part ${part}${d ? ` (district ${d})` : ''}` : `in district ${d}`}`).join(' and ')} are left out`].filter(Boolean).join('; ')] : Array(sw ? 8 : 6).fill('');
+    [o.note || o.few || o.n24, o.cb && `reported together with precinct ${o.cb} by the county; the figures are for both`, o.split && `split precinct: the ${o.split.map(([d, b, part]) => `${b ?? '?'} ballots ${part ? `in precinct part ${part}${d ? ` (district ${d})` : ''}` : `in district ${d}`}`).join(' and ')} are left out`].filter(Boolean).join('; ')] : Array(sw ? 8 : 6).fill('');
   out.push([P.county, P.precinct, P.hd || '', rec.sd || '', (x => x.length ? Math.max(...x) : '')([p.g, p.us].map(c => c && c.ballots_cast).filter(x => x != null)), ...row(rec.h), ...row(rec.s, false)]);
 }
 
