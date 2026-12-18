@@ -79,7 +79,7 @@ const margin = (d, r) => (d + r) ? (d - r) / (d + r) * 100 : null;
 
 // ---- certified county precinct results replace the preliminary totals of the districts they cover entirely.
 // Summed by contest, so the minor part of a split precinct counts in its own district.
-const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv', 'data/full_vote_counts_2026_harney.csv', 'data/full_vote_counts_2026_morrow.csv', 'data/full_vote_counts_2026_grant.csv', 'data/full_vote_counts_2026_lake.csv', 'data/full_vote_counts_2026_wheeler.csv', 'data/full_vote_counts_2026_gilliam.csv', 'data/full_vote_counts_2026_wallowa.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const P26 = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv', 'data/full_vote_counts_2026_harney.csv', 'data/full_vote_counts_2026_morrow.csv', 'data/full_vote_counts_2026_grant.csv', 'data/full_vote_counts_2026_lake.csv', 'data/full_vote_counts_2026_wheeler.csv', 'data/full_vote_counts_2026_gilliam.csv', 'data/full_vote_counts_2026_wallowa.csv', 'data/full_vote_counts_2026_lincoln.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const COUNTY26 = path.join(ROOT, 'data/county_totals_2026.csv');
 const WITHHELD_P = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
 let certCounties = [], totalCounties = [], unofficialCounties = [];
@@ -98,7 +98,7 @@ if (P26.length) {
   for (const c of totalCounties) if (certCounties.includes(c)) throw new Error(`${c} is in both the precinct files and county_totals_2026.csv`);
   const byContest = {};
   for (const r of ctAll) (byContest[[r.county, r.office, r.district].join(' ')] ||= []).push(r);
-  // a county total may give only the candidates' votes (Lincoln HD 10): each check runs on the counts that are given,
+  // a county total may give only the candidates' votes (as Lincoln's HD 10 total once did): each check runs on the counts that are given,
   // and a contest with no write-in count is recorded so the district's write-ins are labelled as leaving it out
   const noWritein = {};  // 'HD 10' -> ['Lincoln']
   for (const [at, rs] of Object.entries(byContest)) {

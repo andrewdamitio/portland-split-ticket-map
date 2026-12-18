@@ -4,7 +4,7 @@
 // full_vote_counts_2026_metro.csv; Clatsop, Columbia and Tillamook in full_vote_counts_2026_coast.csv; Coos, Curry,
 // Jackson and Josephine in full_vote_counts_2026_southwest.csv; Deschutes, Hood River and Linn in
 // full_vote_counts_2026_central.csv; Klamath in full_vote_counts_2026_klamath.csv; Polk in full_vote_counts_2026_polk.csv;
-// Jefferson in full_vote_counts_2026_jefferson.csv; Wasco in full_vote_counts_2026_wasco.csv; Sherman in full_vote_counts_2026_sherman.csv; Umatilla in full_vote_counts_2026_umatilla.csv; Union in full_vote_counts_2026_union.csv; Douglas in full_vote_counts_2026_douglas.csv; Harney in full_vote_counts_2026_harney.csv; Morrow in full_vote_counts_2026_morrow.csv; Grant in full_vote_counts_2026_grant.csv; Lake in full_vote_counts_2026_lake.csv; Wheeler in full_vote_counts_2026_wheeler.csv; Gilliam in full_vote_counts_2026_gilliam.csv; Wallowa in full_vote_counts_2026_wallowa.csv), checked and turned into what the 2026 map views show by precinct.
+// Jefferson in full_vote_counts_2026_jefferson.csv; Wasco in full_vote_counts_2026_wasco.csv; Sherman in full_vote_counts_2026_sherman.csv; Umatilla in full_vote_counts_2026_umatilla.csv; Union in full_vote_counts_2026_union.csv; Douglas in full_vote_counts_2026_douglas.csv; Harney in full_vote_counts_2026_harney.csv; Morrow in full_vote_counts_2026_morrow.csv; Grant in full_vote_counts_2026_grant.csv; Lake in full_vote_counts_2026_lake.csv; Wheeler in full_vote_counts_2026_wheeler.csv; Gilliam in full_vote_counts_2026_gilliam.csv; Wallowa in full_vote_counts_2026_wallowa.csv; Lincoln in full_vote_counts_2026_lincoln.csv), checked and turned into what the 2026 map views show by precinct.
 //
 //   node scripts/build_2026_precincts.js
 //
@@ -17,7 +17,7 @@
 //         data/full_vote_counts_2026_harney.csv, data/full_vote_counts_2026_morrow.csv,
 //         data/full_vote_counts_2026_grant.csv, data/full_vote_counts_2026_lake.csv,
 //         data/full_vote_counts_2026_wheeler.csv, data/full_vote_counts_2026_gilliam.csv,
-//         data/full_vote_counts_2026_wallowa.csv — one row per candidate / write-in /
+//         data/full_vote_counts_2026_wallowa.csv, data/full_vote_counts_2026_lincoln.csv — one row per candidate / write-in /
 //         total / overvote / undervote / ballots-cast count, per precinct and contest (same layout as
 //         full_vote_counts_2024.csv, plus nominated_by and votes_imputed). A precinct the county reports in parts
 //         (Clackamas "115/116") has one set of contests per part, told apart by precinct_label.
@@ -57,7 +57,7 @@ const fs = require('fs'), path = require('path');
 const csv = require('./lib/csv');
 
 const ROOT = path.resolve(__dirname, '..');
-const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv', 'data/full_vote_counts_2026_harney.csv', 'data/full_vote_counts_2026_morrow.csv', 'data/full_vote_counts_2026_grant.csv', 'data/full_vote_counts_2026_lake.csv', 'data/full_vote_counts_2026_wheeler.csv', 'data/full_vote_counts_2026_gilliam.csv', 'data/full_vote_counts_2026_wallowa.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
+const SRCS = ['data/full_vote_counts_2026.csv', 'data/full_vote_counts_2026_metro.csv', 'data/full_vote_counts_2026_coast.csv', 'data/full_vote_counts_2026_southwest.csv', 'data/full_vote_counts_2026_central.csv', 'data/full_vote_counts_2026_klamath.csv', 'data/full_vote_counts_2026_polk.csv', 'data/full_vote_counts_2026_jefferson.csv', 'data/full_vote_counts_2026_wasco.csv', 'data/full_vote_counts_2026_sherman.csv', 'data/full_vote_counts_2026_umatilla.csv', 'data/full_vote_counts_2026_union.csv', 'data/full_vote_counts_2026_douglas.csv', 'data/full_vote_counts_2026_harney.csv', 'data/full_vote_counts_2026_morrow.csv', 'data/full_vote_counts_2026_grant.csv', 'data/full_vote_counts_2026_lake.csv', 'data/full_vote_counts_2026_wheeler.csv', 'data/full_vote_counts_2026_gilliam.csv', 'data/full_vote_counts_2026_wallowa.csv', 'data/full_vote_counts_2026_lincoln.csv'].map(f => path.join(ROOT, f)).filter(f => fs.existsSync(f));
 const HTML = path.join(ROOT, 'index.html');
 const COMBINED = new Map(csv.read(path.join(ROOT, 'data/config/combined_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r]));
 const WITHHELD = new Map(csv.read(path.join(ROOT, 'data/config/withheld_precincts_2026.csv')).map(r => [r.county + '|' + r.precinct, r.reason]));
