@@ -1,11 +1,4 @@
 county,precinct,precinct_label,office,district,type,candidate,party,votes,nominated_by,votes_imputed,status
-Crook,,,State House,59,candidate,Vikki Breese-Iverson,REP,11022,Republican,,certified
-Crook,,,State House,59,candidate,Lawrence Jones,DEM,3054,Democrat,,certified
-Crook,,,State House,59,writein,,,24,,,certified
-Crook,,,State House,59,total_votes,,,14100,,,certified
-Crook,,,State House,59,overvotes,,,2,,,certified
-Crook,,,State House,59,undervotes,,,292,,,certified
-Crook,,,State House,59,ballots_cast,,,14394,,,certified
 Baker,,,State House,60,candidate,Beth Spell,DEM,1827,Democrat,,certified
 Baker,,,State House,60,candidate,Mark Owens,REP,6295,Republican,,certified
 Baker,,,State House,60,writein,,,15,,,certified
@@ -13,10 +6,3 @@ Baker,,,State House,60,total_votes,,,8137,,,certified
 Baker,,,State House,60,overvotes,,,1,,,certified
 Baker,,,State House,60,undervotes,,,245,,,certified
 Baker,,,State House,60,ballots_cast,,,8383,,,certified
-Malheur,,,State House,60,candidate,Beth Spell,DEM,2416,Democrat,,certified
-Malheur,,,State House,60,candidate,Mark Owens,REP,6563,Republican,,certified
-Malheur,,,State House,60,writein,,,11,,,certified
-Malheur,,,State House,60,total_votes,,,8990,,,certified
-Malheur,,,State House,60,overvotes,,,0,,,certified
-Malheur,,,State House,60,undervotes,,,218,,,certified
-Malheur,,,State House,60,ballots_cast,,,9208,,,certified
