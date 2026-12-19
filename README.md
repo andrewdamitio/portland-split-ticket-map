@@ -129,7 +129,9 @@ write-ins) and every district total:
   candidate) and SD 14 (a Democrat vs. a Libertarian), as well as unopposed races.
 - A precinct is colored on the "vs. President" views only if the race and the presidential vote each have
   **at least 50 two-party votes**. Smaller precincts are gray and have a note.
-- **District rankings** are vote-weighted over all of a district's precincts.
+- **District rankings** are vote-weighted over all of a district's precincts. Districts with no Democrat-vs-Republican
+  race are listed last in each panel, under a divider, with who ran (unopposed, held both nominations, or the
+  third-party opponent) and no figure.
 - A precinct's district comes from the official results. The results are split between two districts in 20
   precincts: the precinct is shown with its larger part, and both parts count toward their districts' totals.
 - **Drop-off** is the share of presidential two-party voters who did not cast a two-party vote in the
@@ -381,7 +383,9 @@ date (`PREC2026.ct.<county>.uo`), and its popup and the legend say it is unoffic
 
 The precinct and district shapes are stored only inside `index.html` (the `PRECINCTS`, `DISTRICTS` and
 `SENATE_DISTRICTS` lines). The boundary files they were originally built from were not kept, so the shapes cannot
-be rebuilt from this repo. The one exception is Yamhill precinct 11 (Gaston Area), which was missing and was added
+be rebuilt from this repo. `SENATE_DISTRICTS` has no shapes for SD 21 and SD 23 (both on the 2024 ballot, both
+uncontested), so `scripts/build_2026.js` outlines them from their two House districts as it does the 2026 seats
+(`LEG2026.sd24Shapes`), and the 2024 Senate views draw those outlines. Yamhill precinct 11 (Gaston Area) was missing and was added
 from the county precinct file in `data/geo/` by `scripts/add_geometry.js`.
 
 The HD 57 and HD 58 outlines were redrawn in Umatilla County: the original outline put all of Umatilla in HD 58,

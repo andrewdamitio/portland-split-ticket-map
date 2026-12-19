@@ -230,8 +230,7 @@ const HD_LABELS = JSON.parse(lines[lineOf('DISTRICT_LABELS')].replace(/^const \w
 const rings = f => f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates.flat();
 const k5 = p => p[0].toFixed(5) + ',' + p[1].toFixed(5);
 const round = p => [Math.round(p[1] * 1e5) / 1e5, Math.round(p[0] * 1e5) / 1e5]; // [lat, lng]
-const sdShapes = {};
-for (const sd of Object.keys(senate)) {
+function sdShape(sd) {
   const fa = DISTRICTS.features.find(f => f.properties.hd === String(2 * sd - 1)), fb = DISTRICTS.features.find(f => f.properties.hd === String(2 * sd));
   if (!fa || !fb) throw new Error('missing House shape for SD ' + sd);
   const polylines = [];
@@ -274,15 +273,23 @@ for (const sd of Object.keys(senate)) {
   }
   const area = f => { const b = rings(f)[0]; let a = 0; for (let i = 0; i < b.length - 1; i++) a += b[i][0] * b[i + 1][1] - b[i + 1][0] * b[i][1]; return Math.abs(a); };
   const big = area(fa) >= area(fb) ? fa : fb, lbl = HD_LABELS.find(l => l.hd === big.properties.hd);
-  sdShapes[sd] = { hds: [String(2 * sd - 1), String(2 * sd)], outline: polylines, label: [lbl.lat, lbl.lng] };
-  senate[sd].hds = sdShapes[sd].hds;
+  return { hds: [String(2 * sd - 1), String(2 * sd)], outline: polylines, label: [lbl.lat, lbl.lng] };
 }
+const sdShapes = {};
+for (const sd of Object.keys(senate)) { sdShapes[sd] = sdShape(sd); senate[sd].hds = sdShapes[sd].hds; }
+// 2024 Senate seats that have no shape in the page's SENATE_DISTRICTS (SD 21 and 23, both uncontested): the same
+// outline and label, so the 2024 Senate views can draw them and their panel rows can highlight and zoom
+const SD24_HAVE = new Set(JSON.parse(lines[lineOf('SENATE_DISTRICTS')].replace(/^const \w+ = /, '').replace(/;\s*\r?$/, '')).features.map(f => f.properties.sd));
+const sd24Shapes = {};
+for (const sd of [...new Set(csv.read(path.join(ROOT, 'data/state_senate_2024.csv')).map(r => r.district))].sort((a, b) => a - b))
+  if (!SD24_HAVE.has(sd)) sd24Shapes[sd] = sdShape(sd);
+console.log(`2024 Senate seats drawn from their House districts (no shape in SENATE_DISTRICTS): ${Object.keys(sd24Shapes).map(s => 'SD ' + s).join(', ') || 'none'}`);
 
 // ---- write
 csv.write(path.join(ROOT, 'data/legislative_2026_preliminary.csv'), ['chamber', 'district', 'candidate', 'nominated_by', 'ballot_line', 'votes', 'pct_of_votes', 'source'], out26);
 csv.write(path.join(ROOT, 'data/legislative_swing_2024_2026.csv'), ['chamber', 'district', 'dem_2026', 'rep_2026', 'dem_votes_2026', 'rep_votes_2026', 'other_votes_2026',
   'dem_2party_pct_2026', 'dem_margin_2026', 'compared_with', 'dem_margin_2024', 'swing_toward_dem', 'note', 'source'], swingRows);
-const LEG2026 = { asof, certCounties, totalCounties, house, senate, sdShapes };
+const LEG2026 = { asof, certCounties, totalCounties, house, senate, sdShapes, sd24Shapes };
 const line = `const LEG2026 = ${JSON.stringify(LEG2026)};`;
 const i = lineOf('LEG2026');
 if (i >= 0) lines[i] = line; else lines.splice(lineOf('SEN_REP_NAMES') + 1, 0, line);
